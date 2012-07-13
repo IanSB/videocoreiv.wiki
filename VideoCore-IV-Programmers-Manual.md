@@ -48,10 +48,22 @@ Special purpose 32-bit registers:
 </pre>
 ### Scalar 16 Bit Instruction Word
 <pre>
-000 
-010 op:5 s:4 d:4  Register with Register logical and arithmetic operations.   Rd = Rd op Ra
-011 op:4 u:5 d:4  Register with Immediate logical and arithmetic operations.  Rd = Rd op #uuuuu
+0000 0000 0000 0001    nop                 No operation
+0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
+0000 0000 011d dddd    bl rd               Branch and link to Subroutine at address in Rd
+
+0000 010o oooo dddd    ld rd, {o*4}(sp)    Load from memory relative to stack pointer.
+0000 011o oooo dddd    st rd, {o*4}(sp)    Store to memory relative to stack pointer.
+
+0000 1000 ssss dddd    ld  rd, (rs)
+0000 1001 ssss dddd    st  rd, (rs)
 </pre>
+
+<pre>
+010 op:5 s:4 d:4     Rd = Rd op Ra        Register with Register logical and arithmetic operations.
+011 op:4 u:5 d:4     Rd = Rd op #uuuuu    Register with Immediate logical and arithmetic operations.
+</pre>
+Where op is:
 <pre>
 00000    mov    rd, ra        rd = ra                         Move.
 00001    cmn    rd, ra        ZNCV = cc(rd + ra)              Compare values by addition.
@@ -97,4 +109,3 @@ Where:
 ### Scalar 48 Bit Instruction Word
 
 ### Vector Instructions
-
