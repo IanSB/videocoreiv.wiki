@@ -52,11 +52,17 @@ Special purpose 32-bit registers:
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
 0000 0000 011d dddd    bl rd               Branch and link to Subroutine at address in Rd
 
+0000 0000 1000 dddd    tbb rd              Table branch byte.  pc = pc + *(s8 *)(pc+rd)
+0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + *(s16 *)(pc+rd)
+
+0000 0000 1110 dddd    
+
 0000 010o oooo dddd    ld rd, {o*4}(sp)    Load from memory relative to stack pointer.
 0000 011o oooo dddd    st rd, {o*4}(sp)    Store to memory relative to stack pointer.
 
 0000 1000 ssss dddd    ld  rd, (rs)
 0000 1001 ssss dddd    st  rd, (rs)
+
 </pre>
 
 <pre>
