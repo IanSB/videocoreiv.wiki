@@ -14,7 +14,7 @@ understanding to a larger audience of potential customers and developers.
 
 Broadcom should be commended with making their SoC available for a project as exciting as the Raspberry Pi.
 
-No unauthorized materials are contained in this repository.
+No copyrighted materials are contained in this repository.
 </pre>
 Contributors:
 * Phire
@@ -53,10 +53,6 @@ Special purpose 32-bit registers:
 011 op:4 u:5 d:4  Register with Immediate logical and arithmetic operations.  Rd = Rd op #uuuuu
 </pre>
 <pre>
-   0000   0001   0010   0011   0100   0101   0110   0111   1000   1001   1010   1011   1100   1101   1110   1111
-0  mov    add    mul    sub    mvn    cmp    btst   extu   bset   bclr   bchg   adds8  exts   lsr    lsl    asr
-1  cmn    bic    eor    and    ror    rsb    or     max    min    adds2  adds4  adds16 neg    clz    brev   mla?
-
 00000    mov    rd, ra        rd = ra                         Move.
 00001    cmn    rd, ra        ZNCV = cc(rd + ra)              Compare values by addition.
 00010    add    rd, ra        rd = rd + ra                    Add
@@ -88,7 +84,7 @@ Special purpose 32-bit registers:
 11100    lsl    rd, ra        rd = rd lsl ra                  Logical shift left.
 11101    brev   rd, ra        rd = reverse(ra) lsr (32-ra)    Reverse bits and shift right.
 11110    asr    rd, ra        rd = rd asr ra                  Arithmetic shift right.
-11111    mla?   r0, rd, ra    still to verify                 Multiply accumulate.
+11111    ?      rd, ra        still to verify                 (Under investigation).
 
 Where:
   All bit shifts counts are modulo 32 (ie. masked with &31).
