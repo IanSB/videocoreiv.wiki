@@ -57,38 +57,43 @@ Special purpose 32-bit registers:
 0  mov    add    mul    sub    mvn    cmp    btst   extu   bset   bclr   bchg   adds8  exts   lsr    lsl    asr
 1  cmn    bic    eor    and    ror    rsb    or     max    min    adds2  adds4  adds16 neg    clz    brev   mla?
 
-00000 mov
-00001 cmn
-00010 add
-00011 bic
-00100 mul
-00101 eor
-00110 sub
-00111 and
-01000 mvn
-01001 ror
-01010 cmp
-01011 rsb
-01100 btst
-01101 or
-01110 extu
-01111 max
-10000 bset
-10001 min
-10010 bclr
-10011 adds2
-10100 bchg
-10101 adds4
-10110 adds8
-10111 adds16
-11000 exts
-11001 neg
-11010 shr
-11011 clz
-11100 shl
-11101 brev
-11110 asr
-11111 mla?
+00000    mov    rd, ra        rd = ra                         Move.
+00001    cmn    rd, ra        ZNCV = cc(rd + ra)              Compare values by addition.
+00010    add    rd, ra        rd = rd + ra                    Add
+00011    bic    rd, ra        rd = rd & ~ra                   Logical bit clear.
+00100    mul    rd, ra        rd = rd * ra                    Multiply.
+00101    eor    rd, ra        rd = rd ^ ra                    Logical Exclusive Or.
+00110    sub    rd, ra        rd = rd - ra                    Subtract.
+00111    and    rd, ra        rd = rd & ra                    Logical And.
+01000    mvn    rd, ra        rd = ~ra                        Not / 1s Complement.
+01001    ror    rd, ra        rd = rotate_right(rd, ra)       Rotate right.
+01010    cmp    rd, ra        ZNCV = cc(rd - ra)              Compare values.
+01011    rsb    rd, ra        rd = ra - rd                    Reverse subtract.
+01100    btst   rd, ra        Z = rd & bit(ra)                Bit test.
+01101    or     rd, ra        rd = rd or ra                   Logical or.
+01110    extu   rd, ra        rd = rd & mask(ra)              Mask left most bits.
+01111    max    rd, ra        rd = max(ra, rd)                Maximum.
+10000    bset   rd, ra        rd = rd & bit(ra)               Bit set.
+10001    min    rd, ra        rd = min(ra, rd)                Minimum.
+10010    bclr   rd, ra        rd = rd & ~bit(ra)              Bit clear.
+10011    adds2  rd, ra        rd = rd + ra * 2                Add scaled by 2.
+10100    bchg   rd, ra        rd = rd ^ bit(ra)               Bit change.
+10101    adds4  rd, ra        rd = rd + ra * 4                Add scaled by 4.
+10110    adds8  rd, ra        rd = rd + ra * 8                Add scaled by 8.
+10111    adds16 rd, ra        rd = rd + ra * 16               Add scaled by 16.
+11000    exts   rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
+11001    neg    rd, ra        rd = -ra                        Negate.
+11010    lsr    rd, ra        rd = rd lsr ra                  Logical shift right.
+11011    clz    rd, ra        rd = count_leading_zeros(ra)    Count leading zeros.
+11100    lsl    rd, ra        rd = rd lsl ra                  Logical shift left.
+11101    brev   rd, ra        rd = reverse(ra) lsr (32-ra)    Reverse bits and shift right.
+11110    asr    rd, ra        rd = rd asr ra                  Arithmetic shift right.
+11111    mla?   r0, rd, ra    still to verify                 Multiply accumulate.
+
+Where:
+  All bit shifts counts are modulo 32 (ie. masked with &31).
+  bit(x) =  1 shl x
+  mask(x) = (1 shl x)-1
 
 </pre>
   
