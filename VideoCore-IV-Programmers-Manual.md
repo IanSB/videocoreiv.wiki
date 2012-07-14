@@ -50,6 +50,12 @@ Special purpose 32-bit registers:
 <pre>
 0000 0000 0000 0001    nop                 No operation
 
+0000 0000 0000 001x
+0000 0000 0000 01xx
+0000 0000 0000 1xxx
+0000 0000 0001 xxxx
+0000 0000 001x xxxx
+
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
 0000 0000 011d dddd    bl rd               Branch and link to Subroutine at address in Rd
 
