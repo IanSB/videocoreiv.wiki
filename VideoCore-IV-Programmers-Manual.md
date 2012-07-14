@@ -63,11 +63,15 @@ Special purpose 32-bit registers:
 0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + *(s16 *)(pc+rd)
 
 0000 0000 1110 dddd    
+</pre>
 
+Memory Operations:
+<pre>
 0000 0010 0bbm mmmm    pop    rb-rm         Pop registers from stack.
 0000 0010 1bbm mmmm    push   rb-rm         Push registers to stack.
 0000 0011 0bbm mmmm    popl   rb-rm         Pop registers from stack and final value into pc.
 0000 0011 1bbm mmmm    pushl  rb-rm         Push lr followed by registers onto stack.
+
 where: 
   - bb is the first register to push 00, 01, 10, 11 => r0, r6, r16, r24
   - rm = (rb+m) &31
@@ -79,12 +83,12 @@ where:
 0000 1001 ssss dddd    st  rd, (rs)
 
 </pre>
-
+Arithmetic and Logical Operations:
 <pre>
 010 op:5 s:4 d:4     Rd = Rd op Ra        Register with Register logical and arithmetic operations.
 011 op:4 u:5 d:4     Rd = Rd op #uuuuu    Register with Immediate logical and arithmetic operations.
 </pre>
-Where op is:
+Where op is (use 0 for lsb if a 4 bit operation field):
 <pre>
 00000    mov    rd, ra        rd = ra                         Move.
 00001    cmn    rd, ra        ZNCV = cc(rd + ra)              Compare values by addition.
