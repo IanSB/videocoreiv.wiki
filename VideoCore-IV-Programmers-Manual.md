@@ -67,14 +67,14 @@ Special purpose 32-bit registers:
 
 Memory Operations:
 <pre>
-0000 0010 0bbm mmmm    pop    rb-rm         Pop registers from stack.
-0000 0010 1bbm mmmm    push   rb-rm         Push registers to stack.
+0000 0010 0bbm mmmm    pop    rb-rm         Pop registers from stack (highest first).
+0000 0010 1bbm mmmm    push   rb-rm         Push registers to stack (lowest first).
 0000 0011 0bbm mmmm    popl   rb-rm         Pop registers from stack and final value into pc.
 0000 0011 1bbm mmmm    pushl  rb-rm         Push lr followed by registers onto stack.
 
-where: 
-  - rb is r0, r6, r16, or r24 corresponding to bb == 00, 01, 10, 11.
-  - rm = (rb+m+1)&31
+                                            where: 
+                                            - rb is r0, r6, r16, or r24 for bb == 00, 01, 10, 11.
+                                            - rm = (rb+m+1)&31
 
 0000 010o oooo dddd    ld   rd, {o*4}(sp)    Load from memory relative to stack pointer.
 0000 011o oooo dddd    st   rd, {o*4}(sp)    Store to memory relative to stack pointer.
@@ -86,8 +86,12 @@ where:
 0000 1100 ssss dddd    ldb  rd, (rs)         Load byte from memory.
 0000 1101 ssss dddd    stb  rd, (rs)         Store byte to memory.
 
-0001 xxxx xxxx xxxx
-001x xxxx xxxx xxxx
+0001 0ooo oood dddd    lea  rd, {o*4}(sp)    
+
+0001 1ccc cooo oooo    bcc  {$+o*2}
+
+0010 uuuu ssss dddd    ld  rd, {u*4}(rs)
+0011 uuuu ssss dddd    st  rd, {u*4}(rs)
 
 </pre>
 Arithmetic and Logical Operations:
