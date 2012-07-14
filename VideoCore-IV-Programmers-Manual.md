@@ -73,14 +73,21 @@ Memory Operations:
 0000 0011 1bbm mmmm    pushl  rb-rm         Push lr followed by registers onto stack.
 
 where: 
-  - bb is the first register to push 00, 01, 10, 11 => r0, r6, r16, r24
-  - rm = (rb+m) &31
+  - rb is r0, r6, r16, or r24 corresponding to bb == 00, 01, 10, 11.
+  - rm = (rb+m+1)&31
 
-0000 010o oooo dddd    ld rd, {o*4}(sp)    Load from memory relative to stack pointer.
-0000 011o oooo dddd    st rd, {o*4}(sp)    Store to memory relative to stack pointer.
+0000 010o oooo dddd    ld   rd, {o*4}(sp)    Load from memory relative to stack pointer.
+0000 011o oooo dddd    st   rd, {o*4}(sp)    Store to memory relative to stack pointer.
 
-0000 1000 ssss dddd    ld  rd, (rs)
-0000 1001 ssss dddd    st  rd, (rs)
+0000 1000 ssss dddd    ld   rd, (rs)         Load long from memory.
+0000 1001 ssss dddd    st   rd, (rs)         Store long to memory.
+0000 1010 ssss dddd    lds  rd, (rs)         Load short from memory.
+0000 1011 ssss dddd    sts  rd, (rs)         Store store to memory.
+0000 1100 ssss dddd    ldb  rd, (rs)         Load byte from memory.
+0000 1101 ssss dddd    stb  rd, (rs)         Store byte to memory.
+
+0001 xxxx xxxx xxxx
+001x xxxx xxxx xxxx
 
 </pre>
 Arithmetic and Logical Operations:
