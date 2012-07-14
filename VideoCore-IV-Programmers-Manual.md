@@ -49,6 +49,7 @@ Special purpose 32-bit registers:
 ### Scalar 16 Bit Instruction Word
 <pre>
 0000 0000 0000 0001    nop                 No operation
+
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
 0000 0000 011d dddd    bl rd               Branch and link to Subroutine at address in Rd
 
@@ -56,6 +57,14 @@ Special purpose 32-bit registers:
 0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + *(s16 *)(pc+rd)
 
 0000 0000 1110 dddd    
+
+0000 0010 0bbm mmmm    pop    rb-rm         Pop registers from stack.
+0000 0010 1bbm mmmm    push   rb-rm         Push registers to stack.
+0000 0011 0bbm mmmm    popl   rb-rm         Pop registers from stack and final value into pc.
+0000 0011 1bbm mmmm    pushl  rb-rm         Push lr followed by registers onto stack.
+where: 
+  - bb is the first register to push 00, 01, 10, 11 => r0, r6, r16, r24
+  - rm = (rb+m) &31
 
 0000 010o oooo dddd    ld rd, {o*4}(sp)    Load from memory relative to stack pointer.
 0000 011o oooo dddd    st rd, {o*4}(sp)    Store to memory relative to stack pointer.
