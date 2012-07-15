@@ -142,6 +142,16 @@ Where:
 </pre>
   
 ### Scalar 32 Bit Instruction Word
+Conditional Arithmetic and Logical Operations:
+<pre>
+1100 00qq qqqd dddd aaaa accc c00b bbbb  <op><cc> rd, ra, rb
+1100 00qq qqqd dddd aaaa accc c10u uuuu  <op><cc> rd, ra, #u
+
+Where:
+  <op> is an operation is according to 5 bit operation table (see 16 bit instructions).
+  <cc> is a condition code test (see condition code table).
+</pre>
+
 ### Scalar 48 Bit Instruction Word
 
 ### Vector Instructions
