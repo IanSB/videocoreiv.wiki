@@ -23,6 +23,13 @@ Contributors:
 * Herman
 * David
 
+## Notes
+1. NOTE: This is in a very early state and is of limited accuracy.  This is an early release by request.
+2. Mnemonics wont match official VideoCore IV due to this being an independent work.  That said we have tried to match up names with the existing names in the Alphamosaic and Broadcom patents.
+3. Not all instructions have been tested at this stage.
+4. Mnemonics have been aligned vaguely with ARM, AVR given the expected audience (Raspberry Pi users).  They are subject to change.
+5. Vector instructions to come soon.
+
 ## Programmer's Model
 
 ### Data Formats
@@ -195,10 +202,8 @@ Long conditional branch and branch and link:
 1001 oooo 1ooo oooo oooo oooo oooo oooo    bl {$+o*2}                         Save pc to lr and branch to target.
 </pre>
 ### Scalar 48 Bit Instruction Word
-Conditional Arithmetic and Logical Operations with 32 bit immediate:
+Memory access:
 <pre>
-1110 10 p:5 d:5 u:32                       &lt;op&gt; rd, #u                        rd = rd op u
-
 1110 0101 000 d:5 o:32                     lea rd, o(pc)                      rd = pc + o
 
 1110 0110 00 0 d:5 s:5 o:27                ld  rd, o(rs)                      Load u32 from address rs+o to rd+o
@@ -216,10 +221,10 @@ Conditional Arithmetic and Logical Operations with 32 bit immediate:
 1110 0111 10 1 11111 s:5 o:27              stb rd, o(pc)                      Store u8 pc relative.
 
 </pre>
-
+Arithmetic and Logical operations with 32 bit immediate:
 <pre>
-1110 10 p:5 d:5 u:32                       &lt;op&gt; rd, rs, u
-1110 11 s:5 d:5 u:32                       add rd, rs, #u
+1110 10 p:5 d:5 u:32                       &lt;op&gt; rd, #u                        rd = rd op u
+1110 11 s:5 d:5 u:32                       add rd, rs, #u                     rd = rs + u
 </pre>
 
 ### Vector Instructions
