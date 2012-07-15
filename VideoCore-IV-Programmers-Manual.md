@@ -42,7 +42,7 @@ Special purpose 32-bit registers:
 - sp or r25 the stack pointer.
 - lr or r26 the link register for saving return address on execution of branch-and-link instructions.
 - sr or r30 the processor status register (---- ---- ---- ---- ---- ---- ---- ZNCV).
-- pc holding the current execution address.
+- pc or r31 the program counter holding the current execution address.
 
 ## Instructions
 
