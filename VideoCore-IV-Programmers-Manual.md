@@ -80,7 +80,7 @@ Bits    Comment     Meaning        Name
 0000 0000 001x xxxx
 
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
-0000 0000 011d dddd    bl rd               Branch and link to Subroutine at address in Rd
+0000 0000 011d dddd    bl rd               Save pc to lr and branch to target, ie. pc = rd.
 
 0000 0000 1000 dddd    tbb rd              Table branch byte.  pc = pc + *(s8 *)(pc+rd)
 0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + *(s16 *)(pc+rd)
@@ -167,14 +167,33 @@ Where:
 ### Scalar 32 Bit Instruction Word
 Conditional Arithmetic and Logical Operations:
 <pre>
-1100 00 op:5 d:5 a:5 c:4 00 b:5          &lt;op&gt;&lt;cc&gt; rd, ra, rb
-1100 00 op:5 d:5 a:5 c:4 10 u:5          &lt;op&gt;&lt;cc&gt; rd, ra, #u
+1100 00 op:5 d:5 a:5 c:4 00 b:5          &lt;op&gt;&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = rd op ra
+1100 00 op:5 d:5 a:5 c:4 10 u:5          &lt;op&gt;&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra op u
 
 Where:
   op is an operation is according to 5 bit operation table (see 16 bit instructions).
   cc is a condition code test (see condition code table).
 </pre>
 
+Branch conditionally on the comparison of two registers or a register and immediate:
+<pre>
+1000 cccc 0000 dddd 01ss ssoo oooo oooo    b&lt;cc&gt; rd, rs, $+o*2                if (rd &lt;cc&gt; rs) then branch
+1000 cccc 0000 dddd 11uu uuuu oooo oooo    b&lt;cc&gt; rd, #%i, $+o*2               if (rd &lt;cc&gt; i) then branch
+</pre>
+
+Add a increment then branch conditionally based on a comparison:
+<pre>
+1000 cccc aaaa dddd 00ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, ra, rs, {$+o*2}    rd += ra; if (rd &lt;cc&gt; rs) then branch
+1000 cccc iiii dddd 01ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, #i, rs, {$+o*2}    rd += i;  if (rd &lt;cc&gt; rs) then branch
+1000 cccc aaaa dddd 10uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, ra, #u, {$+o*2}    rd += ra; if (rd &lt;cc&gt; u) then branch
+1000 cccc iiii dddd 11uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, #i, #u, {$+o*2}    rd += i;  if (rd &lt;cc&gt; u) then branch
+</pre>
+
+Long conditional branch and branch and link:
+<pre>
+1001 cccc 0ooo oooo oooo oooo oooo oooo    b&lt;cc&gt; {$+o*2}                      if (&lt;cc&gt;) then branch to target.
+1001 oooo 1ooo oooo oooo oooo oooo oooo    bl {$+o*2}                         Save pc to lr and branch to target.
+</pre>
 ### Scalar 48 Bit Instruction Word
 
 ### Vector Instructions
