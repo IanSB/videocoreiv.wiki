@@ -155,7 +155,7 @@ Where op is (use 0 for lsb if a 4 bit operation field):
 11100    lsl    rd, ra        rd = rd &lt;&lt; ra                  Logical shift left.
 11101    brev   rd, ra        rd = reverse(ra) &gt;&gt; (32-ra)    Reverse bits and shift right.
 11110    asr    rd, ra        rd = rd &gt;&gt;&gt; ra                  Arithmetic shift right.
-11111    ?      rd, ra        still to verify                 (Under investigation).
+11111    abs    rd, ra        rd = abs(ra)                    Absolute value.
 
 Where:
   All bit shifts counts are modulo 32 (ie. masked with &31).
