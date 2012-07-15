@@ -195,5 +195,31 @@ Long conditional branch and branch and link:
 1001 oooo 1ooo oooo oooo oooo oooo oooo    bl {$+o*2}                         Save pc to lr and branch to target.
 </pre>
 ### Scalar 48 Bit Instruction Word
+Conditional Arithmetic and Logical Operations with 32 bit immediate:
+<pre>
+1110 10 p:5 d:5 u:32                       &lt;op&gt; rd, #u                        rd = rd op u
+
+1110 0101 000 d:5 o:32                     lea rd, {$+o}(pc)                  rd = pc + o
+
+1110 0110 00 0 d:5 s:5 o:27                ld rd, {o}(rs)                  Load rd from address rs+o
+1110 0110 00 1 d:5 s:5 o:27                st rd, {o}(rs)                  Store rd to address rs+o
+1110 0110 01 0 d:5 s:5 o:27                lds rd, {o}(rs)                  Load rd from address rs+o
+1110 0110 01 1 d:5 s:5 o:27                sts rd, {o}(rs)                  Store rd to address rs+o
+1110 0110 10 0 d:5 s:5 o:27                ldb rd, {o}(rs)                  Load rd from address rs+o
+1110 0110 10 1 d:5 s:5 o:27                stb rd, {o}(rs)                  Store rd to address rs+o
+
+1110 0111 00 0 11111 s:5 o:27              ld rd, {o}(pc)
+1110 0111 00 1 11111 s:5 o:27              st rd, {o}(pc)
+1110 0111 01 0 11111 s:5 o:27              lds rd, {o}(pc)
+1110 0111 01 1 11111 s:5 o:27              sts rd, {o}(pc)
+1110 0111 10 0 11111 s:5 o:27              ldb rd, {o}(pc)
+1110 0111 10 1 11111 s:5 o:27              stb rd, {o}(pc)
+
+</pre>
+
+<pre>
+1110 10 p:5 d:5 u:32                       &lt;op&gt; rd, rs, u
+1110 11 s:5 d:5 u:32                       add rd, rs, #u
+</pre>
 
 ### Vector Instructions
