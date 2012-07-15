@@ -46,6 +46,28 @@ Special purpose 32-bit registers:
 10xx xxxx xxxx xxxx yyyy yyyy yyyy yyyy                                                                   scalar32
 0xxx xxxx xxxx xxxx                                                                                       scalar16
 </pre>
+
+### Condition Codes
+<pre>
+Bits  Meaning        Name  ARM  AVR  68k  6502  SH4  PPC
+0000  Equal
+0001  Not Equal
+0010  C set
+0011  C clear
+0100  N set
+0101  N clear
+0110  V set
+0111  V clear
+1000  &gt;  unsigned
+1001  &lt;= unsigned
+1010  &gt;= signed
+1011  &lt;  signed
+1100  &gt;  signed
+1101  &gt;= signed
+1110  Always
+1111  Never
+</pre>
+
 ### Scalar 16 Bit Instruction Word
 <pre>
 0000 0000 0000 0001    nop                 No operation
@@ -144,12 +166,12 @@ Where:
 ### Scalar 32 Bit Instruction Word
 Conditional Arithmetic and Logical Operations:
 <pre>
-1100 00qq qqqd dddd aaaa accc c00b bbbb  <op><cc> rd, ra, rb
-1100 00qq qqqd dddd aaaa accc c10u uuuu  <op><cc> rd, ra, #u
+1100 00 op:5 d:5 a:5 c:4 00 b:5          &lt;op&gt;&lt;cc&gt; rd, ra, rb
+1100 00 op:5 d:5 a:5 c:4 10 u:5          &lt;op&gt;&lt;cc&gt; rd, ra, #u
 
 Where:
-  <op> is an operation is according to 5 bit operation table (see 16 bit instructions).
-  <cc> is a condition code test (see condition code table).
+  op is an operation is according to 5 bit operation table (see 16 bit instructions).
+  cc is a condition code test (see condition code table).
 </pre>
 
 ### Scalar 48 Bit Instruction Word
