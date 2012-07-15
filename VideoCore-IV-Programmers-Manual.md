@@ -53,8 +53,8 @@ Special purpose 32-bit registers:
 Bits    Comment    Meaning      Name     ARM   AVR   68k   6502  SH4   PPC
 0000    Simple     Equal        xx/xx    xx/xx xx/xx xx/xx xx/xx xx/xx xx/xx
 0001    Simple     Not Equal    
-0010    Unsigned   &lt; C set
-0011    Unsigned   &gt;= C clear
+0010    Unsigned   C set, &lt;
+0011    Unsigned   C clear, &gt;=
 0100    Simple     N set
 0101    Simple     N clear
 0110    Simple     V set
