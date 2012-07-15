@@ -49,23 +49,23 @@ Special purpose 32-bit registers:
 
 ### Condition Codes
 <pre>
-Bits  Meaning        Name  ARM  AVR  68k  6502  SH4  PPC
-0000  Equal
-0001  Not Equal
-0010  C set
-0011  C clear
-0100  N set
-0101  N clear
-0110  V set
-0111  V clear
-1000  &gt;  unsigned
-1001  &lt;= unsigned
-1010  &gt;= signed
-1011  &lt;  signed
-1100  &gt;  signed
-1101  &gt;= signed
-1110  Always
-1111  Never
+Bits    Comment    Meaning      Name     ARM   AVR   68k   6502  SH4   PPC
+0000    Simple     Equal        xx/xx    xx/xx xx/xx xx/xx xx/xx xx/xx xx/xx
+0001    Simple     Not Equal    
+0010    Unsigned   C set
+0011    Unsigned   C clear
+0100    Simple     N set
+0101    Simple     N clear
+0110    Simple     V set
+0111    Simple     V clear
+1000    Unsigned   &gt;
+1001    Unsigned   &lt;= 
+1010    Signed     &gt;= 
+1011    Signed     &lt;  
+1100    Signed     &gt;  
+1101    Signed     &lt;= 
+1110    Simple     Always
+1111    Simple     Never
 </pre>
 
 ### Scalar 16 Bit Instruction Word
