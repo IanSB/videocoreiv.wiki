@@ -199,21 +199,21 @@ Conditional Arithmetic and Logical Operations with 32 bit immediate:
 <pre>
 1110 10 p:5 d:5 u:32                       &lt;op&gt; rd, #u                        rd = rd op u
 
-1110 0101 000 d:5 o:32                     lea rd, {$+o}(pc)                  rd = pc + o
+1110 0101 000 d:5 o:32                     lea rd, o(pc)                      rd = pc + o
 
-1110 0110 00 0 d:5 s:5 o:27                ld rd, {o}(rs)                  Load rd from address rs+o
-1110 0110 00 1 d:5 s:5 o:27                st rd, {o}(rs)                  Store rd to address rs+o
-1110 0110 01 0 d:5 s:5 o:27                lds rd, {o}(rs)                  Load rd from address rs+o
-1110 0110 01 1 d:5 s:5 o:27                sts rd, {o}(rs)                  Store rd to address rs+o
-1110 0110 10 0 d:5 s:5 o:27                ldb rd, {o}(rs)                  Load rd from address rs+o
-1110 0110 10 1 d:5 s:5 o:27                stb rd, {o}(rs)                  Store rd to address rs+o
+1110 0110 00 0 d:5 s:5 o:27                ld  rd, o(rs)                      Load u32 from address rs+o to rd+o
+1110 0110 00 1 d:5 s:5 o:27                st  rd, o(rs)                      Store u32 from rd to address rs+o
+1110 0110 01 0 d:5 s:5 o:27                lds rd, o(rs)                      Load u16 from address rs+o to rd
+1110 0110 01 1 d:5 s:5 o:27                sts rd, o(rs)                      Store u16 from rd to address rs+o
+1110 0110 10 0 d:5 s:5 o:27                ldb rd, o(rs)                      Load u8 from address rs+o to rd+o
+1110 0110 10 1 d:5 s:5 o:27                stb rd, o(rs)                      Store u8 from rd to address rs+o
 
-1110 0111 00 0 11111 s:5 o:27              ld rd, {o}(pc)
-1110 0111 00 1 11111 s:5 o:27              st rd, {o}(pc)
-1110 0111 01 0 11111 s:5 o:27              lds rd, {o}(pc)
-1110 0111 01 1 11111 s:5 o:27              sts rd, {o}(pc)
-1110 0111 10 0 11111 s:5 o:27              ldb rd, {o}(pc)
-1110 0111 10 1 11111 s:5 o:27              stb rd, {o}(pc)
+1110 0111 00 0 11111 s:5 o:27              ld  rd, o(pc)                      Load u32 pc relative.
+1110 0111 00 1 11111 s:5 o:27              st  rd, o(pc)                      Store u32 pc relative.
+1110 0111 01 0 11111 s:5 o:27              lds rd, o(pc)                      Load u16 pc relative.
+1110 0111 01 1 11111 s:5 o:27              sts rd, o(pc)                      Store u16 pc relative.
+1110 0111 10 0 11111 s:5 o:27              ldb rd, o(pc)                      Load u8 pc relative.
+1110 0111 10 1 11111 s:5 o:27              stb rd, o(pc)                      Store u8 pc relative.
 
 </pre>
 
