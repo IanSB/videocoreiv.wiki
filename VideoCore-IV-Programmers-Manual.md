@@ -53,18 +53,18 @@ Special purpose 32-bit registers:
 Bits    Comment     Meaning        Name 
 0000    Simple      Equal          eq
 0001    Simple      Not Equal      ne
-0010    Unsigned    C set, &lt;    cs/lo    Note inverted sense of carry from ARM.
-0011    Unsigned    C clear, &gt;= cc/hs    Note inverted sense of carry from ARM.
+0010    Unsigned    C set, &lt;       cs/lo    Note inverted sense of carry from ARM.
+0011    Unsigned    C clear, &gt;=    cc/hs    Note inverted sense of carry from ARM.
 0100    Simple      N set          mi
 0101    Simple      N clear        pl
 0110    Simple      V set          vs
 0111    Simple      V clear        vc
-1000    Unsigned    &gt;           hi 
-1001    Unsigned    &lt;=          ls
-1010    Signed      &gt;=          ge
-1011    Signed      &lt;           lt
-1100    Signed      &gt;           gt
-1101    Signed      &lt;=          le 
+1000    Unsigned    &gt;              hi 
+1001    Unsigned    &lt;=             ls
+1010    Signed      &gt;=             ge
+1011    Signed      &lt;              lt
+1100    Signed      &gt;              gt
+1101    Signed      &lt;=             le 
 1110    Simple      Always 
 1111    Simple      Never          f
 </pre>
