@@ -80,19 +80,11 @@ Bits    Comment     Meaning        Name
 <pre>
 0000 0000 0000 0001    nop                 No operation
 
-0000 0000 0000 001x
-0000 0000 0000 01xx
-0000 0000 0000 1xxx
-0000 0000 0001 xxxx
-0000 0000 001x xxxx
-
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
 0000 0000 011d dddd    bl rd               Save pc to lr and branch to target, ie. pc = rd.
 
 0000 0000 1000 dddd    tbb rd              Table branch byte.  pc = pc + *(s8 *)(pc+rd)
-0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + *(s16 *)(pc+rd)
-
-0000 0000 1110 dddd    
+0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + *(s16 *)(pc+rd)    
 </pre>
 
 Memory Operations:
@@ -106,22 +98,22 @@ Memory Operations:
                                             - rb is r0, r6, r16, or r24 for bb == 00, 01, 10, 11.
                                             - rm = (rb+m+1)&31
 
-0000 010o oooo dddd    ld   rd, {o*4}(sp)    Load from memory relative to stack pointer.
-0000 011o oooo dddd    st   rd, {o*4}(sp)    Store to memory relative to stack pointer.
+0000 010o oooo dddd    ld   rd, o*4(sp)      Load from memory relative to stack pointer.
+0000 011o oooo dddd    st   rd, o*4(sp)      Store to memory relative to stack pointer.
 
-0000 1000 ssss dddd    ld   rd, (rs)         Load long from memory.
-0000 1001 ssss dddd    st   rd, (rs)         Store long to memory.
-0000 1010 ssss dddd    lds  rd, (rs)         Load short from memory.
-0000 1011 ssss dddd    sts  rd, (rs)         Store store to memory.
-0000 1100 ssss dddd    ldb  rd, (rs)         Load byte from memory.
-0000 1101 ssss dddd    stb  rd, (rs)         Store byte to memory.
+0000 1000 ssss dddd    ld   rd, (rs)         Load u32 from memory.
+0000 1001 ssss dddd    st   rd, (rs)         Store u32 to memory.
+0000 1010 ssss dddd    lds  rd, (rs)         Load u16 from memory.
+0000 1011 ssss dddd    sts  rd, (rs)         Store u16 to memory.
+0000 1100 ssss dddd    ldb  rd, (rs)         Load u8 from memory.
+0000 1101 ssss dddd    stb  rd, (rs)         Store u8 to memory.
 
-0001 0ooo oood dddd    lea  rd, {o*4}(sp)    
+0001 0ooo oood dddd    lea  rd, o*4(sp)      rd = sp + o*4
 
-0001 1ccc cooo oooo    bcc  {$+o*2}
+0001 1ccc cooo oooo    b&lt;cc&gt;  $+o*2          Branch on condition to target.
 
-0010 uuuu ssss dddd    ld  rd, {u*4}(rs)
-0011 uuuu ssss dddd    st  rd, {u*4}(rs)
+0010 uuuu ssss dddd    ld  rd, u*4(rs)       rd = *(rs + u*4)
+0011 uuuu ssss dddd    st  rd, u*4(rs)       *(rs + u*4) = rd
 
 </pre>
 Arithmetic and Logical Operations:
