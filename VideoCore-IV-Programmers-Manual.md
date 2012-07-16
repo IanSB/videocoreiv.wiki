@@ -169,7 +169,7 @@ Where:
 Branch conditionally on the comparison of two registers or a register and immediate:
 <pre>
 1000 cccc 0000 dddd 01ss ssoo oooo oooo    b&lt;cc&gt; rd, rs, $+o*2                if (rd &lt;cc&gt; rs) then branch
-1000 cccc 0000 dddd 11uu uuuu oooo oooo    b&lt;cc&gt; rd, #%i, $+o*2               if (rd &lt;cc&gt; i) then branch
+1000 cccc 0000 dddd 11uu uuuu oooo oooo    b&lt;cc&gt; rd, #u, $+o*2                if (rd &lt;cc&gt; i) then branch
 </pre>
 
 Add a increment then branch conditionally based on a comparison:
@@ -188,27 +188,27 @@ Long conditional branch and branch and link:
 
 Memory access:
 <pre>
-# Conditional Ld/St with (ra, rb)
-1010 0000 ww0d dddd aaaa accc c00b bbbb                           ld%s{w}%s{c} rd, (ra, rb)
-1010 0000 ww1d dddd aaaa accc c00b bbbb                           st%s{w}%s{c} rd, (ra, rb)
+# Conditional with indexed
+1010 0000 ww0 d:5 a:5 c:4 00 b:5                 ld&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then rd = *(ra+rb)
+1010 0000 ww1 d:5 a:5 c:4 00 b:5                 st&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then *(ra+rb) = d
 
-# Conditional ld/st with 5 bit displacement
-1010 0000 ww0d dddd aaaa accc c10u uuuu                           ld%s{w}%s{c} rd, u(ra)
-1010 0000 ww1d dddd aaaa accc c10u uuuu                           st%s{w}%s{c} rd, u(ra)
+# Conditional with 5 bit displacement
+1010 0000 ww0 d:5 a:5 c:4 10 u:5                 ld&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc;&gt;) then rd = *(ra+u)
+1010 0000 ww1 d:5 a:5 c:4 10 u:5                 st&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc;&gt;) then *(ra+u) = d
 
-# Conditional Ld/St with Post increment
-1010 0101 ww0d dddd aaaa accc c000 0000                           ld%s{w}%s{c} rd, (ra)++
-1010 0101 ww1d dddd aaaa accc c000 0000                           st%s{w}%s{c} rd, (ra)++ 
+# Conditional with post increment
+1010 0101 ww0 d:5 a:5 c:4 00 0 0000              ld&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc;&gt;) then rd = *ra++
+1010 0101 ww1 d:5 a:5 c:4 00 0 0000              st&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc;&gt;) then *ra++ = rd
 
-# Non conditional with 12 bit displacement
-1010 001i ww0d dddd aaaa aooo oooo oooo                           ld%s{w} rd, o(ra)
-1010 001i ww1d dddd aaaa aooo oooo oooo                           st%s{w} rd, o(ra)
+# 12 bit displacement
+1010 001o ww0 d:5 a:5 o:11                       ld&lt;w&gt; rd, o(ra)              rd = *(ra+o)
+1010 001o ww1 d:5 a:5 o:11                       st&lt;w&gt; rd, o(ra)              *(ra+o) = rd
 
-# 1010 10.. Ld/st with 16 bit offset
-1010 1001 ww0d dddd oooo oooo oooo oooo                           ld%s{w} rd, o(sp)
-1010 1001 ww1d dddd oooo oooo oooo oooo                           st%s{w} rd, o(sp)
-1010 1011 ww0d dddd oooo oooo oooo oooo                           ld%s{w} rd, o(r0)
-1010 1011 ww1d dddd oooo oooo oooo oooo                           st%s{w} rd, o(r0)
+# 16 bit displacement
+1010 1001 ww 0 d:5 o:16                          ld&lt;w&gt; rd, o(sp)              rd = *(sp+o)
+1010 1001 ww 1 d:5 o:16                          st&lt;w&gt; rd, o(sp)              *(sp+o) = rd
+1010 1011 ww 0 d:5 o:16                          ld&lt;w&gt; rd, o(r0)              rd = *(ra+o)
+1010 1011 ww 1 d:5 o:16                          st&lt;w&gt; rd, o(r0)              *(r0+o) = rd
 
 Where:
   ww is 00 for ld/st for u32 operations.
@@ -217,6 +217,7 @@ Where:
 
 </pre>
 
+Division Instructions:
 <pre>
 1100 0100 100 d:5 a:5 c:4 00 b:5         divs&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb
 1100 0100 111 d:5 a:5 c:4 00 b:5         divu&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb   (unsigned)
