@@ -44,6 +44,8 @@ Special purpose 32-bit registers:
 - sr or r30 the processor status register (---- ---- ---- ---- ---- ---- ---- ZNCV).
 - pc or r31 the program counter holding the current execution address.
 
+The program counter can't be accessed directly, due to pipeline restrictions. Trying to access will cause a crash, but the push/pop will safely skip over it.
+
 ## Instructions
 
 ### Instruction Formats
