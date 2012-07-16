@@ -166,16 +166,6 @@ Where:
 </pre>
   
 ### Scalar 32 Bit Instruction Word
-Conditional Arithmetic and Logical Operations:
-<pre>
-1100 00 op:5 d:5 a:5 c:4 00 b:5          &lt;op&gt;&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = rd op ra
-1100 00 op:5 d:5 a:5 c:4 10 u:5          &lt;op&gt;&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra op u
-
-Where:
-  op is an operation is according to 5 bit operation table (see 16 bit instructions).
-  cc is a condition code test (see condition code table).
-</pre>
-
 Branch conditionally on the comparison of two registers or a register and immediate:
 <pre>
 1000 cccc 0000 dddd 01ss ssoo oooo oooo    b&lt;cc&gt; rd, rs, $+o*2                if (rd &lt;cc&gt; rs) then branch
@@ -194,6 +184,59 @@ Long conditional branch and branch and link:
 <pre>
 1001 cccc 0ooo oooo oooo oooo oooo oooo    b&lt;cc&gt; {$+o*2}                      if (&lt;cc&gt;) then branch to target.
 1001 oooo 1ooo oooo oooo oooo oooo oooo    bl {$+o*2}                         Save pc to lr and branch to target.
+</pre>
+
+Memory access:
+<pre>
+# Conditional Ld/St with (ra, rb)
+1010 0000 ww0d dddd aaaa accc c00b bbbb                           "; ld%s{w}%s{c} r%i{d}, (r%i{a}, r%i{b})"
+1010 0000 ww1d dddd aaaa accc c00b bbbb                           "; st%s{w}%s{c} r%i{d}, (r%i{a}, r%i{b})"
+1010 0000 ww0d dddd aaaa accc c10u uuuu                           "; ld%s{w}%s{c} r%i{d}, 0x%x{u}(r%i{a})"
+1010 0000 ww1d dddd aaaa accc c10u uuuu                           "; st%s{w}%s{c} r%i{d}, 0x%x{u}(r%i{a})"
+1010 0000 wwxd dddd aaaa accc cxxu uuuu                           "; bad ld/st with (ra, rb) or (ra, #u)"
+
+# Conditional Ld/St with Post increment
+1010 0101 ww0d dddd ssss sccc c000 0000                           "; ld%s{w}%s{c} r%i{d}, (r%i{s})++"
+1010 0101 ww1d dddd ssss sccc c000 0000                           "; st%s{w}%s{c} r%i{d}, (r%i{s})++" 
+1010 0101 wwxd dddd ssss sccc cxxx xxxx                           "; bad ld/st with post increment addressing";
+
+# Non conditional
+1010 0010 ww0d dddd ssss suuu uuuu uuuu                           "; ld%s{w} r%i{d}, 0x%x{u}(r%i{s})"
+1010 0010 ww1d dddd ssss suuu uuuu uuuu                           "; st%s{w} r%i{d}, 0x%x{u}(r%i{s})"
+1010 0011 ww0d dddd ssss siii iiii iiii                           "; guess ld%s{w} r%i{d}, 0x%x{i}(r%i{s})"
+1010 0011 ww1d dddd ssss siii iiii iiii                           "; guess st%s{w} r%i{d}, 0x%x{i}(r%i{s})""
+
+1010 0x1y ww0d dddd ssss siii iiii iiii                           "; ld%s{w} r%i{d}, 0x%x{u}(r%i{s}) x=%d{x}, y=%d{y}"
+1010 0x1y ww1d dddd ssss siii iiii iiii                           "; st%s{w} r%i{d}, 0x%x{u}(r%i{s}) x=%d{x}, y=%d{y}"
+
+# 1010 10.. Ld/st with 16 bit offset
+1010 1001 ww0d dddd oooo oooo oooo oooo                           "; ld%s{w} r%i{d}, 0x%0x{o}(sp)"
+1010 1001 ww1d dddd oooo oooo oooo oooo                           "; st%s{w} r%i{d}, 0x%0x{o}(sp)"
+1010 1011 ww0d dddd oooo oooo oooo oooo                           "; ld%s{w} r%i{d}, 0x%x{o}(r0)"
+1010 1011 ww1d dddd oooo oooo oooo oooo                           "; st%s{w} r%i{d}, 0x%x{o}(r0)"
+
+1010 1xxx ww0d dddd oooo oooo oooo oooo                           "; ld%s{w} r%i{d}, 0x%x{o}(?? %i{x})"
+1010 1xxx ww1d dddd oooo oooo oooo oooo                           "; st%s{w} r%i{d}, 0x%x{o}(?? %i{x})"
+</pre>
+
+<pre>
+1100 0100 100d dddd aaaa accc c00b bbbb                           "; divs r%i{d}, r%i{a}, r%i{b}"
+1100 0100 111d dddd aaaa accc c00b bbbb                           "; divu r%i{d}, r%i{a}, r%i{b}"
+1100 0100 100d dddd aaaa accc c10u uuuu                           "; divs r%i{d}, r%i{a}, #%d{u}"
+1100 0100 111d dddd aaaa accc c10u uuuu                           "; divu r%i{d}, r%i{a}, #%d{u}"
+</pre>
+
+<pre>
+1100 0101 111d dddd aaaa accc c00b bbbb                           "; add%s{c} r%d{d}, r%d{a}, r%d{b} shl 8"
+</pre>
+Conditional Arithmetic and Logical Operations:
+<pre>
+1100 00 op:5 d:5 a:5 c:4 00 b:5          &lt;op&gt;&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = rd op ra
+1100 00 op:5 d:5 a:5 c:4 10 u:5          &lt;op&gt;&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra op u
+
+Where:
+  op is an operation is according to 5 bit operation table (see 16 bit instructions).
+  cc is a condition code test (see condition code table).
 </pre>
 ### Scalar 48 Bit Instruction Word
 Memory access:
