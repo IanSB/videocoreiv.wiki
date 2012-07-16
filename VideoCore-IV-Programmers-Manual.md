@@ -235,8 +235,13 @@ Conditional Arithmetic and Logical Operations:
 1100 00 op:5 d:5 a:5 c:4 10 u:5          &lt;op&gt;&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra op u
 
 Where:
-  op is an operation is according to 5 bit operation table (see 16 bit instructions).
-  cc is a condition code test (see condition code table).
+  op is an operation is according to 5 bit operation table (see 16 bit instructions):
+    mov, cmn, add, bic, mul, eor, sub, and, mvn, ror, cmp, rsb, btst, or, extu, max,
+    bset, min, bclr, adds2, bchg, adds4, adds8, adds16, exts, neg, lsr, clz, lsl, brev, asr, abs
+
+  cc is a condition code test (see condition code table):
+    eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
+
 </pre>
 ### Scalar 48 Bit Instruction Word
 Memory access:
