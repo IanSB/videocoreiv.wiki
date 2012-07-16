@@ -189,45 +189,43 @@ Long conditional branch and branch and link:
 Memory access:
 <pre>
 # Conditional Ld/St with (ra, rb)
-1010 0000 ww0d dddd aaaa accc c00b bbbb                           "; ld%s{w}%s{c} r%i{d}, (r%i{a}, r%i{b})"
-1010 0000 ww1d dddd aaaa accc c00b bbbb                           "; st%s{w}%s{c} r%i{d}, (r%i{a}, r%i{b})"
-1010 0000 ww0d dddd aaaa accc c10u uuuu                           "; ld%s{w}%s{c} r%i{d}, 0x%x{u}(r%i{a})"
-1010 0000 ww1d dddd aaaa accc c10u uuuu                           "; st%s{w}%s{c} r%i{d}, 0x%x{u}(r%i{a})"
-1010 0000 wwxd dddd aaaa accc cxxu uuuu                           "; bad ld/st with (ra, rb) or (ra, #u)"
+1010 0000 ww0d dddd aaaa accc c00b bbbb                           ld%s{w}%s{c} rd, (ra, rb)
+1010 0000 ww1d dddd aaaa accc c00b bbbb                           st%s{w}%s{c} rd, (ra, rb)
+
+# Conditional ld/st with 5 bit displacement
+1010 0000 ww0d dddd aaaa accc c10u uuuu                           ld%s{w}%s{c} rd, u(ra)
+1010 0000 ww1d dddd aaaa accc c10u uuuu                           st%s{w}%s{c} rd, u(ra)
 
 # Conditional Ld/St with Post increment
-1010 0101 ww0d dddd ssss sccc c000 0000                           "; ld%s{w}%s{c} r%i{d}, (r%i{s})++"
-1010 0101 ww1d dddd ssss sccc c000 0000                           "; st%s{w}%s{c} r%i{d}, (r%i{s})++" 
-1010 0101 wwxd dddd ssss sccc cxxx xxxx                           "; bad ld/st with post increment addressing";
+1010 0101 ww0d dddd aaaa accc c000 0000                           ld%s{w}%s{c} rd, (ra)++
+1010 0101 ww1d dddd aaaa accc c000 0000                           st%s{w}%s{c} rd, (ra)++ 
 
-# Non conditional
-1010 0010 ww0d dddd ssss suuu uuuu uuuu                           "; ld%s{w} r%i{d}, 0x%x{u}(r%i{s})"
-1010 0010 ww1d dddd ssss suuu uuuu uuuu                           "; st%s{w} r%i{d}, 0x%x{u}(r%i{s})"
-1010 0011 ww0d dddd ssss siii iiii iiii                           "; guess ld%s{w} r%i{d}, 0x%x{i}(r%i{s})"
-1010 0011 ww1d dddd ssss siii iiii iiii                           "; guess st%s{w} r%i{d}, 0x%x{i}(r%i{s})""
-
-1010 0x1y ww0d dddd ssss siii iiii iiii                           "; ld%s{w} r%i{d}, 0x%x{u}(r%i{s}) x=%d{x}, y=%d{y}"
-1010 0x1y ww1d dddd ssss siii iiii iiii                           "; st%s{w} r%i{d}, 0x%x{u}(r%i{s}) x=%d{x}, y=%d{y}"
+# Non conditional with 12 bit displacement
+1010 001i ww0d dddd aaaa aooo oooo oooo                           ld%s{w} rd, o(ra)
+1010 001i ww1d dddd aaaa aooo oooo oooo                           st%s{w} rd, o(ra)
 
 # 1010 10.. Ld/st with 16 bit offset
-1010 1001 ww0d dddd oooo oooo oooo oooo                           "; ld%s{w} r%i{d}, 0x%0x{o}(sp)"
-1010 1001 ww1d dddd oooo oooo oooo oooo                           "; st%s{w} r%i{d}, 0x%0x{o}(sp)"
-1010 1011 ww0d dddd oooo oooo oooo oooo                           "; ld%s{w} r%i{d}, 0x%x{o}(r0)"
-1010 1011 ww1d dddd oooo oooo oooo oooo                           "; st%s{w} r%i{d}, 0x%x{o}(r0)"
+1010 1001 ww0d dddd oooo oooo oooo oooo                           ld%s{w} rd, o(sp)
+1010 1001 ww1d dddd oooo oooo oooo oooo                           st%s{w} rd, o(sp)
+1010 1011 ww0d dddd oooo oooo oooo oooo                           ld%s{w} rd, o(r0)
+1010 1011 ww1d dddd oooo oooo oooo oooo                           st%s{w} rd, o(r0)
 
-1010 1xxx ww0d dddd oooo oooo oooo oooo                           "; ld%s{w} r%i{d}, 0x%x{o}(?? %i{x})"
-1010 1xxx ww1d dddd oooo oooo oooo oooo                           "; st%s{w} r%i{d}, 0x%x{o}(?? %i{x})"
+Where:
+  ww is 00 for ld/st for u32 operations.
+  ww as 01 for lds/sts for u16 operations.
+  ww as 10 for ldb/stb for u8 operations.
+
 </pre>
 
 <pre>
-1100 0100 100d dddd aaaa accc c00b bbbb                           "; divs r%i{d}, r%i{a}, r%i{b}"
-1100 0100 111d dddd aaaa accc c00b bbbb                           "; divu r%i{d}, r%i{a}, r%i{b}"
-1100 0100 100d dddd aaaa accc c10u uuuu                           "; divs r%i{d}, r%i{a}, #%d{u}"
-1100 0100 111d dddd aaaa accc c10u uuuu                           "; divu r%i{d}, r%i{a}, #%d{u}"
+1100 0100 100 d:5 a:5 c:4 00 b:5         divs&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 111 d:5 a:5 c:4 00 b:5         divu&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb   (unsigned)
+1100 0100 100 d:5 a:5 c:4 10 u:5         divs&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra / u
+1100 0100 111 d:5 a:5 c:4 10 u:5         divu&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra / u    (unsigned)
 </pre>
 
 <pre>
-1100 0101 111d dddd aaaa accc c00b bbbb                           "; add%s{c} r%d{d}, r%d{a}, r%d{b} shl 8"
+1100 0101 111 d:5 a:5 c:4 00 b:5         add&lt;cc&gt; rd, ra, rd shl 8
 </pre>
 Conditional Arithmetic and Logical Operations:
 <pre>
