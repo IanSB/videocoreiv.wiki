@@ -92,7 +92,7 @@ Memory Operations:
 0000 0010 0bbm mmmm    pop    rb-rm         Pop registers from stack (highest first).
 0000 0010 1bbm mmmm    push   rb-rm         Push registers to stack (lowest first).
 0000 0011 0bbm mmmm    popl   rb-rm         Pop registers from stack and final value into pc.
-0000 0011 1bbm mmmm    pushl  rb-rm         Push lr followed by registers onto stack.
+0000 0011 1bbm mmmm    pushl  rb-rm         Push pc followed by registers onto stack.
 
                                             where: 
                                             - rb is r0, r6, r16, or r24 for bb == 00, 01, 10, 11.
