@@ -144,36 +144,36 @@ The width of memory operations (ww) is encoded as follows:
 
 Memory Operations:
 <pre>
-0000 0010 0bbm mmmm    pop    rb-rm         Pop registers from stack (highest first).
-0000 0010 1bbm mmmm    push   rb-rm         Push registers to stack (lowest first).
-0000 0011 0bbm mmmm    popl   rb-rm         Pop registers from stack and final value into pc.
-0000 0011 1bbm mmmm    pushl  rb-rm         Push lr followed by registers onto stack.
+0000 0010 0bbm mmmm    pop    rb-rm        Pop registers from stack (highest first).
+0000 0010 1bbm mmmm    push   rb-rm        Push registers to stack (lowest first).
+0000 0011 0bbm mmmm    popl   rb-rm        Pop registers from stack and final value into pc.
+0000 0011 1bbm mmmm    pushl  rb-rm        Push lr followed by registers onto stack.
 
-                                            where: 
-                                            - rb is r0, r6, r16, or r24 for bb == 00, 01, 10, 11.
-                                            - rm = (rb+m+1)&31
+                                           where: 
+                                           - rb is r0, r6, r16, or r24 for bb == 00, 01, 10, 11.
+                                           - rm = (rb+m+1)&31
 
-0000 010o oooo dddd    ld   rd, o*4(sp)      Load from memory relative to stack pointer.
-0000 011o oooo dddd    st   rd, o*4(sp)      Store to memory relative to stack pointer.
+0000 010o oooo dddd    ld   rd, o*4(sp)    Load from memory relative to stack pointer.
+0000 011o oooo dddd    st   rd, o*4(sp)    Store to memory relative to stack pointer.
 
-0000 1000 ssss dddd    ld   rd, (rs)         Load u32 from memory.
-0000 1001 ssss dddd    st   rd, (rs)         Store u32 to memory.
-0000 1010 ssss dddd    lds  rd, (rs)         Load u16 from memory.
-0000 1011 ssss dddd    sts  rd, (rs)         Store u16 to memory.
-0000 1100 ssss dddd    ldb  rd, (rs)         Load u8 from memory.
-0000 1101 ssss dddd    stb  rd, (rs)         Store u8 to memory.
+0000 1000 ssss dddd    ld   rd, (rs)       Load u32 from memory.
+0000 1001 ssss dddd    st   rd, (rs)       Store u32 to memory.
+0000 1010 ssss dddd    lds  rd, (rs)       Load u16 from memory.
+0000 1011 ssss dddd    sts  rd, (rs)       Store u16 to memory.
+0000 1100 ssss dddd    ldb  rd, (rs)       Load u8 from memory.
+0000 1101 ssss dddd    stb  rd, (rs)       Store u8 to memory.
 
-0001 0ooo oood dddd    lea  rd, o*4(sp)      rd = sp + o*4
+0001 0ooo oood dddd    lea  rd, o*4(sp)    rd = sp + o*4
 
-0001 1ccc cooo oooo    b&lt;cc&gt;  $+o*2          Branch on condition to target.
+0001 1ccc cooo oooo    b&lt;cc&gt;  $+o*2        Branch on condition to target.
 
-0010 uuuu ssss dddd    ld  rd, u*4(rs)       rd = *(rs + u*4)
-0011 uuuu ssss dddd    st  rd, u*4(rs)       *(rs + u*4) = rd
+0010 uuuu ssss dddd    ld  rd, u*4(rs)     rd = *(rs + u*4)
+0011 uuuu ssss dddd    st  rd, u*4(rs)     *(rs + u*4) = rd
 </pre>
 Arithmetic and Logical Operations:
 <pre>
-010 op:5 s:4 d:4     Rd = Rd op Ra        Register with Register logical and arithmetic operations.
-011 op:4 u:5 d:4     Rd = Rd op #uuuuu    Register with Immediate logical and arithmetic operations.
+010 op:5 s:4 d:4     Rd = Rd op Ra         Register with Register logical and arithmetic operations.
+011 op:4 u:5 d:4     Rd = Rd op #u         Register with Immediate logical and arithmetic operations.
 </pre>
   
 ### Scalar 32 Bit Instruction Word
@@ -200,43 +200,43 @@ Long conditional branch and branch and link:
 Memory access:
 <pre>
 # Conditional with indexed
-1010 0000 ww0 d:5 a:5 c:4 00 b:5                 ld&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then rd = *(ra+rb)
-1010 0000 ww1 d:5 a:5 c:4 00 b:5                 st&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then *(ra+rb) = d
+1010 0000 ww0 d:5 a:5 c:4 00 b:5           ld&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then rd = *(ra+rb)
+1010 0000 ww1 d:5 a:5 c:4 00 b:5           st&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then *(ra+rb) = d
 
 # Conditional with 5 bit displacement
-1010 0000 ww0 d:5 a:5 c:4 10 u:5                 ld&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc;&gt;) then rd = *(ra+u)
-1010 0000 ww1 d:5 a:5 c:4 10 u:5                 st&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc;&gt;) then *(ra+u) = d
+1010 0000 ww0 d:5 a:5 c:4 10 u:5           ld&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc;&gt;) then rd = *(ra+u)
+1010 0000 ww1 d:5 a:5 c:4 10 u:5           st&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc;&gt;) then *(ra+u) = d
 
 # Conditional with post increment
-1010 0101 ww0 d:5 a:5 c:4 00 0 0000              ld&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc;&gt;) then rd = *ra++
-1010 0101 ww1 d:5 a:5 c:4 00 0 0000              st&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc;&gt;) then *ra++ = rd
+1010 0101 ww0 d:5 a:5 c:4 00 0 0000        ld&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc;&gt;) then rd = *ra++
+1010 0101 ww1 d:5 a:5 c:4 00 0 0000        st&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc;&gt;) then *ra++ = rd
 
 # 12 bit displacement
-1010 001o ww0 d:5 a:5 o:11                       ld&lt;w&gt; rd, o(ra)              rd = *(ra+o)
-1010 001o ww1 d:5 a:5 o:11                       st&lt;w&gt; rd, o(ra)              *(ra+o) = rd
+1010 001o ww0 d:5 a:5 o:11                 ld&lt;w&gt; rd, o(ra)              rd = *(ra+o)
+1010 001o ww1 d:5 a:5 o:11                 st&lt;w&gt; rd, o(ra)              *(ra+o) = rd
 
 # 16 bit displacement
-1010 1001 ww 0 d:5 o:16                          ld&lt;w&gt; rd, o(sp)              rd = *(sp+o)
-1010 1001 ww 1 d:5 o:16                          st&lt;w&gt; rd, o(sp)              *(sp+o) = rd
-1010 1011 ww 0 d:5 o:16                          ld&lt;w&gt; rd, o(r0)              rd = *(ra+o)
-1010 1011 ww 1 d:5 o:16                          st&lt;w&gt; rd, o(r0)              *(r0+o) = rd
+1010 1001 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(sp)              rd = *(sp+o)
+1010 1001 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(sp)              *(sp+o) = rd
+1010 1011 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(r0)              rd = *(ra+o)
+1010 1011 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(r0)              *(r0+o) = rd
 </pre>
 
 Division Instructions:
 <pre>
-1100 0100 100 d:5 a:5 c:4 00 b:5         divs&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb
-1100 0100 111 d:5 a:5 c:4 00 b:5         divu&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb   (unsigned)
-1100 0100 100 d:5 a:5 c:4 10 u:5         divs&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra / u
-1100 0100 111 d:5 a:5 c:4 10 u:5         divu&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra / u    (unsigned)
+1100 0100 100 d:5 a:5 c:4 00 b:5           divs&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 111 d:5 a:5 c:4 00 b:5           divu&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb   (unsigned)
+1100 0100 100 d:5 a:5 c:4 10 u:5           divs&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra / u
+1100 0100 111 d:5 a:5 c:4 10 u:5           divu&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra / u    (unsigned)
 </pre>
 
 <pre>
-1100 0101 111 d:5 a:5 c:4 00 b:5         add&lt;cc&gt; rd, ra, rd shl 8
+1100 0101 111 d:5 a:5 c:4 00 b:5           add&lt;cc&gt; rd, ra, rd shl 8
 </pre>
 Conditional Arithmetic and Logical Operations:
 <pre>
-1100 00 op:5 d:5 a:5 c:4 00 b:5          &lt;op&gt;&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = rd op ra
-1100 00 op:5 d:5 a:5 c:4 10 u:5          &lt;op&gt;&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra op u
+1100 00 op:5 d:5 a:5 c:4 00 b:5            &lt;op&gt;&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = rd op ra
+1100 00 op:5 d:5 a:5 c:4 10 u:5            &lt;op&gt;&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra op u
 
 Where:
   op is an operation is according to 5 bit operation table (see 16 bit instructions):
