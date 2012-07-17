@@ -50,16 +50,19 @@ The program counter can't be accessed directly, due to pipeline restrictions. Tr
 
 ### Instruction Formats
 <pre>
-1111 1xxx xxxx xxxx yyyy yyyy yyyy yyyy yyyy yyyy yyyy yyyy yyyy vvvv vvvv vvvv vvvv vvvv vvvv vvvv vvvv  vector80
-1111 0xxx xxxx xxxx yyyy yyyy yyyy yyyy yyyy yyyy yyyy yyyy yyyy                                          vector48
-1110 xxxx xxxx xxxx yyyy yyyy yyyy yyyy yyyy yyyy yyyy yyyy yyyy                                          scalar48
-10xx xxxx xxxx xxxx yyyy yyyy yyyy yyyy                                                                   scalar32
-0xxx xxxx xxxx xxxx                                                                                       scalar16
+1111 1xxx xxxx xxxx y:32 z:32    vector80
+1111 0xxx xxxx xxxx y:32         vector48
+1110 xxxx xxxx xxxx y:32         scalar48
+10xx xxxx xxxx xxxx y:16         scalar32
+0xxx xxxx xxxx xxxx              scalar16
 </pre>
 
-### Condition Codes
+### Common Instruction Encodings
+#### Condition Codes
+Condition codes for conditional instruction execution are encoded as a 4-bit field:
 <pre>
 Bits    Comment     Meaning        Name 
+
 0000    Simple      Equal          eq
 0001    Simple      Not Equal      ne
 0010    Unsigned    C set, &lt;       cs/lo    Note inverted sense of carry from ARM.
@@ -76,6 +79,56 @@ Bits    Comment     Meaning        Name
 1101    Signed      &lt;=             le 
 1110    Simple      Always 
 1111    Simple      Never          f
+</pre>
+#### Arithmetic and Logical Operations
+Arithmetic and logical operations are encoded as a 4 or 5 bit field.  When encoded as a 4 bit field substitute the least significant bit with zero - this will give access to half the instructions: mov, add, mul, and so forth.
+
+The operations are encoded as follows:
+<pre>
+00000    mov    rd, ra        rd = ra                         Move.
+00001    cmn    rd, ra        ZNCV = cc(rd + ra)              Compare values by addition.
+00010    add    rd, ra        rd = rd + ra                    Add
+00011    bic    rd, ra        rd = rd & ~ra                   Logical bit clear.
+00100    mul    rd, ra        rd = rd * ra                    Multiply.
+00101    eor    rd, ra        rd = rd ^ ra                    Logical Exclusive Or.
+00110    sub    rd, ra        rd = rd - ra                    Subtract.
+00111    and    rd, ra        rd = rd & ra                    Logical And.
+01000    mvn    rd, ra        rd = ~ra                        Not / 1s Complement.
+01001    ror    rd, ra        rd = rotate_right(rd, ra)       Rotate right.
+01010    cmp    rd, ra        ZNCV = cc(rd - ra)              Compare values.
+01011    rsb    rd, ra        rd = ra - rd                    Reverse subtract.
+01100    btst   rd, ra        Z = rd & bit(ra)                Bit test.
+01101    or     rd, ra        rd = rd or ra                   Logical or.
+01110    extu   rd, ra        rd = rd & mask(ra)              Mask left most bits.
+01111    max    rd, ra        rd = max(ra, rd)                Maximum.
+10000    bset   rd, ra        rd = rd & bit(ra)               Bit set.
+10001    min    rd, ra        rd = min(ra, rd)                Minimum.
+10010    bclr   rd, ra        rd = rd & ~bit(ra)              Bit clear.
+10011    adds2  rd, ra        rd = rd + ra * 2                Add scaled by 2.
+10100    bchg   rd, ra        rd = rd ^ bit(ra)               Bit change.
+10101    adds4  rd, ra        rd = rd + ra * 4                Add scaled by 4.
+10110    adds8  rd, ra        rd = rd + ra * 8                Add scaled by 8.
+10111    adds16 rd, ra        rd = rd + ra * 16               Add scaled by 16.
+11000    exts   rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
+11001    neg    rd, ra        rd = -ra                        Negate.
+11010    lsr    rd, ra        rd = rd &gt;&gt; ra                   Logical shift right.
+11011    clz    rd, ra        rd = count_leading_zeros(ra)    Count leading zeros.
+11100    lsl    rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
+11101    brev   rd, ra        rd = reverse(ra) &gt;&gt; (32-ra)     Reverse bits and shift right.
+11110    asr    rd, ra        rd = rd &gt;&gt;&gt; ra                  Arithmetic shift right.
+11111    abs    rd, ra        rd = abs(ra)                    Absolute value.
+
+Where:
+  All bit shifts counts are modulo 32 (ie. masked with &31).
+  bit(x) =  1 &lt;&lt; x
+  mask(x) = bit(x)-1
+</pre>
+#### Load/Store Operation Width
+The width of memory operations (ww) is encoded as follows:
+<pre>
+  ww is 00 for ld/st for u32 operations.
+  ww as 01 for lds/sts for u16 operations.
+  ww as 10 for ldb/stb for u8 operations.
 </pre>
 
 ### Scalar 16 Bit Instruction Word
@@ -116,53 +169,11 @@ Memory Operations:
 
 0010 uuuu ssss dddd    ld  rd, u*4(rs)       rd = *(rs + u*4)
 0011 uuuu ssss dddd    st  rd, u*4(rs)       *(rs + u*4) = rd
-
 </pre>
 Arithmetic and Logical Operations:
 <pre>
 010 op:5 s:4 d:4     Rd = Rd op Ra        Register with Register logical and arithmetic operations.
 011 op:4 u:5 d:4     Rd = Rd op #uuuuu    Register with Immediate logical and arithmetic operations.
-</pre>
-Where op is (use 0 for lsb if a 4 bit operation field):
-<pre>
-00000    mov    rd, ra        rd = ra                         Move.
-00001    cmn    rd, ra        ZNCV = cc(rd + ra)              Compare values by addition.
-00010    add    rd, ra        rd = rd + ra                    Add
-00011    bic    rd, ra        rd = rd & ~ra                   Logical bit clear.
-00100    mul    rd, ra        rd = rd * ra                    Multiply.
-00101    eor    rd, ra        rd = rd ^ ra                    Logical Exclusive Or.
-00110    sub    rd, ra        rd = rd - ra                    Subtract.
-00111    and    rd, ra        rd = rd & ra                    Logical And.
-01000    mvn    rd, ra        rd = ~ra                        Not / 1s Complement.
-01001    ror    rd, ra        rd = rotate_right(rd, ra)       Rotate right.
-01010    cmp    rd, ra        ZNCV = cc(rd - ra)              Compare values.
-01011    rsb    rd, ra        rd = ra - rd                    Reverse subtract.
-01100    btst   rd, ra        Z = rd & bit(ra)                Bit test.
-01101    or     rd, ra        rd = rd or ra                   Logical or.
-01110    extu   rd, ra        rd = rd & mask(ra)              Mask left most bits.
-01111    max    rd, ra        rd = max(ra, rd)                Maximum.
-10000    bset   rd, ra        rd = rd & bit(ra)               Bit set.
-10001    min    rd, ra        rd = min(ra, rd)                Minimum.
-10010    bclr   rd, ra        rd = rd & ~bit(ra)              Bit clear.
-10011    adds2  rd, ra        rd = rd + ra * 2                Add scaled by 2.
-10100    bchg   rd, ra        rd = rd ^ bit(ra)               Bit change.
-10101    adds4  rd, ra        rd = rd + ra * 4                Add scaled by 4.
-10110    adds8  rd, ra        rd = rd + ra * 8                Add scaled by 8.
-10111    adds16 rd, ra        rd = rd + ra * 16               Add scaled by 16.
-11000    exts   rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
-11001    neg    rd, ra        rd = -ra                        Negate.
-11010    lsr    rd, ra        rd = rd &gt;&gt; ra                   Logical shift right.
-11011    clz    rd, ra        rd = count_leading_zeros(ra)    Count leading zeros.
-11100    lsl    rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
-11101    brev   rd, ra        rd = reverse(ra) &gt;&gt; (32-ra)     Reverse bits and shift right.
-11110    asr    rd, ra        rd = rd &gt;&gt;&gt; ra                  Arithmetic shift right.
-11111    abs    rd, ra        rd = abs(ra)                    Absolute value.
-
-Where:
-  All bit shifts counts are modulo 32 (ie. masked with &31).
-  bit(x) =  1 &lt;&lt; x
-  mask(x) = bit(x)-1
-
 </pre>
   
 ### Scalar 32 Bit Instruction Word
@@ -209,12 +220,6 @@ Memory access:
 1010 1001 ww 1 d:5 o:16                          st&lt;w&gt; rd, o(sp)              *(sp+o) = rd
 1010 1011 ww 0 d:5 o:16                          ld&lt;w&gt; rd, o(r0)              rd = *(ra+o)
 1010 1011 ww 1 d:5 o:16                          st&lt;w&gt; rd, o(r0)              *(r0+o) = rd
-
-Where:
-  ww is 00 for ld/st for u32 operations.
-  ww as 01 for lds/sts for u16 operations.
-  ww as 10 for ldb/stb for u8 operations.
-
 </pre>
 
 Division Instructions:
@@ -260,7 +265,6 @@ Memory access:
 1110 0111 01 1 11111 s:5 o:27              sts rd, o(pc)                      Store u16 pc relative.
 1110 0111 10 0 11111 s:5 o:27              ldb rd, o(pc)                      Load u8 pc relative.
 1110 0111 10 1 11111 s:5 o:27              stb rd, o(pc)                      Store u8 pc relative.
-
 </pre>
 Arithmetic and Logical operations with 32 bit immediate:
 <pre>
