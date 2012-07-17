@@ -59,7 +59,7 @@ The program counter can't be accessed directly, due to pipeline restrictions. Tr
 
 ### Common Instruction Encodings
 #### Condition Codes
-Condition codes for conditional instruction execution are encoded as a 4-bit field:
+Condition codes _&lt;cc&gt;_ for conditional instruction execution are encoded as a 4-bit field:
 <pre>
 Bits    Comment     Meaning        Name 
 
@@ -81,7 +81,7 @@ Bits    Comment     Meaning        Name
 1111    Simple      Never          f
 </pre>
 #### Arithmetic and Logical Operations
-Arithmetic and logical operations are encoded as a 4 or 5 bit field.  When encoded as a 4 bit field substitute the least significant bit with zero - this will give access to half the instructions: mov, add, mul, and so forth.
+Arithmetic and logical operations _&lt;op&gt;_ are encoded as a 4 or 5 bit field.  When encoded as a 4 bit field substitute the least significant bit with zero - this will give access to half the instructions: mov, add, mul, and so forth.
 
 The operations are encoded as follows:
 <pre>
@@ -124,7 +124,7 @@ Where:
   mask(x) = bit(x)-1
 </pre>
 #### Load/Store Operation Width
-The width of memory operations (ww) is encoded as follows:
+The width of memory operations _&lt;w&gt;_ is encoded as follows:
 <pre>
   ww is 00 for ld/st for u32 operations.
   ww as 01 for lds/sts for u16 operations.
@@ -185,16 +185,16 @@ Branch conditionally on the comparison of two registers or a register and immedi
 
 Add a increment then branch conditionally based on a comparison:
 <pre>
-1000 cccc aaaa dddd 00ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, ra, rs, {$+o*2}    rd += ra; if (rd &lt;cc&gt; rs) then branch
-1000 cccc iiii dddd 01ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, #i, rs, {$+o*2}    rd += i;  if (rd &lt;cc&gt; rs) then branch
-1000 cccc aaaa dddd 10uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, ra, #u, {$+o*2}    rd += ra; if (rd &lt;cc&gt; u) then branch
-1000 cccc iiii dddd 11uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, #i, #u, {$+o*2}    rd += i;  if (rd &lt;cc&gt; u) then branch
+1000 cccc aaaa dddd 00ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, ra, rs, $+o*2      rd += ra; if (rd &lt;cc&gt; rs) then branch
+1000 cccc iiii dddd 01ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, #i, rs, $+o*2      rd += i;  if (rd &lt;cc&gt; rs) then branch
+1000 cccc aaaa dddd 10uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, ra, #u, $+o*2      rd += ra; if (rd &lt;cc&gt; u) then branch
+1000 cccc iiii dddd 11uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, #i, #u, $+o*2      rd += i;  if (rd &lt;cc&gt; u) then branch
 </pre>
 
 Long conditional branch and branch and link:
 <pre>
-1001 cccc 0ooo oooo oooo oooo oooo oooo    b&lt;cc&gt; {$+o*2}                      if (&lt;cc&gt;) then branch to target.
-1001 oooo 1ooo oooo oooo oooo oooo oooo    bl {$+o*2}                         Save pc to lr and branch to target.
+1001 cccc 0ooo oooo oooo oooo oooo oooo    b&lt;cc&gt; $+o*2                        if (&lt;cc&gt;) then branch to target.
+1001 oooo 1ooo oooo oooo oooo oooo oooo    bl $+o*2                           Save pc to lr and branch to target.
 </pre>
 
 Memory access:
@@ -252,11 +252,11 @@ Memory access:
 <pre>
 1110 0101 000 d:5 o:32                     lea rd, o(pc)                      rd = pc + o
 
-1110 0110 ww 0 d:5 s:5 o:27                ld&lt;ww&gt;  rd, o(rs)                  Load from address rs+o to rd+o
-1110 0110 ww 1 d:5 s:5 o:27                st&lt;ww&gt;  rd, o(rs)                  Store from rd to address rs+o
+1110 0110 ww 0 d:5 s:5 o:27                ld&lt;w&gt;  rd, o(rs)                  Load from address rs+o to rd+o
+1110 0110 ww 1 d:5 s:5 o:27                st&lt;w&gt;  rd, o(rs)                  Store from rd to address rs+o
 
-1110 0111 ww 0 11111 s:5 o:27              ld&lt;ww&gt;  rd, o(pc)                  Load pc relative.
-1110 0111 ww 1 11111 s:5 o:27              st&lt;ww&gt;  rd, o(pc)                  Store pc relative.
+1110 0111 ww 0 11111 s:5 o:27              ld&lt;w&gt;  rd, o(pc)                  Load pc relative.
+1110 0111 ww 1 11111 s:5 o:27              st&lt;w&gt;  rd, o(pc)                  Store pc relative.
 
 </pre>
 Arithmetic and Logical operations with 32 bit immediate:
