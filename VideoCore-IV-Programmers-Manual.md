@@ -46,6 +46,12 @@ Special purpose 32-bit registers:
 
 The program counter can't be accessed directly, due to pipeline restrictions. Trying to access will cause a crash, but the push/pop will safely skip over it.
 
+#### Recommended Calling Convention
+* Parameters in r0-r5
+* Return result in r0
+* Preserve registers r6+
+* Caller saves r0-r5 (if needed), Callee saves and restores r6+.
+
 ## Instructions
 
 ### Instruction Formats
