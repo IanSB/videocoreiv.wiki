@@ -19,7 +19,6 @@ No copyrighted materials are contained in this repository.
 Contributors:
 * Phire
 * Matt
-* Booto
 * Herman
 * David
 
