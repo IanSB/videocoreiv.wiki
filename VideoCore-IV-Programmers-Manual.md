@@ -161,8 +161,8 @@ Memory Operations:
 0000 010o oooo dddd    ld   rd, o*4(sp)    Load from memory relative to stack pointer.
 0000 011o oooo dddd    st   rd, o*4(sp)    Store to memory relative to stack pointer.
 
-0000 10ww ssss dddd    ld&lt;w&gt;   rd, (rs)    Load from memory.
-0000 10ww ssss dddd    st&lt;w&gt;   rd, (rs)    Store to memory.
+0000 1ww0 ssss dddd    ld&lt;w&gt;   rd, (rs)    Load from memory.
+0000 1ww1 ssss dddd    st&lt;w&gt;   rd, (rs)    Store to memory.
 
 0001 0ooo oood dddd    lea  rd, o*4(sp)    rd = sp + o*4
 
