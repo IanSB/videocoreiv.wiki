@@ -10,7 +10,9 @@ Prepare a SD card for bare metal VideoCore IV programming by the following:
 2. Download the flashing led binary from https://github.com/hermanhermitage/videocoreiv/blob/master/blinker01/blinker01.bin?raw=true.
 3. Rename this file bootcode.bin and copy it onto your SD card.
 4. Insert the SD card in your Raspberry Pi and turn on the power.
-5. If all goes well the program will be loaded and your status lead will flash in a steady on-off pattern.
+5. If all goes well the program will be loaded and your status led will flash in a steady on-off pattern.
+
+To understand how it works, check out the notes at https://github.com/hermanhermitage/videocoreiv/blob/master/blinker01/.
 
 # Setting Up Serial Terminal Connection
 
@@ -28,6 +30,5 @@ I went with the spark fun board and a set of male:female jumpers.
 * On a unix such as linux or bsd (including mac os x), minicom or gnu screen work well.
 
 All our samples will be configured to run at 115200 baud, 8 data bits, no parity, 1 stop bit, and NO flow control.  Don't forget to dial that up in your serial program.
-
 
 
