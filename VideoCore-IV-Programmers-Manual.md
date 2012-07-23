@@ -205,12 +205,12 @@ Memory access:
 1010 0000 ww1 d:5 a:5 c:4 00 b:5           st&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then *(ra+rb) = d
 
 # Conditional with 5 bit displacement
-1010 0000 ww0 d:5 a:5 c:4 10 u:5           ld&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc;&gt;) then rd = *(ra+u)
-1010 0000 ww1 d:5 a:5 c:4 10 u:5           st&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc;&gt;) then *(ra+u) = d
+1010 0000 ww0 d:5 a:5 c:4 10 u:5           ld&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc&gt;) then rd = *(ra+u)
+1010 0000 ww1 d:5 a:5 c:4 10 u:5           st&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc&gt;) then *(ra+u) = d
 
 # Conditional with post increment
-1010 0101 ww0 d:5 a:5 c:4 00 0 0000        ld&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc;&gt;) then rd = *ra++
-1010 0101 ww1 d:5 a:5 c:4 00 0 0000        st&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc;&gt;) then *ra++ = rd
+1010 0101 ww0 d:5 a:5 c:4 00 0 0000        ld&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc&gt;) then rd = *ra++
+1010 0101 ww1 d:5 a:5 c:4 00 0 0000        st&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc&gt;) then *ra++ = rd
 
 # 12 bit displacement
 1010 001o ww0 d:5 a:5 o:11                 ld&lt;w&gt; rd, o(ra)              rd = *(ra+o)
