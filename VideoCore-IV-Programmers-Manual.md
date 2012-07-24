@@ -116,11 +116,11 @@ The operations are encoded as follows:
 10111    adds16 rd, ra        rd = rd + ra * 16               Add scaled by 16.
 11000    exts   rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
 11001    neg    rd, ra        rd = -ra                        Negate.
-11010    lsr    rd, ra        rd = rd &gt;&gt; ra                   Logical shift right.
+11010    lsr    rd, ra        rd = rd &gt;&gt;&gt; ra                  Logical shift right.
 11011    clz    rd, ra        rd = count_leading_zeros(ra)    Count leading zeros.
 11100    lsl    rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
 11101    brev   rd, ra        rd = reverse(ra) &gt;&gt; (32-ra)     Reverse bits and shift right.
-11110    asr    rd, ra        rd = rd &gt;&gt;&gt; ra                  Arithmetic shift right.
+11110    asr    rd, ra        rd = rd &gt;&gt; ra                   Arithmetic shift right.
 11111    abs    rd, ra        rd = abs(ra)                    Absolute value.
 
 Where:
@@ -152,12 +152,12 @@ Memory Operations:
 <pre>
 0000 0010 0bbm mmmm    pop    rb-rm        Pop registers from stack (highest first).
 0000 0010 1bbm mmmm    push   rb-rm        Push registers to stack (lowest first).
-0000 0011 0bbm mmmm    popl   rb-rm        Pop registers from stack and final value into pc.
-0000 0011 1bbm mmmm    pushl  rb-rm        Push lr followed by registers onto stack.
+0000 0011 0bbm mmmm    pop    rb-rm, pc    Pop registers from stack and final value into pc.
+0000 0011 1bbm mmmm    push   rb-rm, lr    Push lr followed by registers onto stack.
 
                                            where: 
                                            - rb is r0, r6, r16, or r24 for bb == 00, 01, 10, 11.
-                                           - rm = (rb+m+1)&31
+                                           - rm = (rb+m)&31
 
 0000 010o oooo dddd    ld   rd, o*4(sp)    Load from memory relative to stack pointer.
 0000 011o oooo dddd    st   rd, o*4(sp)    Store to memory relative to stack pointer.
