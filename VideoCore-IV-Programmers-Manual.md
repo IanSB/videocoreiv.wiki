@@ -261,8 +261,8 @@ Memory access:
 1110 0110 ww 0 d:5 s:5 o:27                ld&lt;w&gt;  rd, o(rs)                  Load from address rs+o to rd+o
 1110 0110 ww 1 d:5 s:5 o:27                st&lt;w&gt;  rd, o(rs)                  Store from rd to address rs+o
 
-1110 0111 ww 0 11111 s:5 o:27              ld&lt;w&gt;  rd, o(pc)                  Load pc relative.
-1110 0111 ww 1 11111 s:5 o:27              st&lt;w&gt;  rd, o(pc)                  Store pc relative.
+1110 0111 ww 0 d:5 11111 o:27              ld&lt;w&gt;  rd, o(pc)                  Load pc relative.
+1110 0111 ww 1 d:5 11111 o:27              st&lt;w&gt;  rd, o(pc)                  Store pc relative.
 
 </pre>
 Arithmetic and Logical operations with 32 bit immediate:
