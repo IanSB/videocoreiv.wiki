@@ -132,8 +132,9 @@ Where:
 The width of memory operations _&lt;w&gt;_ is encoded as follows:
 <pre>
   ww is 00 for ld/st for u32 operations.
-  ww as 01 for lds/sts for u16 operations.
+  ww as 01 for ldh/sth for u16 operations.
   ww as 10 for ldb/stb for u8 operations.
+  ww as 11 for ldhs for s16 load operation.
 </pre>
 
 ### Scalar 16 Bit Instruction Word
@@ -217,9 +218,13 @@ Memory access:
 1010 001o ww1 d:5 a:5 o:11                 st&lt;w&gt; rd, o(ra)              *(ra+o) = rd
 
 # 16 bit displacement
+1010 1000 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(r24)             rd = *(r24+o)
+1010 1000 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(r24)             *(r24+o) = rd
 1010 1001 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(sp)              rd = *(sp+o)
 1010 1001 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(sp)              *(sp+o) = rd
-1010 1011 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(r0)              rd = *(ra+o)
+1010 1010 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(pc)              rd = *(pc+o)
+1010 1010 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(pc)              *(pc+o) = rd
+1010 1011 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(r0)              rd = *(r0+o)
 1010 1011 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(r0)              *(r0+o) = rd
 </pre>
 
