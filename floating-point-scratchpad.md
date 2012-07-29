@@ -11,3 +11,23 @@ The length of op is unknown (3-6 bits, probably 4) and its possible that 0 is th
     start.elf:0806FC5C    1100 1000 1000 0000 0011 1111 0100 0000 ; c880 3f40
 
 Looks like it decodes to `fcmp r7, #0`
+
+
+Ops:
+
+     0:
+     1:
+     2:
+     3:
+     4: fcmp?
+     5:
+     6:
+     7: fcmp?
+     8:
+     9:
+    10:
+    11:
+    12:
+    13:
+    14:
+    15:
