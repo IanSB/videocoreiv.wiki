@@ -22,7 +22,7 @@ Ops:
      4: fcmp?
      5:
      6:
-     7: fcmp?
+     7: fcmpint ? compare floating point with integer?
      8:
      9:
     10:
