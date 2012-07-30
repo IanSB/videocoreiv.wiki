@@ -255,7 +255,7 @@ Where:
 
 Floating Point Operations:
 <pre>
-1100 100 fop:4 d:5 a:5 c:4 00 b:5          &lt;fop&gt;&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) then rd = ra fop ra
+1100 100 fop:4 d:5 a:5 c:4 00 b:5          &lt;fop&gt;&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) then rd = ra fop rb
 
 Where:
   fop is an operation according to the 4 bit floating point operation table:
