@@ -251,8 +251,20 @@ Where:
 
   cc is a condition code test (see condition code table):
     eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
-
 </pre>
+
+Floating Point Operations:
+<pre>
+1100 100 fop:4 d:5 a:5 c:4 00 b:5          &lt;fop&gt;&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) then rd = ra fop ra
+
+Where:
+  fop is an operation according to the 4 bit floating point operation table:
+    fadd, fsub, fmul, fdiv, fcmp, fabs, frsb, fmax, frcp, frsqrt, fnmul, fmin, fld1, fld0, fop14?, fop15?
+
+  cc is a condition code test (see condition code table);
+    eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
+</pre>
+
 ### Scalar 48 Bit Instruction Word
 Memory access:
 <pre>
