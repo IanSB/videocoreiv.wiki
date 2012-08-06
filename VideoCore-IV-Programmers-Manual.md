@@ -35,7 +35,10 @@ Contributors:
 
 ### Register Configuration
 General purpose 32-bit registers:
-- r0, r1, ..., r15.
+- r0, r1, ..., r15 are used for both integer, logical and floating point operations.
+
+Extended registers:
+- r16, r17, ..., r24 are available for integer, logical and floating point operations in a range of instructions.
 
 Special purpose 32-bit registers:
 - sp or r25 the stack pointer.
