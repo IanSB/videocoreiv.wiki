@@ -35,7 +35,7 @@ Contributors:
 
 The scalar processor can load and store byte (b), half word (h or s16/u16) and word (u32) quantities to/from memory.
 
-The scalar processor uses 2's complement encoding for arithmetic operations and IEEE 754 single precision floating point format for floating point operations.
+The scalar processor uses 2's complement encoding for arithmetic operations and IEEE 754 single precision floating point format (binary32) for floating point operations.
 
 The vector (or multimedia) instructions can process up to 16 quantities at a time in a SIMD fashion.  The vector unit has a 64x64 register bank - that can be addressed in horizontal or vertical fashion to select a horizontal or vertical slice of 16 adjacent values.
 
