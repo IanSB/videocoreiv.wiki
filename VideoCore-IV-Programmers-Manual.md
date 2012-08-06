@@ -33,6 +33,12 @@ Contributors:
 
 ### Data Formats
 
+The scalar processor can load and store byte (b), half word (h or s16/u16) and word (u32) quantities to/from memory.
+
+The scalar processor uses 2's complement encoding for arithmetic operations and IEEE 754 single precision floating point format for floating point operations.
+
+The vector (or multimedia) instructions can process up to 16 8 and 16 bit quantities at a time.
+
 ### Register Configuration
 General purpose 32-bit registers:
 - r0, r1, ..., r15 are used for both integer, logical and floating point operations.
