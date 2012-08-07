@@ -21,7 +21,7 @@
 
     <tr><td>7E600000</td><td>SMI?</td><td>???</td><td></td></tr>
     <tr><td>7E804000</td><td>BSC1</td><td>Documentation</td><td></td></tr>
-    <tr><td>7E805000</td><td>BSC1</td><td>Documentation</td><td>Used for HDMI interface </td></tr>
+    <tr><td>7E805000</td><td>BSC2</td><td>Documentation</td><td>Used for HDMI interface </td></tr>
     <tr><td>7E980000</td><td>USB</td><td>Documentation</td><td></td></tr>
 
     <tr><td>7EE00000</td><td>DRAM Controller</td><td>bootcode.bin</td><td></td></tr>
