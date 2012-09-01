@@ -355,10 +355,10 @@ Vector data operations:
 5-bit opcode is denoted by 'v'; not sure what the ops actually are yet.
 Also, I'm not sure about the x-coordinate ('b') of the first operand, and not sure about the non-immediate 2nd operand at all.
 <pre>
-1111 01 v:5 w:2 a:6 u:12 0 x:2 u d:6 u:3 b:2 u      V&lt;op&gt; H[w:|X|Y](y, x), H[w:|X|Y](a, b), &lt;OP2 UNKNOWN&gt;
+1111 01 v:5 w:2 u a:6 u:12 0 x:2 u d:6 u:3 b:2 u      V&lt;op&gt; H[w:|X|Y](y, x), H[w:|X|Y](a, b), &lt;OP2 UNKNOWN&gt;
     2nd operand is vector register; currently unknown
 
-1111 01 v:5 w:2 a:6 u:6 i:6 1 x:2 u d:6 u:3 b:2 u   V&lt;op&gt; H[w:|X|Y](y, x), H[w:|X|Y](a, b), #i
+1111 01 v:5 w:2 u a:6 u:6 i:6 1 x:2 u d:6 u:3 b:2 u   V&lt;op&gt; H[w:|X|Y](y, x), H[w:|X|Y](a, b), #i
     2nd operand is 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 </pre>
 
