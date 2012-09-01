@@ -22,13 +22,14 @@ Contributors:
 * Booto
 * Herman
 * David
+* thubble
 
 ## Notes
 1. NOTE: This is in a very early state and is of limited accuracy.  This is an early release by request.
 2. Mnemonics wont match official VideoCore IV due to this being an independent work.  That said we have tried to match up names with the existing names in the Alphamosaic and Broadcom patents.
 3. Not all instructions have been tested at this stage.
 4. Mnemonics have been aligned vaguely with ARM, AVR given the expected audience (Raspberry Pi users).  They are subject to change.
-5. Vector instructions to come soon.
+5. Vector instructions are a work in progress, and all information is very preliminary (even moreso than the rest of this document).
 
 ## Programmer's Model
 
@@ -293,4 +294,73 @@ Arithmetic and Logical operations with 32 bit immediate:
 1110 11 s:5 d:5 u:32                       add rd, rs, #u                     rd = rs + u
 </pre>
 
-### Vector Instructions
+## Vector Instructions
+As stated above, the Vector Register File (VRF) is a 64x64 matrix of 8-bit integer "cells". These cells can be accessed in a variety of different ways:
+- Horizontal rows or vertical columns
+- 8, 16, or 32-bit values
+- Note that the vector unit always operates on exactly 16 input values, the only difference being the bit width of each value.
+
+The following lists are preliminary, incomplete, and possibly inaccurate. The mnemonic "P(y, x)" denotes a single 8-bit cell at coordinates (y, x).
+
+Horizontal vs. vertical (these return an array of 16 values in SIMD fashion):
+<pre>
+H(y, x)      Horizontal row      P(y, x); P(y, x+1); ...; P(y, x+15)
+V(y, x)      Vertical column     P(y, x); P(y+1, x); ...; P(y+15, x)
+</pre>
+
+Bit width (see explanation below):
+<pre>
+PX(y, x)      16-bit cell               [P(y, x)]+[P(y, x+16)&lt;&lt;8]
+PY(y, x)      32-bit cell               [P(y, x)]+[P(y, x+16)&lt;&lt;8]+[P(y, x+32)&lt;&lt;16]+[P(y, x+48)&lt;&lt;24]
+HX(y, x)      16-bit Horizontal row     PX(y, x); PX(y, x+1); ...; PX(y, x+15)
+VX(y, x)      16-bit Vertical column    PX(y, x); PX(y+1, x); ...; PX(y+15, x)
+
+32-bit: same pattern as 16-bit
+HY(y, x)
+VY(y, x)
+</pre>
+
+Notes:
+- Byte order is little-endian, meaning that for PX(y, x), P(y, x) stores the least-significant byte and P(y, x+16) stores the most-significant.
+- For bit values &gt; 8, the bytes of the word/halfword are always separated by 16 horizontal cells, regardless of if the access is horizontal or vertical. For instance:
+<pre>
+PY(1, 0)      [P(1, 0)]+[P(1, 16)&lt;&lt;8]+[P(1, 32)&lt;&lt;16]+[P(y, 48)&lt;&lt;24]
+PY(1, 1)      [P(1, 1)]+[P(1, 17)&lt;&lt;8]+[P(1, 33)&lt;&lt;16]+[P(y, 49)&lt;&lt;24]
+The first bytes of HY(1, 0) and VY(1, 0) are the same.
+</pre>
+
+I've used the identifier 'w' to represent the 2 bytes indicating the bit width:
+<pre>
+  00 for 8-bit values.    (H, V)
+  01 for 16-bit values.   (HX, VX)
+  10 for 32-bit values.   (HY, VY)
+  11 unknown (see below)
+</pre>
+A note about '11' - I have seen it used in some cases. It's possibly to indicate loading smaller values with sign extension, or possibly '10' indicates 24-bit - although I've always seen '10' used to load data in 64-byte increments).
+
+I haven't found any code that seems to use vertical access, so I'm not sure exactly what bit indicates that. Therefore I haven't included that in the instruction formats. Also, in all code I've encountered, the y coordinate seems to be indicated by a 6-bit values (allowing access to each of the 64 rows); while the x coordinate is indicated by a 2-bit value (shifted left 4 bits to indicate the 0, 16, 32, or 48 column offset). This may not be correct in all cases, and I suspect these values may be reversed if the access is vertical.
+
+### Vector 48 Bit Instruction Word
+Memory access:
+<pre>
+1111 00 u:2 0 u:2 w:2 u:16 s:3 u x:2 u y:6 u:6    Vld H[w:|X|Y](y, x), (r[s])
+    Load 16 values from address in scalar register rs into the VRF destination
+
+1111 00 u:2 1 u:2 w:2 u y:6 u:9 s:3 u:13 x:2 u    Vst H[w:|X|Y](y, x), (r[s])
+    Store 16 values from VRF source into the address in scalar register rs
+</pre>
+Note that load/store, like all vector operations, always operate on 16 values. So loading 32-bit values will load 64 bytes from memory at once.
+
+Vector data operations:
+5-bit opcode is denoted by 'v'; not sure what the ops actually are yet.
+Also, I'm not sure about the x-coordinate ('b') of the first operand, and not sure about the non-immediate 2nd operand at all.
+<pre>
+1111 01 v:5 w:2 a:6 u:12 0 x:2 u d:6 u:3 b:2 u      V&lt;op&gt; H[w:|X|Y](y, x), H[w:|X|Y](a, b), &lt;OP2 UNKNOWN&gt;
+    2nd operand is vector register; currently unknown
+
+1111 01 v:5 w:2 a:6 u:6 i:6 1 x:2 u d:6 u:3 b:2 u   V&lt;op&gt; H[w:|X|Y](y, x), H[w:|X|Y](a, b), #i
+    2nd operand is 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
+</pre>
+
+### Vector 80 Bit Instruction Word
+Coming soon. Format of the first 48 bits is nearly identical to 48-bit (above).
