@@ -329,36 +329,60 @@ PY(1, 1)      [P(1, 1)]+[P(1, 17)&lt;&lt;8]+[P(1, 33)&lt;&lt;16]+[P(y, 49)&lt;&l
 The first bytes of HY(1, 0) and VY(1, 0) are the same.
 </pre>
 
-I've used the identifier 'w' to represent the 2 bytes indicating the bit width:
+### Argument format
+Vector instruction arguments are normally 10 bits long. The first 4 bits describe the nature of the argument as well as the X coordinate; the last 6 bits simply give the exact Y coordinate (row):
 <pre>
-  00 for 8-bit values.    (H, V)
-  01 for 16-bit values.   (HX, VX)
-  10 for 32-bit values.   (HY, VY)
-  11 unknown (see below)
-</pre>
-A note about '11' - I have seen it used in some cases. It's possibly to indicate loading smaller values with sign extension, or possibly '10' indicates 24-bit - although I've always seen '10' used to load data in 64-byte increments).
+Horizontal:
+0000      H(y, 0)
+0010      H(y, 16)
+0100      H(y, 32)
+0110      H(y, 48)
+1000      HX(y, 0)
+1010      HX(y, 32)
+1100      HY(y, 0)
 
-I haven't found any code that seems to use vertical access, so I'm not sure exactly what bit indicates that. Therefore I haven't included that in the instruction formats. Also, in all code I've encountered, the y coordinate seems to be indicated by a 6-bit values (allowing access to each of the 64 rows); while the x coordinate is indicated by a 2-bit value (shifted left 4 bits to indicate the 0, 16, 32, or 48 column offset). This may not be correct in all cases, and I suspect these values may be reversed if the access is vertical.
+Vertical:
+0001      V(y, 0)
+0011      V(y, 16)
+0101      V(y, 32)
+0111      V(y, 48)
+1001      VX(y, 0)
+1011      VX(y, 32)
+1101      VY(y, 0)
+
+Other:
+1110      Indicates value comes from a scalar register
+1111      UNKNOWN - may indicate immediate, or instruction repetition??
+</pre>
 
 ### Vector 48 Bit Instruction Word
+A note about endian order: The VideoCore is little-endian, but appears to organize instructions in 16-bit halfword chunks. This is confirmed by the available patents as well as my own observations. As a result, for the vector instruction formats, I've used the following byte order for the format:
+<pre>
+I[1], I[0], I[3], I[2], I[5], I[4], I[7], I[6], I[9], I[8]
+</pre>
+I've only looked at vector instructions, so I haven't changed any of the above sections.
+
+Note: The mnemonics (a, b, d) denote arguments, and the generic R(a|b|d)(y, x) describe their usage. See the description above. Also, some may be scalar registers or immediate values, there may be instruction repetition/increment flags, etc... To be determined.
+
+The mnemonic 'u' denotes an unknown value.
+
 Memory access:
 <pre>
-1111 00 u:2 0 u:2 w:2 u:16 s:3 u x:2 u y:6 u:6    Vld H[w:|X|Y](y, x), (r[s])
-    Load 16 values from address in scalar register rs into the VRF destination
+1111 00 u:2 0 u:7 d:10 u:19 s:3    Vld Rd(y, x), (r[s])
+    Load 16 values from address in scalar register rs into the VRF destination Rd(y, x)
 
-1111 00 u:2 1 u:2 w:2 u y:6 u:9 s:3 u:13 x:2 u    Vst H[w:|X|Y](y, x), (r[s])
-    Store 16 values from VRF source into the address in scalar register rs
+1111 00 u:2 1 u:17 a:10 u:9 s:3    Vst Ra(y, x), (r[s])
+    Store 16 values from VRF source Ra(y, x) into the address in scalar register rs
 </pre>
 Note that load/store, like all vector operations, always operate on 16 values. So loading 32-bit values will load 64 bytes from memory at once.
 
 Vector data operations:
-5-bit opcode is denoted by 'v'; not sure what the ops actually are yet.
-Also, I'm not sure about the x-coordinate ('b') of the first operand, and not sure about the non-immediate 2nd operand at all.
+6-bit opcode is denoted by 'v'; not sure what the ops actually are yet.
 <pre>
-1111 01 v:5 w:2 u a:6 u:12 0 x:2 u d:6 u:3 b:2 u      V&lt;op&gt; H[w:|X|Y](y, x), H[w:|X|Y](a, b), &lt;OP2 UNKNOWN&gt;
-    2nd operand is vector register; currently unknown
+1111 01 v:6 u:4 d:10 a:10 u 0 b:10      V&lt;op&gt; Rd(y, x), Ra(y, x), Rb(y, x)
+    2nd operand is vector register
 
-1111 01 v:5 w:2 u a:6 u:6 i:6 1 x:2 u d:6 u:3 b:2 u   V&lt;op&gt; H[w:|X|Y](y, x), H[w:|X|Y](a, b), #i
+1111 01 v:6 u:4 d:10 a:10 u 1 u:4 i:6   V&lt;op&gt; Rd(y, x), Ra(y, x), #i
     2nd operand is 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 </pre>
 
