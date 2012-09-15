@@ -362,29 +362,70 @@ I[1], I[0], I[3], I[2], I[5], I[4], I[7], I[6], I[9], I[8]
 </pre>
 I've only looked at vector instructions, so I haven't changed any of the above sections.
 
-Note: The mnemonics (a, b, d) denote arguments, and the generic R(a|b|d)(y, x) describe their usage. See the description above. Also, some may be scalar registers or immediate values, there may be instruction repetition/increment flags, etc... To be determined.
+Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above. Also, some may be scalar registers or immediate values, there may be instruction repetition/increment flags, etc... To be determined.
 
 The mnemonic 'u' denotes an unknown value.
 
 Memory access:
 <pre>
-1111 00 u:2 0 u:7 d:10 u:19 s:3    Vld Rd(y, x), (r[s])
-    Load 16 values from address in scalar register rs into the VRF destination Rd(y, x)
+1111 00 u:2 0 u:7 d:10 u:19 s:3    Vld R_d, (r[s])
+    Load 16 values from address in scalar register rs into the VRF destination R_d
 
-1111 00 u:2 1 u:17 a:10 u:9 s:3    Vst Ra(y, x), (r[s])
-    Store 16 values from VRF source Ra(y, x) into the address in scalar register rs
+1111 00 u:2 1 u:17 a:10 u:9 s:3    Vst R_a, (r[s])
+    Store 16 values from VRF source R_a into the address in scalar register rs
 </pre>
 Note that load/store, like all vector operations, always operate on 16 values. So loading 32-bit values will load 64 bytes from memory at once.
 
 Vector data operations:
 6-bit opcode is denoted by 'v'; not sure what the ops actually are yet.
 <pre>
-1111 01 v:6 u:4 d:10 a:10 u 0 b:10      V&lt;op&gt; Rd(y, x), Ra(y, x), Rb(y, x)
+1111 01 v:6 u:4 d:10 a:10 u 0 b:10
+    V&lt;op&gt; R_d, R_a, Rb(y, x)
     2nd operand is vector register
 
-1111 01 v:6 u:4 d:10 a:10 u 1 u:4 i:6   V&lt;op&gt; Rd(y, x), Ra(y, x), #i
+1111 01 v:6 u:4 d:10 a:10 u 1 u:4 i:6
+    V&lt;op&gt; R_d, R_a, #i
     2nd operand is 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 </pre>
 
 ### Vector 80 Bit Instruction Word
-Coming soon. Format of the first 48 bits is nearly identical to 48-bit (above).
+Format of the first 48 bits is very similar to 48-bit (above). The main difference is that there are flags for repeating an instruction a specified number of times, and additional vector addressing modes.
+
+Each argument, in addition to the 10 bits described above, has an additional 6 bits which are flags describing additional options for the argument (repeat/increment, scalar, offset, etc.) The exact format is not completely known, so is not currently described in the documentation below. The mnemonics (f_d, f_a, f_b) denote the flags for each argument.
+
+The mnemonic 'r' describes a 3-bit argument indicating the number of times to repeat the instruction; the flags for each argument may describe how the x/y coordinates are incremented each iteration, but the exact format is not currently known.
+<pre>
+000      Do not repeat
+001      Repeat 2x
+010      Repeat 4x
+011      Repeat 8x
+100      Repeat 16x
+101      Repeat 32x
+110      Repeat 48x
+111      Repeat 64x
+	
+NOTE: The above may not be 100% accurate.
+</pre>
+
+Memory access:
+<pre>
+1111 10 u:2 0 u:4 r:3 d:10 u:15 k:7 f_d:6 u:21 s:3 j:2
+    Vld R_d, (r[s] {+ #(j&lt;&lt;7 | k)}) {REP r}
+    Load 16 values from address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k), into the VRF destination R_d
+
+1111 10 u:2 1 u:4 r:3 u:10 a:10 u:5 k:7 u:6 f_a:6 u:15 s:3 j:2
+    Vst R_a, (r[s] {+ #(j&lt;&lt;7 | k)}) {REP r}
+    Store 16 values from VRF source R_a into the address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k)
+</pre>
+
+Vector data operations:
+6-bit opcode is denoted by 'v'; not sure what the ops actually are yet.
+<pre>
+1111 11 v:6 u r:3 d:10 a:10 u 0 b:10 f_d:6 f_a:6 u:14 f_b:6
+    V&lt;op&gt; R_d, R_a, R_b {REP r}
+    2nd operand is vector register
+
+1111 11 v:6 u r:3 d:10 a:10 u 1 k:10 f_d:6 f_a:6 u:14 j:6
+    V&lt;op&gt; R_d, R_a, #(j&lt;&lt;10 | k) {REP r}
+    2nd operand is 16-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
+</pre>
