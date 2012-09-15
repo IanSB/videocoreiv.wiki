@@ -380,7 +380,7 @@ Vector data operations:
 6-bit opcode is denoted by 'v'; not sure what the ops actually are yet.
 <pre>
 1111 01 v:6 u:4 d:10 a:10 u 0 b:10
-    V&lt;op&gt; R_d, R_a, Rb(y, x)
+    V&lt;op&gt; R_d, R_a, R_b
     2nd operand is vector register
 
 1111 01 v:6 u:4 d:10 a:10 u 1 u:4 i:6
