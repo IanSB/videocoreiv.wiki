@@ -1,5 +1,6 @@
 <table>
   <tr><th>Base</th><th>Name</th><th>Found in</th><th>Comments</th></tr>
+    <tr><td>7E002000</td><td>VC Interrupt Control</td><td>loader.bin</td><td></td></tr>
     <tr><td>7E003000</td><td>Timers</td><td>Documentation</td><td></td></tr>
     <tr><td>7E007000</td><td>DMA0-14</td><td>Documentation</td><td></td></tr>
     <tr><td>7E00B000</td><td>Interrupt control</td><td>Documentation</td><td></td></tr>
