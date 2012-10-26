@@ -377,15 +377,83 @@ Memory access:
 Note that load/store, like all vector operations, always operate on 16 values. So loading 32-bit values will load 64 bytes from memory at once.
 
 Vector data operations:
-6-bit opcode is denoted by 'v'; not sure what the ops actually are yet.
+6-bit opcode is denoted by 'v'. See operations list below.
 <pre>
-1111 01 v:6 u:4 d:10 a:10 u 0 b:10
+1111 01 u v:6 u:3 d:10 a:10 u 0 b:10
     V&lt;op&gt; R_d, R_a, R_b
     2nd operand is vector register
 
-1111 01 v:6 u:4 d:10 a:10 u 1 u:4 i:6
+1111 01 u v:6 u:3 d:10 a:10 u 1 u:4 i:6
     V&lt;op&gt; R_d, R_a, #i
     2nd operand is 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
+</pre>
+
+The operations are encoded as follows:
+<pre>
+000000    mov      Move.
+000001    ???
+000010    Vcmbod   Combine - odd indexes of R_a followed by odd indexes of R_b.
+000011    Vcmbev   Combine - even indexes of R_a followed by even indexes of R_b.
+000100    Valtl    intersperse (alternate) lower 8 cells from Va & Vb. (Va[0], Vb[0], Va[1], Vb[1], ...)
+000101    Valtu    intersperse (alternate) upper 8 cells from Va & Vb. (Va[8], Vb[8], Va[9], Vb[9], ...)
+000110    ???
+000111    ???
+001000    Vlsl     Logical shift left.  R_d[i] = R_a[i] &lt;&lt; R_b[i]
+001001    ???
+001010    Vlsr     Logical shift right. R_d[i] = R_a[i] &gt;&gt; R_b[i]
+001011    ???
+001100    ???
+001101    ???
+001110    ???
+001111    ???
+010000    Vand     Bitwise AND   R_d[i] = R_a[i] &amp; R_b[i]
+010001    Vor      Bitwise OR    R_d[i] = R_a[i] | R_b[i]
+010010    Veor     Bitwise XOR   R_d[i] = R_a[i] ^ R_b[i]
+010011    Vandn    Bitwise NAND  R_d[i] = R_a[i] &amp; ~(R_b[i])
+010100    Vpopcnt  Population count   R_d[i] = (# of nonzero bits in R_a[i]) + (# of nonzero bits in R_b[i])
+010101    ???
+010110    ???
+010111    ???
+011000    Vmin     Minimum       R_d[i] = MIN(R_a[i], R_b[i])
+011001    Vmax     Maximum       R_d[i] = MAX(R_a[i], R_b[i])
+011010    Vdist    Distance      R_d[i] = ABS(R_a[i] - R_b[i])
+011011    Vdist (?) Same as 011010 ???
+011100    Vmin (?) Same as 011000 ???
+011101    ???
+011110    ???
+011111    Vcmpgt   Compare       R_d[i] = 0x01 if (R_a[i] &gt; R_b[i]); 0x00 otherwise
+100000    Vadd     Add           R_d[i] = R_a[i] + R_b[i]
+100001    Vadd (?) Same as above ???
+100010    Vadd (?) Same as above ???
+100011    Vadd (?) Same as above ???
+100100    Vsub     Subtract      R_d[i] = R_a[i] - R_b[i]
+100101    Vsub (?) Same as above ???
+100110    Vsub (?) Same as above ???
+100111    Vsub (?) Same as above ???
+101000    Vrsb     Rev. Subtract R_d[i] = R_b[i] - R_a[i]
+101001    Vrsb (?) Same as above ???
+101010    Vrsb (?) Same as above ???
+101011    Vrsb (?) Same as above ???
+101100    ???
+101101    ???
+101110    ???
+101111    ???
+110000    Vmul     Multiply      R_d[i] = R_a[i] * R_b[i]
+110001    Vmul (?) Same as above ???
+110010    ???
+110011    ???
+110100    ???
+110101    ???
+110110    ???
+110111    ???
+111000    ???
+111001    ???
+111010    ???
+111011    ???
+111100    ???
+111101    ???
+111110    ???
+111111    ???
 </pre>
 
 ### Vector 80 Bit Instruction Word
@@ -419,13 +487,13 @@ Memory access:
 </pre>
 
 Vector data operations:
-6-bit opcode is denoted by 'v'; not sure what the ops actually are yet.
+6-bit opcode is denoted by 'v'. Seems to be same opcodes as 48-bit (see above).
 <pre>
-1111 11 v:6 u r:3 d:10 a:10 u 0 b:10 f_d:6 f_a:6 u:14 f_b:6
+1111 11 u v:6 r:3 d:10 a:10 u 0 b:10 f_d:6 f_a:6 u:14 f_b:6
     V&lt;op&gt; R_d, R_a, R_b {REP r}
     2nd operand is vector register
 
-1111 11 v:6 u r:3 d:10 a:10 u 1 k:10 f_d:6 f_a:6 u:14 j:6
+1111 11 u v:6 r:3 d:10 a:10 u 1 k:10 f_d:6 f_a:6 u:14 j:6
     V&lt;op&gt; R_d, R_a, #(j&lt;&lt;10 | k) {REP r}
     2nd operand is 16-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 </pre>
