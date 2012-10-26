@@ -14,7 +14,7 @@
     <tr><td>7E204000</td><td>SPI0</td><td>Documentation</td><td></td></tr>
     <tr><td>7E205000</td><td>BSC0</td><td>Documentation</td><td>AKA I2C</td></tr>
 
-    <tr><td>7E20F000</td><td>Dragon</td><td></td><td>Not accessible via the ARM core.</td></tr>
+    <tr><td>7E20F000</td><td>Dragon (OTP Storage)</td><td></td><td>Not accessible via the ARM core.</td></tr>
 
     <tr><td>7E215000</td><td>Auxiliaries</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
 
