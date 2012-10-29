@@ -41,7 +41,7 @@ This is an (undocumented) alternate interface to the MMC card used by bootcode.b
 ### Registers:
 <table>
   <tr><th>Register</th><th>Name</th><th>Comments</th></tr>
-    <tr><td>0x0</td><td>MMC Command</td><td></td></tr>
+    <tr><td>0x0</td><td><a href="#wiki-mmccmdreg">MMC Command</a></td><td></td></tr>
     <tr><td>0x4</td><td>MMC Command Argument</td><td>The command argument should be written here before the command is written to 0x0</td></tr>
     <tr><td>0x8</td><td></td><td></td></tr>
     <tr><td>0xc</td><td></td><td>Set to 0x19</td></tr>
@@ -49,7 +49,7 @@ This is an (undocumented) alternate interface to the MMC card used by bootcode.b
     <tr><td>0x14</td><td></td><td></td></tr>
     <tr><td>0x18</td><td></td><td></td></tr>
     <tr><td>0x1c</td><td></td><td></td></tr>
-    <tr><td>0x20</td><td>Status</td><td>Bit 0: Data in buffer</td></tr>
+    <tr><td>0x20</td><td><a href="#wiki-mmcresp">Status</a></td><td></td></tr>
     <tr><td>0x24</td><td></td><td></td></tr>
     <tr><td>0x28</td><td></td><td>Set to 1</td></tr>
     <tr><td>0x2c</td><td></td><td></td></tr>
@@ -57,10 +57,10 @@ This is an (undocumented) alternate interface to the MMC card used by bootcode.b
     <tr><td>0x34</td><td></td><td></td></tr>
     <tr><td>0x38</td><td></td><td>Set to 0xA</td></tr>
     <tr><td>0x3c</td><td></td><td></td></tr>
-    <tr><td>0x40</td><td>Data</td><td>Data from the MMC card can be read from here 4 bytes at a time.</td></tr>
+    <tr><td>0x40</td><td>Data</td><td>Data from the MMC card can be read from this FIFO 4 bytes at a time.</td></tr>
 </table>
 
-### MMC Command Register
+#### <a name="mmccmdreg"></a>MMC Command Register
 
 <table>
   <tr><th>Bit(s)</th><th>Field Name</th><th>Type</th><th>Comments</th></tr>
@@ -70,6 +70,14 @@ This is an (undocumented) alternate interface to the MMC card used by bootcode.b
     <tr><td>11</td><td>Unknown bit</td><td>?/W</td><td>Set this to zero when executing TRANSFER_STOP or one when executing READ_MULTIPLE_BLOCKS</td></tr>
     <tr><td>10:8</td><td></td><td></td><td></td></tr>
     <tr><td>7:0</td><td>Command</td><td>?/W</td><td>The command according to the MMC spec.</td></tr>
+</table>
+
+#### <a name="mmcresp"></a>Status Register
+
+<table>
+  <tr><th>Bit(s)</th><th>Field Name</th><th>Type</th><th>Comments</th></tr>
+    <tr><td>31:1</td><td>?</td><td></td><td>Bits 7:5 and 3 are sometimes returned from a function.</td></tr>
+    <tr><td>0</td><td>FIFO Status</td><td>RO</td><td>Set when there is data in the FIFO (Data Register 0x40)</td></tr>
 </table>
 
 ## <a name="dragon"></a>Dragon (OTP)
