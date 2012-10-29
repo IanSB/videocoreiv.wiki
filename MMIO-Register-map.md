@@ -9,7 +9,7 @@
 
     <tr><td>7E200000</td><td>GPIOs</td><td>Documentation</td><td></td></tr>
     <tr><td>7E201000</td><td>UART0</td><td>Documentation</td><td></td></tr>
-    <tr><td>7E202000</td><td>MMC</td><td>bootcode.bin</td><td>Alternate interface to MMC/SD cards.</td></tr>
+    <tr><td>7E202000</td><td><a href="#wiki-altmmc">Alternate MMC</a></td><td>bootcode.bin</td><td>Alternate interface to MMC/SD cards.</td></tr>
     <tr><td>7E203000</td><td>PCM</td><td>Documentation</td><td></td></tr>
     <tr><td>7E204000</td><td>SPI0</td><td>Documentation</td><td></td></tr>
     <tr><td>7E205000</td><td>BSC0</td><td>Documentation</td><td>AKA I2C</td></tr>
@@ -30,3 +30,33 @@
     <tr><td>7EE06000</td><td>DRAM stuff?</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE07000</td><td>DRAM stuff?</td><td>bootcode.bin</td><td></td></tr>
 </table>
+
+
+## <a name="altmmc"></a>Alternate MMC Controller.
+
+**Base:** 0x7E202000
+
+This is an (undocumented) alternate interface to the MMC card used by bootcode.bin (and probably other parts of the bootchain.) 
+
+### Registers:
+<table>
+  <tr><th>Register</th><th>Name</th><th>Comments</th></tr>
+    <tr><td>0x0</td><td>MMC Command</td><td></td></tr>
+    <tr><td>0x4</td><td>MMC Command Argument</td><td>The command argument should be written here before the command is written to 0x0</td></tr>
+    <tr><td>0x8</td><td></td><td></td></tr>
+    <tr><td>0xc</td><td></td><td>Set to 0x19</td></tr>
+    <tr><td>0x10</td><td></td><td></td></tr>
+    <tr><td>0x14</td><td></td><td></td></tr>
+    <tr><td>0x18</td><td></td><td></td></tr>
+    <tr><td>0x1c</td><td></td><td></td></tr>
+    <tr><td>0x20</td><td>Status</td><td></td></tr>
+    <tr><td>0x24</td><td></td><td></td></tr>
+    <tr><td>0x28</td><td></td><td>Set to 1</td></tr>
+    <tr><td>0x2c</td><td></td><td></td></tr>
+    <tr><td>0x30</td><td></td><td></td></tr>
+    <tr><td>0x34</td><td></td><td></td></tr>
+    <tr><td>0x38</td><td></td><td>Set to 0xA</td></tr>
+    <tr><td>0x3c</td><td></td><td></td></tr>
+    <tr><td>0x40</td><td>Data</td><td>Data from the MMC card can be read from here 4 bytes at a time.</td></tr>
+</table>
+
