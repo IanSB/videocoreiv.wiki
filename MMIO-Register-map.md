@@ -14,7 +14,7 @@
     <tr><td>7E204000</td><td>SPI0</td><td>Documentation</td><td></td></tr>
     <tr><td>7E205000</td><td>BSC0</td><td>Documentation</td><td>AKA I2C</td></tr>
 
-    <tr><td>7E20F000</td><td>Dragon (OTP Storage)</td><td></td><td>Not accessible via the ARM core.</td></tr>
+    <tr><td>7E20F000</td><td><a href="#wiki-dragon">Dragon (OTP Storage)</a></td><td></td><td>Not accessible via the ARM core.</td></tr>
 
     <tr><td>7E215000</td><td>Auxiliaries</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
 
@@ -60,3 +60,30 @@ This is an (undocumented) alternate interface to the MMC card used by bootcode.b
     <tr><td>0x40</td><td>Data</td><td>Data from the MMC card can be read from here 4 bytes at a time.</td></tr>
 </table>
 
+## <a name="dragon"></a>Dragon (OTP)
+
+**Base:** 0x7E20F000
+
+This is an (undocumented) interface to the OTP (unofficially codenamed Dragon) used by bootcode.bin (and probably other parts of the bootchain.) 
+
+### Registers:
+<table>
+  <tr><th>Register</th><th>Name</th><th>Comments</th></tr>
+    <tr><td>0x0</td><td></td><td></td></tr>
+    <tr><td>0x4</td><td></td><td></td></tr>
+    <tr><td>0x8</td><td></td><td></td></tr>
+    <tr><td>0xc</td><td></td><td></td></tr>
+    <tr><td>0x10</td><td></td><td></td></tr>
+    <tr><td>0x14</td><td></td><td></td></tr>
+    <tr><td>0x18</td><td></td><td></td></tr>
+    <tr><td>0x1c</td><td></td><td></td></tr>
+    <tr><td>0x20</td><td></td><td></td></tr>
+    <tr><td>0x24</td><td></td><td></td></tr>
+    <tr><td>0x28</td><td></td><td></td></tr>
+    <tr><td>0x2c</td><td></td><td></td></tr>
+    <tr><td>0x30</td><td></td><td></td></tr>
+    <tr><td>0x34</td><td></td><td></td></tr>
+    <tr><td>0x38</td><td></td><td></td></tr>
+    <tr><td>0x3c</td><td></td><td></td></tr>
+    <tr><td>0x40</td><td></td><td></td></tr>
+</table>
