@@ -84,7 +84,11 @@ This is an (undocumented) alternate interface to the MMC card used by bootcode.b
 
 **Base:** 0x7E20F000
 
-This is an (undocumented) interface to the OTP (unofficially codenamed Dragon) used by bootcode.bin (and probably other parts of the bootchain.) 
+This is an (undocumented) interface to the OTP (unofficially codenamed Dragon) used by bootcode.bin (and probably other parts of the bootchain.)
+It appears to start repeating after the 128th word. 0x80 == 0x00, 0x81 = 0x01 and so forth.
+This gives us an OTP storage of 128 words[32 bit] or 512 bytes.
+
+[Here](https://gist.github.com/3972820) is code for generating a bootcode.bin for dumping the contents of your OTP over serial.
 
 ### Registers:
 <table>
