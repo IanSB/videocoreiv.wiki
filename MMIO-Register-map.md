@@ -26,6 +26,8 @@
     <tr><td>7E980000</td><td>USB</td><td>Documentation</td><td></td></tr>
 
     <tr><td>7EE00000</td><td>DRAM Controller</td><td>bootcode.bin</td><td></td></tr>
+    <tr><td>7EE01000</td><td>DRAM stuff?</td><td>bootcode.bin</td><td></td></tr>
+    <tr><td>7EE02000</td><td>DRAM stuff?</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE05000</td><td>DMA15</td><td>Documentation</td><td></td></tr>
     <tr><td>7EE06000</td><td>DRAM stuff?</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE07000</td><td>DRAM stuff?</td><td>bootcode.bin</td><td></td></tr>
