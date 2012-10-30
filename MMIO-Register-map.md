@@ -36,6 +36,8 @@
     <tr><td>7E211000</td><td></td><td>cpg</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E212000</td><td></td><td></td><td>Dump unregistered MMIO.</td><td>Needs confirmation, all I got was 0x448</td></tr>
     <tr><td>7E213000</td><td></td><td>AVSP</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E214000</td><td></td><td>0</td><td>bootrom</td><td>There is some kind of fifo here. <br> 
+The bootrom writes 0x66 to 0x8, 0x1305 to 0xc and 1 to 0x30. When bit 1 of 0x10 is set, a byte of data is read out of 0x0</td></tr>
     <tr><td>7E215000</td><td>Auxiliaries</td><td>aux0</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
 
     <tr><td>7E300000</td><td>EMMC</td><td></td><td>Documentation</td><td></td></tr>
