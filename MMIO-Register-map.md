@@ -1,12 +1,12 @@
 <table>
   <tr><th>Base</th><th>Name</th><th>Found in</th><th>Comments</th></tr>
     <tr><td>7E000000</td><td>MULT</td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E001000</td><td>ccpt</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E001000</td><td>CCP2 TX (ccpt)</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E002000</td><td>[[VC Interrupt Controller]] (INTE)</td><td>loader.bin</td><td></td></tr>
     <tr><td>7E003000</td><td>Timers (time)</td><td>Documentation</td><td></td></tr>
     <tr><td>7E004000</td><td>" txp"</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E005000</td><td>jpeg</td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E006000</td><td>mphi</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E006000</td><td>Message Passing Host Interface (mphi)</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E007000</td><td>DMA0-14</td><td>Documentation</td><td></td></tr>
     <tr><td>7E009000</td><td>ARBA</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E00A000</td><td>brdg</td><td>Dump unregistered MMIO.</td><td></td></tr>
