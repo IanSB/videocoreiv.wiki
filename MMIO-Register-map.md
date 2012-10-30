@@ -6,6 +6,8 @@
     <tr><td>7E00B000</td><td>Interrupt control</td><td>Documentation</td><td></td></tr>
     <tr><td>7E100000</td><td>Power Management</td><td></td><td></td></tr>
     <tr><td>7E101000</td><td>Clock Management</td><td>bootcode.bin</td><td></td></tr>
+    <tr><td>7E102000</td><td>a2w??</td><td></td><td></td></tr>
+    <tr><td>7E103000</td><td>avs??</td><td></td><td></td></tr>
 
     <tr><td>7E200000</td><td>GPIOs</td><td>Documentation</td><td></td></tr>
     <tr><td>7E201000</td><td>UART0</td><td>Documentation</td><td></td></tr>
