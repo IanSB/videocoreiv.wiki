@@ -25,7 +25,7 @@
     <tr><td>7E205000</td><td>BSC0</td><td>Documentation</td><td>AKA I2C</td></tr>
     <tr><td>7E206000<br/>7E207000</td><td>pixv</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E208000</td><td>dpi</td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E209000</td><td>dsi</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E209000</td><td>Display Serial Interface (dsi)</td><td>Dump unregistered MMIO.</td><td></td></tr>
 
 
     <tr><td>7E20C000</td><td>pwm0</td><td>Dump unregistered MMIO.</td><td></td></tr>
