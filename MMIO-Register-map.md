@@ -46,8 +46,8 @@
     <tr><td>7E980000</td><td>USB</td><td></td><td>Documentation</td><td></td></tr>
 
     <tr><td>7EE00000</td><td>DRAM Controller</td><td></td><td>bootcode.bin</td><td></td></tr>
-    <tr><td>7EE01000</td><td>DRAM stuff? (l2cc)</td><td></td><td>bootcode.bin</td><td></td></tr>
-    <tr><td>7EE02000</td><td>DRAM stuff? (l1cc)</td><td></td><td>bootcode.bin</td><td></td></tr>
+    <tr><td>7EE01000</td><td>DRAM stuff?</td><td>l2cc</td><td>bootcode.bin</td><td></td></tr>
+    <tr><td>7EE02000</td><td>DRAM stuff?</td><td>l1cc</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE04000</td><td></td><td>arbr</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7EE05000</td><td>DMA15</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7EE06000</td><td>DRAM stuff?</td><td></td><td>bootcode.bin</td><td></td></tr>
