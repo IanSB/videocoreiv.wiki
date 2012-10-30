@@ -127,11 +127,4 @@ This gives us an OTP storage of 128 words[32 bit] or 512 bytes.
     <tr><td>0x1c</td><td></td><td></td></tr>
     <tr><td>0x20</td><td></td><td></td></tr>
     <tr><td>0x24</td><td></td><td></td></tr>
-    <tr><td>0x28</td><td></td><td></td></tr>
-    <tr><td>0x2c</td><td></td><td></td></tr>
-    <tr><td>0x30</td><td></td><td></td></tr>
-    <tr><td>0x34</td><td></td><td></td></tr>
-    <tr><td>0x38</td><td></td><td></td></tr>
-    <tr><td>0x3c</td><td></td><td></td></tr>
-    <tr><td>0x40</td><td></td><td></td></tr>
 </table>
