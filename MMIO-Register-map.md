@@ -28,7 +28,7 @@
     <tr><td>7E209000</td><td>Display Serial Interface (dsi)</td><td>Dump unregistered MMIO.</td><td></td></tr>
 
 
-    <tr><td>7E20C000</td><td>pwm0</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E20C000</td><td>Pulse Width Modulator (pwm0)</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E20D000</td><td>perm</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E20E000</td><td>tec</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E20F000</td><td><a href="#wiki-dragon">OTP0 (codename: Dragon)</a></td><td></td><td>Not accessible via the ARM core.</td></tr>
