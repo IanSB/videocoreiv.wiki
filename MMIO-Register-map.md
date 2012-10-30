@@ -19,6 +19,10 @@
     <tr><td>7E208000</td><td>dpi</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E209000</td><td>dsi</td><td>Dump unregistered MMIO.</td><td></td></tr>
 
+
+    <tr><td>7E20C000</td><td>pwm0</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E20D000</td><td>perm</td><td>Dump unregistered MMIO.</td><td></td></tr>
+
     <tr><td>7E20F000</td><td><a href="#wiki-dragon">OTP0 (codename: Dragon)</a></td><td></td><td>Not accessible via the ARM core.</td></tr>
     <tr><td>7E210000</td><td>slim??</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E211000</td><td>cpg??</td><td>Dump unregistered MMIO.</td><td></td></tr>
