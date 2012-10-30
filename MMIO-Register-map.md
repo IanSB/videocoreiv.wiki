@@ -19,6 +19,8 @@
     <tr><td>7E20F000</td><td><a href="#wiki-dragon">OTP0 (codename: Dragon)</a></td><td></td><td>Not accessible via the ARM core.</td></tr>
     <tr><td>7E210000</td><td>slim??</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E211000</td><td>cpg??</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E212000</td><td></td><td>Dump unregistered MMIO.</td><td>Needs confirmation, all I got was 0x448</td></tr>
+    <tr><td>7E213000</td><td>AVSP??</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E215000</td><td>Auxiliaries</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
 
     <tr><td>7E300000</td><td>EMMC</td><td>Documentation</td><td></td></tr>
