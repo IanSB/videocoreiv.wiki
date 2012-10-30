@@ -14,7 +14,7 @@
     <tr><td>7E100000</td><td>Power Management</td><td></td><td></td></tr>
     <tr><td>7E101000</td><td>Clock Management</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7E102000</td><td>a2w??</td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E103000</td><td>avs??</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E103000</td><td>Audio Video Standard (avs)</td><td>Dump unregistered MMIO.</td><td>http://en.wikipedia.org/wiki/Audio_Video_Standard</td></tr>
     <tr><td>7E104000</td><td>Random Number Generator (rng)</td><td>Dump unregistered MMIO.</td><td></td></tr>
 
     <tr><td>7E200000</td><td>GPIOs</td><td>Documentation</td><td></td></tr>
