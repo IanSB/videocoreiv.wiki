@@ -15,6 +15,7 @@
     <tr><td>7E203000</td><td>PCM</td><td>Documentation</td><td></td></tr>
     <tr><td>7E204000</td><td>SPI0</td><td>Documentation</td><td></td></tr>
     <tr><td>7E205000</td><td>BSC0</td><td>Documentation</td><td>AKA I2C</td></tr>
+    <tr><td>7E206000</td><td>pixv</td><td>Dump unregistered MMIO.</td><td></td></tr>
 
     <tr><td>7E20F000</td><td><a href="#wiki-dragon">OTP0 (codename: Dragon)</a></td><td></td><td>Not accessible via the ARM core.</td></tr>
     <tr><td>7E210000</td><td>slim??</td><td>Dump unregistered MMIO.</td><td></td></tr>
