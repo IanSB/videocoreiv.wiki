@@ -6,8 +6,8 @@
     <tr><td>7E00B000</td><td>Interrupt control</td><td>Documentation</td><td></td></tr>
     <tr><td>7E100000</td><td>Power Management</td><td></td><td></td></tr>
     <tr><td>7E101000</td><td>Clock Management</td><td>bootcode.bin</td><td></td></tr>
-    <tr><td>7E102000</td><td>a2w??</td><td></td><td></td></tr>
-    <tr><td>7E103000</td><td>avs??</td><td></td><td></td></tr>
+    <tr><td>7E102000</td><td>a2w??</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E103000</td><td>avs??</td><td>Dump unregistered MMIO.</td><td></td></tr>
 
     <tr><td>7E200000</td><td>GPIOs</td><td>Documentation</td><td></td></tr>
     <tr><td>7E201000</td><td>UART0</td><td>Documentation</td><td></td></tr>
@@ -17,7 +17,7 @@
     <tr><td>7E205000</td><td>BSC0</td><td>Documentation</td><td>AKA I2C</td></tr>
 
     <tr><td>7E20F000</td><td><a href="#wiki-dragon">OTP0 (codename: Dragon)</a></td><td></td><td>Not accessible via the ARM core.</td></tr>
-
+    <tr><td>7E210000</td><td>slim??</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E215000</td><td>Auxiliaries</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
 
     <tr><td>7E300000</td><td>EMMC</td><td>Documentation</td><td></td></tr>
