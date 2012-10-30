@@ -1,7 +1,7 @@
 <table>
   <tr><th>Base</th><th>Name</th><th>Found in</th><th>Comments</th></tr>
     <tr><td>7E000000</td><td>MULT</td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E001000</td><td>CCP2 TX (ccpt)</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E001000</td><td>Compact Camera Port 2 TX (ccpt)</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E002000</td><td>[[VC Interrupt Controller]] (INTE)</td><td>loader.bin</td><td></td></tr>
     <tr><td>7E003000</td><td>Timers (time)</td><td>Documentation</td><td></td></tr>
     <tr><td>7E004000</td><td>" txp"</td><td>Dump unregistered MMIO.</td><td></td></tr>
