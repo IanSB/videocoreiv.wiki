@@ -20,9 +20,9 @@
     <tr><td>7E200000</td><td>GPIOs</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E201000</td><td>UART0</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E202000</td><td><a href="#wiki-altmmc">Alternate MMC</a></td><td></td><td>bootcode.bin</td><td>Alternate interface to MMC/SD cards.</td></tr>
-    <tr><td>7E203000</td><td>PCM</td><td></td><td>Documentation</td><td></td></tr>
-    <tr><td>7E204000</td><td>SPI0</td><td></td><td>Documentation</td><td></td></tr>
-    <tr><td>7E205000</td><td>BSC0</td><td></td><td>Documentation</td><td>AKA I2C</td></tr>
+    <tr><td>7E203000</td><td>PCM</td><td>" pcm"</td><td>Documentation</td><td></td></tr>
+    <tr><td>7E204000</td><td>SPI0</td><td>spim</td><td>Documentation</td><td></td></tr>
+    <tr><td>7E205000</td><td>BSC0</td><td>" i2c"</td><td>Documentation</td><td>AKA I2C</td></tr>
     <tr><td>7E206000<br/>7E207000</td><td></td><td>pixv</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E208000</td><td></td><td>dpi</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E209000</td><td>Display Serial Interface</td><td>dsi</td><td>Dump unregistered MMIO.</td><td></td></tr>
