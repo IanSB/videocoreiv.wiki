@@ -52,6 +52,7 @@
     <tr><td>7EE05000</td><td>DMA15</td><td>Documentation</td><td></td></tr>
     <tr><td>7EE06000</td><td>DRAM stuff?</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE07000</td><td>DRAM stuff? (dcrc)</td><td>bootcode.bin</td><td></td></tr>
+    <tr><td>7EE08000</td><td>AXIP</td><td>Dump unregistered MMIO.</td><td></td></tr>
 </table>
 
 
