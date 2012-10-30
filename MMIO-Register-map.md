@@ -4,6 +4,9 @@
     <tr><td>7E001000</td><td>ccpt</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E002000</td><td>[[VC Interrupt Controller]] (INTE)</td><td>loader.bin</td><td></td></tr>
     <tr><td>7E003000</td><td>Timers (time)</td><td>Documentation</td><td></td></tr>
+    <tr><td>7E004000</td><td>" txp"</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E005000</td><td>jpeg</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E006000</td><td>mphi</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E007000</td><td>DMA0-14</td><td>Documentation</td><td></td></tr>
     <tr><td>7E00B000</td><td>Interrupt control</td><td>Documentation</td><td></td></tr>
     <tr><td>7E100000</td><td>Power Management</td><td></td><td></td></tr>
