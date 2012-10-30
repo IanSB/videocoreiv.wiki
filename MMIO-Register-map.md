@@ -4,7 +4,7 @@
     <tr><td>7E003000</td><td>Timers</td><td>Documentation</td><td></td></tr>
     <tr><td>7E007000</td><td>DMA0-14</td><td>Documentation</td><td></td></tr>
     <tr><td>7E00B000</td><td>Interrupt control</td><td>Documentation</td><td></td></tr>
-    <tr><td>7E101000</td><td>Power Management</td><td></td><td></td></tr>
+    <tr><td>7E100000</td><td>Power Management</td><td></td><td></td></tr>
     <tr><td>7E101000</td><td>Clock Management</td><td>bootcode.bin</td><td></td></tr>
 
     <tr><td>7E200000</td><td>GPIOs</td><td>Documentation</td><td></td></tr>
