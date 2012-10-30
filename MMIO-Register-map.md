@@ -1,21 +1,21 @@
 <table>
   <tr><th>Base</th><th>Name</th><th>4CC</th><th>Found in</th><th>Comments</th></tr>
-    <tr><td>7E000000</td><td>MULT</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E001000</td><td>Compact Camera Port 2 TX (ccpt)</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E002000</td><td>[[VC Interrupt Controller]] (INTE)</td><td></td><td>loader.bin</td><td></td></tr>
-    <tr><td>7E003000</td><td>Timers (time)</td><td></td><td>Documentation</td><td></td></tr>
-    <tr><td>7E004000</td><td>" txp"</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E005000</td><td>jpeg</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E006000</td><td>Message Passing Host Interface (mphi)</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E007000</td><td>DMA0-14</td><td></td><td>Documentation</td><td></td></tr>
-    <tr><td>7E009000</td><td>ARBA</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E00A000</td><td>brdg</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E000000</td><td></td><td>MULT</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E001000</td><td>Compact Camera Port 2 TX</td><td>ccpt</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E002000</td><td>[[VC Interrupt Controller]]</td><td>INTE</td><td>loader.bin</td><td></td></tr>
+    <tr><td>7E003000</td><td>Timers</td><td>time</td><td>Documentation</td><td></td></tr>
+    <tr><td>7E004000</td><td></td><td>" txp"</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E005000</td><td></td><td>jpeg</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E006000</td><td>Message Passing Host Interface</td><td>mphi</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E007000</td><td>DMA0-14</td><td>DMA[0-14]</td><td>Documentation</td><td></td></tr>
+    <tr><td>7E009000</td><td></td><td>ARBA</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E00A000</td><td></td><td>brdg</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E00B000</td><td>Interrupt control</td><td></td><td>Documentation</td><td></td></tr>
-    <tr><td>7E100000</td><td>Power Management</td><td></td><td></td><td></td></tr>
-    <tr><td>7E101000</td><td>Clock Management</td><td></td><td>bootcode.bin</td><td></td></tr>
-    <tr><td>7E102000</td><td>a2w??</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E103000</td><td>Audio Video Standard (avs)</td><td></td><td>Dump unregistered MMIO.</td><td>http://en.wikipedia.org/wiki/Audio_Video_Standard</td></tr>
-    <tr><td>7E104000</td><td>Random Number Generator (rng)</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E100000</td><td>Power Management</td><td>"\0\0pm"</td><td></td><td></td></tr>
+    <tr><td>7E101000</td><td>Clock Management</td><td>"\0\0cm"</td><td>bootcode.bin</td><td></td></tr>
+    <tr><td>7E102000</td><td></td><td>a2w</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E103000</td><td>Audio Video Standard</td><td>avs</td><td>Dump unregistered MMIO.</td><td>http://en.wikipedia.org/wiki/Audio_Video_Standard</td></tr>
+    <tr><td>7E104000</td><td>Random Number Generator</td><td>rng</td><td>Dump unregistered MMIO.</td><td></td></tr>
 
     <tr><td>7E200000</td><td>GPIOs</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E201000</td><td>UART0</td><td></td><td>Documentation</td><td></td></tr>
@@ -24,19 +24,19 @@
     <tr><td>7E204000</td><td>SPI0</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E205000</td><td>BSC0</td><td></td><td>Documentation</td><td>AKA I2C</td></tr>
     <tr><td>7E206000<br/>7E207000</td><td></td><td>pixv</td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E208000</td><td>dpi</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E209000</td><td>Display Serial Interface (dsi)</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E208000</td><td></td><td>dpi</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E209000</td><td>Display Serial Interface</td><td>dsi</td><td>Dump unregistered MMIO.</td><td></td></tr>
 
 
-    <tr><td>7E20C000</td><td>Pulse Width Modulator (pwm0)</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E20D000</td><td>perm</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E20E000</td><td>tec</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E20F000</td><td><a href="#wiki-dragon">OTP0 (codename: Dragon)</a></td><td></td><td></td><td>Not accessible via the ARM core.</td></tr>
-    <tr><td>7E210000</td><td>SLIMbus (slim)</td><td></td><td>Dump unregistered MMIO.</td><td>http://en.wikipedia.org/wiki/SLIMbus</td></tr>
-    <tr><td>7E211000</td><td>cpg??</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E20C000</td><td>Pulse Width Modulator</td><td>pwm0</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E20D000</td><td></td><td>perm</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E20E000</td><td></td><td>tec</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E20F000</td><td><a href="#wiki-dragon">One Time Programmable memory (codename: Dragon)</a></td><td>otp0</td><td></td><td>Not accessible via the ARM core.</td></tr>
+    <tr><td>7E210000</td><td>SLIMbus</td><td>slim</td><td>Dump unregistered MMIO.</td><td>http://en.wikipedia.org/wiki/SLIMbus</td></tr>
+    <tr><td>7E211000</td><td></td><td>cpg</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E212000</td><td></td><td></td><td>Dump unregistered MMIO.</td><td>Needs confirmation, all I got was 0x448</td></tr>
-    <tr><td>7E213000</td><td>AVSP??</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E215000</td><td>Auxiliaries (aux0)</td><td></td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
+    <tr><td>7E213000</td><td></td><td>AVSP</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E215000</td><td>Auxiliaries</td><td>aux0</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
 
     <tr><td>7E300000</td><td>EMMC</td><td></td><td>Documentation</td><td></td></tr>
 
@@ -48,11 +48,11 @@
     <tr><td>7EE00000</td><td>DRAM Controller</td><td></td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE01000</td><td>DRAM stuff? (l2cc)</td><td></td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE02000</td><td>DRAM stuff? (l1cc)</td><td></td><td>bootcode.bin</td><td></td></tr>
-    <tr><td>7EE04000</td><td>arbr</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7EE04000</td><td></td><td>arbr</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7EE05000</td><td>DMA15</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7EE06000</td><td>DRAM stuff?</td><td></td><td>bootcode.bin</td><td></td></tr>
-    <tr><td>7EE07000</td><td>DRAM stuff? (dcrc)</td><td></td><td>bootcode.bin</td><td></td></tr>
-    <tr><td>7EE08000</td><td>AXIP</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7EE07000</td><td>DRAM stuff?</td><td>dcrc</td><td>bootcode.bin</td><td></td></tr>
+    <tr><td>7EE08000</td><td></td><td>AXIP</td><td>Dump unregistered MMIO.</td><td></td></tr>
 </table>
 
 
