@@ -16,7 +16,7 @@
     <tr><td>7E204000</td><td>SPI0</td><td>Documentation</td><td></td></tr>
     <tr><td>7E205000</td><td>BSC0</td><td>Documentation</td><td>AKA I2C</td></tr>
 
-    <tr><td>7E20F000</td><td><a href="#wiki-dragon">Dragon (OTP Storage)</a></td><td></td><td>Not accessible via the ARM core.</td></tr>
+    <tr><td>7E20F000</td><td><a href="#wiki-dragon">OTP0 (codename: Dragon)</a></td><td></td><td>Not accessible via the ARM core.</td></tr>
 
     <tr><td>7E215000</td><td>Auxiliaries</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
 
@@ -84,7 +84,7 @@ This is an (undocumented) alternate interface to the MMC card used by bootcode.b
     <tr><td>0</td><td>FIFO Status</td><td>RO</td><td>Set when there is data in the FIFO (Data Register 0x40)</td></tr>
 </table>
 
-## <a name="dragon"></a>Dragon (OTP)
+## <a name="dragon"></a>OTP0 (codename: Dragon)
 
 **Base:** 0x7E20F000
 
