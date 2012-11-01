@@ -11,7 +11,7 @@
     <tr><td>7E009000</td><td></td><td>ARBA</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E00A000</td><td></td><td>brdg</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E00B000</td><td>ARM Control Block</td><td></td><td>platform.h</td><td></td></tr>
-    <tr><td>7E100000</td><td>Power Management</td><td>"\0\0pm"</td><td></td><td></td></tr>
+    <tr><td>7E100000</td><td>Power Management</td><td>"\0\0pm"</td><td></td><td>Reset Controller and Watchdog registers.</td></tr>
     <tr><td>7E101000</td><td>Clock Management</td><td>"\0\0cm"</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7E102000</td><td></td><td>a2w</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E103000</td><td>Audio Video Standard</td><td>avs</td><td>Dump unregistered MMIO.</td><td>http://en.wikipedia.org/wiki/Audio_Video_Standard</td></tr>
