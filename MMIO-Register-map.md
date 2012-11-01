@@ -41,7 +41,7 @@ The bootrom writes 0x66 to 0x8, 0x1305 to 0xc and 1 to 0x30. When bit 1 of 0x10 
     <tr><td>7E215000</td><td>Auxiliaries</td><td>aux0</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
 
     <tr><td>7E300000</td><td>EMMC</td><td></td><td>Documentation</td><td></td></tr>
-
+    <tr><td>7E400000</td><td>ddrv</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E600000</td><td>SMI</td><td>smi_</td><td>???</td><td></td></tr>
     <tr><td>7E804000</td><td>BSC1</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E805000</td><td>BSC2</td><td></td><td>Documentation</td><td>Used for HDMI interface </td></tr>
