@@ -47,7 +47,7 @@ The bootrom writes 0x66 to 0x8, 0x1305 to 0xc and 1 to 0x30. When bit 1 of 0x10 
     <tr><td>7E805000</td><td>BSC2</td><td></td><td>Documentation</td><td>Used for HDMI interface </td></tr>
     <tr><td>7E980000</td><td>USB</td><td></td><td>Documentation</td><td></td></tr>
 
-    <tr><td>7EE00000</td><td>DRAM Controller</td><td></td><td>bootcode.bin</td><td></td></tr>
+    <tr><td>7EE00000</td><td>DRAM Controller</td><td>sdco</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE01000</td><td>DRAM stuff?</td><td>l2cc</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE02000</td><td>DRAM stuff?</td><td>l1cc</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE04000</td><td></td><td>arbr</td><td>Dump unregistered MMIO.</td><td></td></tr>
