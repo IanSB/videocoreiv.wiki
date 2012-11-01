@@ -1,16 +1,16 @@
 <table>
   <tr><th>Base</th><th>Name</th><th>4CC</th><th>Found in</th><th>Comments</th></tr>
-    <tr><td>7E000000</td><td>Multicore Sync Block</td><td>MULT</td><td>Dump unregistered MMIO.</td><td>Abused as "Fake framebuffer device."</td></tr>
+    <tr><td>7E000000</td><td>Multicore Sync Block</td><td>MULT</td><td>platform.h</td><td>Abused as "Fake framebuffer device."</td></tr>
     <tr><td>7E001000</td><td>Compact Camera Port 2 TX</td><td>ccpt</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E002000</td><td>[[VC Interrupt Controller]]</td><td>INTE</td><td>loader.bin</td><td></td></tr>
     <tr><td>7E003000</td><td>Timers</td><td>time</td><td>Documentation</td><td></td></tr>
     <tr><td>7E004000</td><td></td><td>" txp"</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E005000</td><td></td><td>jpeg</td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E006000</td><td>Message Passing Host Interface</td><td>mphi</td><td>Dump unregistered MMIO.</td><td></td></tr>
+    <tr><td>7E006000</td><td>Message -based Parallel Host Interface</td><td>mphi</td><td>platform.h</td><td></td></tr>
     <tr><td>7E007000</td><td>DMA0-14</td><td>DMA[0-14]</td><td>Documentation</td><td></td></tr>
     <tr><td>7E009000</td><td></td><td>ARBA</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E00A000</td><td></td><td>brdg</td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E00B000</td><td>ARM Control Block</td><td></td><td>Documentation</td><td></td></tr>
+    <tr><td>7E00B000</td><td>ARM Control Block</td><td></td><td>platform.h</td><td></td></tr>
     <tr><td>7E100000</td><td>Power Management</td><td>"\0\0pm"</td><td></td><td></td></tr>
     <tr><td>7E101000</td><td>Clock Management</td><td>"\0\0cm"</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7E102000</td><td></td><td>a2w</td><td>Dump unregistered MMIO.</td><td></td></tr>
