@@ -19,7 +19,7 @@
 
     <tr><td>7E200000</td><td>GPIOs</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E201000</td><td>UART0</td><td></td><td>Documentation</td><td></td></tr>
-    <tr><td>7E202000</td><td><a href="#wiki-altmmc">Alternate MMC</a></td><td></td><td>bootcode.bin</td><td>Alternate interface to MMC/SD cards.</td></tr>
+    <tr><td>7E202000</td><td><a href="#wiki-altmmc">Legacy MMC host controller.</a></td><td></td><td>bootcode.bin</td><td>Used during boot by the bootrom and bootcode.bin</td></tr>
     <tr><td>7E203000</td><td>PCM</td><td>" pcm"</td><td>Documentation</td><td></td></tr>
     <tr><td>7E204000</td><td>SPI0</td><td>spim</td><td>Documentation</td><td></td></tr>
     <tr><td>7E205000</td><td>BSC0</td><td>" i2c"</td><td>Documentation</td><td>AKA I2C</td></tr>
@@ -58,32 +58,37 @@ The bootrom writes 0x66 to 0x8, 0x1305 to 0xc and 1 to 0x30. When bit 1 of 0x10 
 </table>
 
 
-## <a name="altmmc"></a>Alternate MMC Controller.
+## <a name="altmmc"></a>Legacy MMC Controller.
 
 **Base:** 0x7E202000
 
-This is an (undocumented) alternate interface to the MMC card used by bootcode.bin (and probably other parts of the bootchain.) 
+This is an Legacy MMC Host controller used by bootrom/bootcode.bin (and possibly other parts of the bootchain.) There is a driver for it in the [Raspberry Pi Linux tree](https://github.com/raspberrypi/linux/blob/rpi-3.2.27/drivers/mmc/host/bcm2708_mci.c), but no other official documentation exists.
 
 ### Registers:
 <table>
   <tr><th>Register</th><th>Name</th><th>Comments</th></tr>
-    <tr><td>0x0</td><td><a href="#wiki-mmccmdreg">MMC Command</a></td><td></td></tr>
-    <tr><td>0x4</td><td>MMC Command Argument</td><td>The command argument should be written here before the command is written to 0x0</td></tr>
-    <tr><td>0x8</td><td></td><td></td></tr>
-    <tr><td>0xc</td><td></td><td>Set to 0x19</td></tr>
-    <tr><td>0x10</td><td></td><td></td></tr>
-    <tr><td>0x14</td><td></td><td></td></tr>
-    <tr><td>0x18</td><td></td><td></td></tr>
-    <tr><td>0x1c</td><td></td><td></td></tr>
+    <tr><td>0x0</td><td><a href="#wiki-mmccmdreg">Command</a></td><td></td></tr>
+    <tr><td>0x4</td><td>Argument</td><td>The command argument should be written here before the command is written to 0x0</td></tr>
+    <tr><td>0x8</td><td>Timeout</td><td></td></tr>
+    <tr><td>0xc</td><td>ClkDiv</td><td>Set to 0x19</td></tr>
+    <tr><td>0x10</td><td>Response 0</td><td></td></tr>
+    <tr><td>0x14</td><td>Response 1</td><td></td></tr>
+    <tr><td>0x18</td><td>Response 2</td><td></td></tr>
+    <tr><td>0x1c</td><td>Response 3</td><td></td></tr>
     <tr><td>0x20</td><td><a href="#wiki-mmcresp">Status</a></td><td></td></tr>
     <tr><td>0x24</td><td></td><td></td></tr>
     <tr><td>0x28</td><td></td><td>Set to 1</td></tr>
     <tr><td>0x2c</td><td></td><td></td></tr>
-    <tr><td>0x30</td><td></td><td></td></tr>
-    <tr><td>0x34</td><td></td><td></td></tr>
-    <tr><td>0x38</td><td></td><td>Set to 0xA</td></tr>
-    <tr><td>0x3c</td><td></td><td></td></tr>
+    <tr><td>0x30</td><td>VDD</td><td></td></tr>
+    <tr><td>0x34</td><td>EDM</td><td></td></tr>
+    <tr><td>0x38</td><td>Host Config</td><td>Set to 0xA</td></tr>
+    <tr><td>0x3c</td><td>HBCT</td><td>Bytecount</td></tr>
     <tr><td>0x40</td><td>Data</td><td>Data from the MMC card can be read from this FIFO 4 bytes at a time.</td></tr>
+    <tr><td>0x44</td><td></td><td></td></tr>
+    <tr><td>0x48</td><td></td><td></td></tr>
+    <tr><td>0x4c</td><td></td><td></td></tr>
+    <tr><td>0x50</td><td>HBLC</td><td>Blockcount</td></tr>
+
 </table>
 
 #### <a name="mmccmdreg"></a>MMC Command Register
@@ -91,11 +96,17 @@ This is an (undocumented) alternate interface to the MMC card used by bootcode.b
 <table>
   <tr><th>Bit(s)</th><th>Field Name</th><th>Type</th><th>Comments</th></tr>
     <tr><td>31:16</td><td></td><td></td><td></td></tr>
-    <tr><td>15</td><td>Command Executing</td><td>R/W</td><td>Set this to 1 to when executing a command, it will reset itself to 0 when the command has finished executing.</td></tr>
-    <tr><td>14:12</td><td></td><td></td><td></td></tr>
-    <tr><td>11</td><td>Unknown bit</td><td>?/W</td><td>Set this to zero when executing TRANSFER_STOP or one when executing READ_MULTIPLE_BLOCKS</td></tr>
-    <tr><td>10:8</td><td></td><td></td><td></td></tr>
-    <tr><td>7:0</td><td>Command</td><td>?/W</td><td>The command according to the MMC spec.</td></tr>
+    <tr><td>15</td><td>Enable</td><td>R/W</td><td>Set this to 1 to when executing a command, it will reset itself to 0 when the command has finished executing.</td></tr>
+    <tr><td>14</td><td>Fail Flag</td><td></td><td></td></tr>
+    <tr><td>13</td><td></td><td></td><td></td></tr>
+    <tr><td>12</td><td></td><td></td><td></td></tr>
+    <tr><td>11</td><td>Busy</td><td>?/W</td><td>Set this to zero when executing TRANSFER_STOP or one when executing READ_MULTIPLE_BLOCKS</td></tr>
+    <tr><td>10</td><td>No Response</td><td></td><td></td></tr>
+    <tr><td>9</td><td>Long Response</td><td></td><td></td></tr>
+    <tr><td>8</td><td></td><td></td><td></td></tr>
+    <tr><td>7</td><td>Write</td><td></td><td></td></tr>
+    <tr><td>6</td><td>Read</td><td></td><td></td></tr>
+    <tr><td>5:0</td><td>Command</td><td>?/W</td><td>The command according to the MMC spec.</td></tr>
 </table>
 
 #### <a name="mmcresp"></a>Status Register
