@@ -1,7 +1,7 @@
 
 # Register Documentation #
 
-This document was automatically generated on 2012-11-02 02:14 from the videocore
+This document was automatically generated on 2012-11-02 02:17 from the videocore
 register database, git commit 94e4e6a3d0ae4d4f6342ece2edd31ba36a089c3b. *Do not modify!*
 
 ## List of MMIO Regions ##
@@ -9,55 +9,55 @@ register database, git commit 94e4e6a3d0ae4d4f6342ece2edd31ba36a089c3b. *Do not 
 <table>
 <tr><th>Address</th><th>Size</th><th>Name</th><th>Description</th></tr>
 
-<tr><td>0x7e000000</td><td>0x1000</td><td><a href="wiki-region_0">MULT</a></td><td>Multicore Sync Block</td></tr>
-<tr><td>0x7e001000</td><td>0x1000</td><td><a href="wiki-region_1">CCPT</a></td><td>Compact Camera Port 2 TX</td></tr>
-<tr><td>0x7e002000</td><td>0x1000</td><td><a href="wiki-region_2">INTE</a></td><td>VC Interrupt Controller</td></tr>
-<tr><td>0x7e003000</td><td>0x1000</td><td><a href="wiki-region_3">TIMER</a></td><td>System Timers</td></tr>
-<tr><td>0x7e004000</td><td>0x1000</td><td><a href="wiki-region_4">TXP</a></td><td></td></tr>
-<tr><td>0x7e005000</td><td>0x1000</td><td><a href="wiki-region_5">JPEG</a></td><td></td></tr>
-<tr><td>0x7e006000</td><td>0x1000</td><td><a href="wiki-region_6">MPHI</a></td><td>Message-based Parallel Host Interface</td></tr>
-<tr><td>0x7e007000</td><td>0x1000</td><td><a href="wiki-region_7">DMA</a></td><td>DMA0-14</td></tr>
-<tr><td>0x7e009000</td><td>0x1000</td><td><a href="wiki-region_8">ARBA</a></td><td></td></tr>
-<tr><td>0x7e00a000</td><td>0x1000</td><td><a href="wiki-region_9">BRDG</a></td><td></td></tr>
-<tr><td>0x7e00b000</td><td>0x1000</td><td><a href="wiki-region_10">ARMCB</a></td><td>ARM Control Block</td></tr>
-<tr><td>0x7e100000</td><td>0x1000</td><td><a href="wiki-region_11">PM</a></td><td>Power Management</td></tr>
-<tr><td>0x7e101000</td><td>0x1000</td><td><a href="wiki-region_12">CM</a></td><td>Clock Management</td></tr>
-<tr><td>0x7e102000</td><td>0x1000</td><td><a href="wiki-region_13">A2W</a></td><td></td></tr>
-<tr><td>0x7e103000</td><td>0x1000</td><td><a href="wiki-region_14">AVS</a></td><td>Audio Video Standard</td></tr>
-<tr><td>0x7e104000</td><td>0x1000</td><td><a href="wiki-region_15">RNG</a></td><td>Random Number Generator</td></tr>
-<tr><td>0x7e200000</td><td>0x1000</td><td><a href="wiki-region_16">GPIO</a></td><td>General Purpose IO</td></tr>
-<tr><td>0x7e201000</td><td>0x1000</td><td><a href="wiki-region_17">UART0</a></td><td>UART0</td></tr>
-<tr><td>0x7e202000</td><td>0x1000</td><td><a href="wiki-region_18">ALTMMC</a></td><td>Alternate MMC</td></tr>
-<tr><td>0x7e203000</td><td>0x1000</td><td><a href="wiki-region_19">PCM</a></td><td></td></tr>
-<tr><td>0x7e204000</td><td>0x1000</td><td><a href="wiki-region_20">SPI0</a></td><td></td></tr>
-<tr><td>0x7e205000</td><td>0x1000</td><td><a href="wiki-region_21">BSC0</a></td><td></td></tr>
-<tr><td>0x7e206000</td><td>0x2000</td><td><a href="wiki-region_22">PIXV</a></td><td></td></tr>
-<tr><td>0x7e208000</td><td>0x1000</td><td><a href="wiki-region_23">DPI</a></td><td></td></tr>
-<tr><td>0x7e209000</td><td>0x1000</td><td><a href="wiki-region_24">DSI</a></td><td>Display Serial Interface</td></tr>
-<tr><td>0x7e20c000</td><td>0x1000</td><td><a href="wiki-region_25">PWM0</a></td><td>Pulse Width Modulator</td></tr>
-<tr><td>0x7e20d000</td><td>0x1000</td><td><a href="wiki-region_26">PERM</a></td><td></td></tr>
-<tr><td>0x7e20e000</td><td>0x1000</td><td><a href="wiki-region_27">TEC</a></td><td></td></tr>
-<tr><td>0x7e20f000</td><td>0x1000</td><td><a href="wiki-region_28">OTP0</a></td><td>One Time Programmable Memory</td></tr>
-<tr><td>0x7e210000</td><td>0x1000</td><td><a href="wiki-region_29">SLIM</a></td><td>SLIMbus</td></tr>
-<tr><td>0x7e211000</td><td>0x1000</td><td><a href="wiki-region_30">CPG</a></td><td></td></tr>
-<tr><td>0x7e212000</td><td>0x1000</td><td><a href="wiki-region_31">UNK212000</a></td><td></td></tr>
-<tr><td>0x7e213000</td><td>0x1000</td><td><a href="wiki-region_32">AVSP</a></td><td></td></tr>
-<tr><td>0x7e214000</td><td>0x1000</td><td><a href="wiki-region_33">UNK214000</a></td><td></td></tr>
-<tr><td>0x7e215000</td><td>0x1000</td><td><a href="wiki-region_34">AUX0</a></td><td>Auxiliaries</td></tr>
-<tr><td>0x7e300000</td><td>0x1000</td><td><a href="wiki-region_35">EMMC</a></td><td>EMMC</td></tr>
-<tr><td>0x7e400000</td><td>0x1000</td><td><a href="wiki-region_36">DDRV</a></td><td></td></tr>
-<tr><td>0x7e600000</td><td>0x1000</td><td><a href="wiki-region_37">SMI</a></td><td></td></tr>
-<tr><td>0x7e804000</td><td>0x1000</td><td><a href="wiki-region_38">BSC1</a></td><td>BSC1</td></tr>
-<tr><td>0x7e805000</td><td>0x1000</td><td><a href="wiki-region_39">BSC2</a></td><td>BSC2</td></tr>
-<tr><td>0x7e980000</td><td>0x1000</td><td><a href="wiki-region_40">USB</a></td><td>USB</td></tr>
-<tr><td>0x7ee00000</td><td>0x1000</td><td><a href="wiki-region_41">SDCO</a></td><td>DRAM Controller (?)</td></tr>
-<tr><td>0x7ee01000</td><td>0x1000</td><td><a href="wiki-region_42">L2CC</a></td><td>Level 2 Cache Controller (?)</td></tr>
-<tr><td>0x7ee02000</td><td>0x1000</td><td><a href="wiki-region_43">L1CC</a></td><td>Level 1 Cache Controller (?)</td></tr>
-<tr><td>0x7ee04000</td><td>0x1000</td><td><a href="wiki-region_44">ARBR</a></td><td></td></tr>
-<tr><td>0x7ee05000</td><td>0x1000</td><td><a href="wiki-region_45">DMA15</a></td><td></td></tr>
-<tr><td>0x7ee06000</td><td>0x1000</td><td><a href="wiki-region_46">DMA15</a></td><td></td></tr>
-<tr><td>0x7ee07000</td><td>0x1000</td><td><a href="wiki-region_47">DCRC</a></td><td></td></tr>
-<tr><td>0x7ee08000</td><td>0x1000</td><td><a href="wiki-region_48">AXIP</a></td><td></td></tr>
+<tr><td>0x7e000000</td><td>0x1000</td><td><a href="#wiki-region_0">MULT</a></td><td>Multicore Sync Block</td></tr>
+<tr><td>0x7e001000</td><td>0x1000</td><td><a href="#wiki-region_1">CCPT</a></td><td>Compact Camera Port 2 TX</td></tr>
+<tr><td>0x7e002000</td><td>0x1000</td><td><a href="#wiki-region_2">INTE</a></td><td>VC Interrupt Controller</td></tr>
+<tr><td>0x7e003000</td><td>0x1000</td><td><a href="#wiki-region_3">TIMER</a></td><td>System Timers</td></tr>
+<tr><td>0x7e004000</td><td>0x1000</td><td><a href="#wiki-region_4">TXP</a></td><td></td></tr>
+<tr><td>0x7e005000</td><td>0x1000</td><td><a href="#wiki-region_5">JPEG</a></td><td></td></tr>
+<tr><td>0x7e006000</td><td>0x1000</td><td><a href="#wiki-region_6">MPHI</a></td><td>Message-based Parallel Host Interface</td></tr>
+<tr><td>0x7e007000</td><td>0x1000</td><td><a href="#wiki-region_7">DMA</a></td><td>DMA0-14</td></tr>
+<tr><td>0x7e009000</td><td>0x1000</td><td><a href="#wiki-region_8">ARBA</a></td><td></td></tr>
+<tr><td>0x7e00a000</td><td>0x1000</td><td><a href="#wiki-region_9">BRDG</a></td><td></td></tr>
+<tr><td>0x7e00b000</td><td>0x1000</td><td><a href="#wiki-region_10">ARMCB</a></td><td>ARM Control Block</td></tr>
+<tr><td>0x7e100000</td><td>0x1000</td><td><a href="#wiki-region_11">PM</a></td><td>Power Management</td></tr>
+<tr><td>0x7e101000</td><td>0x1000</td><td><a href="#wiki-region_12">CM</a></td><td>Clock Management</td></tr>
+<tr><td>0x7e102000</td><td>0x1000</td><td><a href="#wiki-region_13">A2W</a></td><td></td></tr>
+<tr><td>0x7e103000</td><td>0x1000</td><td><a href="#wiki-region_14">AVS</a></td><td>Audio Video Standard</td></tr>
+<tr><td>0x7e104000</td><td>0x1000</td><td><a href="#wiki-region_15">RNG</a></td><td>Random Number Generator</td></tr>
+<tr><td>0x7e200000</td><td>0x1000</td><td><a href="#wiki-region_16">GPIO</a></td><td>General Purpose IO</td></tr>
+<tr><td>0x7e201000</td><td>0x1000</td><td><a href="#wiki-region_17">UART0</a></td><td>UART0</td></tr>
+<tr><td>0x7e202000</td><td>0x1000</td><td><a href="#wiki-region_18">ALTMMC</a></td><td>Alternate MMC</td></tr>
+<tr><td>0x7e203000</td><td>0x1000</td><td><a href="#wiki-region_19">PCM</a></td><td></td></tr>
+<tr><td>0x7e204000</td><td>0x1000</td><td><a href="#wiki-region_20">SPI0</a></td><td></td></tr>
+<tr><td>0x7e205000</td><td>0x1000</td><td><a href="#wiki-region_21">BSC0</a></td><td></td></tr>
+<tr><td>0x7e206000</td><td>0x2000</td><td><a href="#wiki-region_22">PIXV</a></td><td></td></tr>
+<tr><td>0x7e208000</td><td>0x1000</td><td><a href="#wiki-region_23">DPI</a></td><td></td></tr>
+<tr><td>0x7e209000</td><td>0x1000</td><td><a href="#wiki-region_24">DSI</a></td><td>Display Serial Interface</td></tr>
+<tr><td>0x7e20c000</td><td>0x1000</td><td><a href="#wiki-region_25">PWM0</a></td><td>Pulse Width Modulator</td></tr>
+<tr><td>0x7e20d000</td><td>0x1000</td><td><a href="#wiki-region_26">PERM</a></td><td></td></tr>
+<tr><td>0x7e20e000</td><td>0x1000</td><td><a href="#wiki-region_27">TEC</a></td><td></td></tr>
+<tr><td>0x7e20f000</td><td>0x1000</td><td><a href="#wiki-region_28">OTP0</a></td><td>One Time Programmable Memory</td></tr>
+<tr><td>0x7e210000</td><td>0x1000</td><td><a href="#wiki-region_29">SLIM</a></td><td>SLIMbus</td></tr>
+<tr><td>0x7e211000</td><td>0x1000</td><td><a href="#wiki-region_30">CPG</a></td><td></td></tr>
+<tr><td>0x7e212000</td><td>0x1000</td><td><a href="#wiki-region_31">UNK212000</a></td><td></td></tr>
+<tr><td>0x7e213000</td><td>0x1000</td><td><a href="#wiki-region_32">AVSP</a></td><td></td></tr>
+<tr><td>0x7e214000</td><td>0x1000</td><td><a href="#wiki-region_33">UNK214000</a></td><td></td></tr>
+<tr><td>0x7e215000</td><td>0x1000</td><td><a href="#wiki-region_34">AUX0</a></td><td>Auxiliaries</td></tr>
+<tr><td>0x7e300000</td><td>0x1000</td><td><a href="#wiki-region_35">EMMC</a></td><td>EMMC</td></tr>
+<tr><td>0x7e400000</td><td>0x1000</td><td><a href="#wiki-region_36">DDRV</a></td><td></td></tr>
+<tr><td>0x7e600000</td><td>0x1000</td><td><a href="#wiki-region_37">SMI</a></td><td></td></tr>
+<tr><td>0x7e804000</td><td>0x1000</td><td><a href="#wiki-region_38">BSC1</a></td><td>BSC1</td></tr>
+<tr><td>0x7e805000</td><td>0x1000</td><td><a href="#wiki-region_39">BSC2</a></td><td>BSC2</td></tr>
+<tr><td>0x7e980000</td><td>0x1000</td><td><a href="#wiki-region_40">USB</a></td><td>USB</td></tr>
+<tr><td>0x7ee00000</td><td>0x1000</td><td><a href="#wiki-region_41">SDCO</a></td><td>DRAM Controller (?)</td></tr>
+<tr><td>0x7ee01000</td><td>0x1000</td><td><a href="#wiki-region_42">L2CC</a></td><td>Level 2 Cache Controller (?)</td></tr>
+<tr><td>0x7ee02000</td><td>0x1000</td><td><a href="#wiki-region_43">L1CC</a></td><td>Level 1 Cache Controller (?)</td></tr>
+<tr><td>0x7ee04000</td><td>0x1000</td><td><a href="#wiki-region_44">ARBR</a></td><td></td></tr>
+<tr><td>0x7ee05000</td><td>0x1000</td><td><a href="#wiki-region_45">DMA15</a></td><td></td></tr>
+<tr><td>0x7ee06000</td><td>0x1000</td><td><a href="#wiki-region_46">DMA15</a></td><td></td></tr>
+<tr><td>0x7ee07000</td><td>0x1000</td><td><a href="#wiki-region_47">DCRC</a></td><td></td></tr>
+<tr><td>0x7ee08000</td><td>0x1000</td><td><a href="#wiki-region_48">AXIP</a></td><td></td></tr>
 </table>
 
 
