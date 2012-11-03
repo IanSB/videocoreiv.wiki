@@ -295,6 +295,11 @@ Arithmetic and Logical operations with 32 bit immediate:
 </pre>
 
 ## Vector Instructions
+A note about endian order: The VideoCore's vector unit, like the scalar unit, is little-endian; however, it organizes instructions in 16-bit halfword chunks. This applies to both 48-bit and 80-bit instructions. i.e., for vector instructions, the byte order is:
+<pre>
+I[1], I[0], I[3], I[2], I[5], I[4] {, I[7], I[6], I[9], I[8]}
+</pre>
+
 As stated above, the Vector Register File (VRF) is a 64x64 matrix of 8-bit integer "cells". These cells can be accessed in a variety of different ways:
 - Horizontal rows or vertical columns
 - 8, 16, or 32-bit values
@@ -356,13 +361,7 @@ Other:
 </pre>
 
 ### Vector 48 Bit Instruction Word
-A note about endian order: The VideoCore is little-endian, but appears to organize instructions in 16-bit halfword chunks. This is confirmed by the available patents as well as my own observations. As a result, for the vector instruction formats, I've used the following byte order for the format:
-<pre>
-I[1], I[0], I[3], I[2], I[5], I[4], I[7], I[6], I[9], I[8]
-</pre>
-I've only looked at vector instructions, so I haven't changed any of the above sections.
-
-Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above. Also, some may be scalar registers or immediate values, there may be instruction repetition/increment flags, etc... To be determined.
+Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above.
 
 The mnemonic 'u' denotes an unknown value.
 
@@ -390,7 +389,7 @@ Vector data operations:
 
 The operations are encoded as follows:
 <pre>
-000000    mov      Move.
+000000    Vmov      Move.
 000001    ???
 000010    Vcmbod   Combine - odd indexes of R_a followed by odd indexes of R_b.
 000011    Vcmbev   Combine - even indexes of R_a followed by even indexes of R_b.
@@ -475,7 +474,7 @@ The mnemonic 'r' describes a 3-bit argument indicating the number of times to re
 
 Memory access:
 <pre>
-1111 10 u:2 0 u:4 r:3 d:10 u:15 k:7 f_d:6 u:21 s:3 j:2
+1111 10 u:2 0 u:4 r:3 d:10 u:15 k:7 f_d:6 u t:3 :21 s:3 j:2
     Vld R_d, (r[s] {+ #(j&lt;&lt;7 | k)}) {REP r}
     Load 16 values from address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k), into the VRF destination R_d
 
