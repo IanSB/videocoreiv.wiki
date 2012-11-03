@@ -469,10 +469,8 @@ The mnemonic 'r' describes a 3-bit argument indicating the number of times to re
 011      Repeat 8x
 100      Repeat 16x
 101      Repeat 32x
-110      Repeat 48x
-111      Repeat 64x
-	
-NOTE: The above may not be 100% accurate.
+110      Repeat 64x
+111      ???  Appears to be undefined behaviour
 </pre>
 
 Memory access:
