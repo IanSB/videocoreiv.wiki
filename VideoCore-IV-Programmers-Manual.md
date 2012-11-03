@@ -305,7 +305,7 @@ As stated above, the Vector Register File (VRF) is a 64x64 matrix of 8-bit integ
 - 8, 16, or 32-bit values
 - Note that the vector unit always operates on exactly 16 input values, the only difference being the bit width of each value.
 
-The following lists are preliminary, incomplete, and possibly inaccurate. The mnemonic "P(y, x)" denotes a single 8-bit cell at coordinates (y, x).
+The mnemonic "P(y, x)" denotes a single 8-bit cell at coordinates (y, x).
 
 Horizontal vs. vertical (these return an array of 16 values in SIMD fashion):
 <pre>
@@ -458,9 +458,7 @@ The operations are encoded as follows:
 ### Vector 80 Bit Instruction Word
 Format of the first 48 bits is very similar to 48-bit (above). The main difference is that there are flags for repeating an instruction a specified number of times, and additional vector addressing modes.
 
-Each argument, in addition to the 10 bits described above, has an additional 6 bits which are flags describing additional options for the argument (repeat/increment, scalar, offset, etc.) The exact format is not completely known, so is not currently described in the documentation below. The mnemonics (f_d, f_a, f_b) denote the flags for each argument.
-
-The mnemonic 'r' describes a 3-bit argument indicating the number of times to repeat the instruction; the flags for each argument may describe how the x/y coordinates are incremented each iteration, but the exact format is not currently known.
+The mnemonic 'r' describes a 3-bit argument indicating the number of times to repeat the instruction; the flags for each argument describe how the x/y coordinates are incremented each iteration.
 <pre>
 000      Do not repeat
 001      Repeat 2x
@@ -470,6 +468,14 @@ The mnemonic 'r' describes a 3-bit argument indicating the number of times to re
 101      Repeat 32x
 110      Repeat 64x
 111      ???  Appears to be undefined behaviour
+</pre>
+
+Each argument, in addition to the 10 bits described above, has an additional 6 bits which are flags describing additional options for the argument (repeat/increment, scalar, offset, etc.) The mnemonics (f_d, f_a, f_b) denote the flags for each argument. The usage of each bit is as follows:
+<pre>
+5:2      Scalar register, if required; otherwise, all 1's (unconfirmed)
+1        If set, increment argument by 1 for each instruction repetition.
+         Y coordinate is incremented if argument is horizontal; X coordinate if vertical.
+0        UNKNOWN
 </pre>
 
 Memory access:
