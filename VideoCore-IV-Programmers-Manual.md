@@ -357,7 +357,7 @@ Vertical:
 
 Other:
 1110      Indicates value comes from a scalar register
-1111      UNKNOWN - may indicate immediate, or instruction repetition??
+1111      UNKNOWN
 </pre>
 
 ### Vector 48 Bit Instruction Word
@@ -467,16 +467,37 @@ The mnemonic 'r' describes a 3-bit argument indicating the number of times to re
 100      Repeat 16x
 101      Repeat 32x
 110      Repeat 64x
-111      ???  Appears to be undefined behaviour
+111      ???  Possibly indicates REPLTn (repeat each PPU while result is negative).
 </pre>
 
 Each argument, in addition to the 10 bits described above, has an additional 6 bits which are flags describing additional options for the argument (repeat/increment, scalar, offset, etc.) The mnemonics (f_d, f_a, f_b) denote the flags for each argument. The usage of each bit is as follows:
 <pre>
-5:2      Scalar register, if required; otherwise, all 1's (unconfirmed)
+5        UNKNOWN.
+4:2      Scalar register, if required; otherwise, all 1's (unconfirmed)
 1        If set, increment argument by 1 for each instruction repetition.
          Y coordinate is incremented if argument is horizontal; X coordinate if vertical.
 0        UNKNOWN
 </pre>
+
+In addition to the arguments, there are 14 bits of flags which alter the behaviour of the instruction. The mnemonic f_i denotes these flags. The usage of each bit is as follows:
+<pre>
+13:7     UNKNOWN
+6        SRU_DEST      Set to 0. If 1, see below.
+5        ACC           If set, the accumulator is added to the result of the operation before the result is used.
+4:3      UNKNOWN
+2        CLRA          Clear Accumulator - If set, the accumulator is set to 0 before beginning the instruction.
+1        ???           Possibly indicates whether or not to increment the accumulator on each repetition (if 0, the existing accumulator value seems to be used for the result).
+0        UNKNOWN
+</pre>
+
+If the SRU_DEST flag is set, the 16 elements are aggregated to a scalar register, and the behaviour of the flags is changed:
+<pre>
+13:7     UNKNOWN
+6        SRU_DEST      Set to 1. If 0, see above.
+5:3      UNKNOWN
+2:0      SRU_SX        Indicates which register to scalar result is written to.
+</pre>
+NOTE: With all unknown bits set to 0, the aggregation used is summation. Others are likely supported as well.
 
 Memory access:
 <pre>
@@ -492,13 +513,13 @@ Memory access:
 </pre>
 
 Vector data operations:
-6-bit opcode is denoted by 'v'. Seems to be same opcodes as 48-bit (see above).
+6-bit opcode is denoted by 'v'. Same opcodes as 48-bit (see above).
 <pre>
-1111 11 u v:6 r:3 d:10 a:10 u 0 b:10 f_d:6 f_a:6 u:14 f_b:6
+1111 11 u v:6 r:3 d:10 a:10 u 0 b:10 f_d:6 f_a:6 f_i:14 f_b:6
     V&lt;op&gt; R_d, R_a, R_b {REP r}
     2nd operand is vector register
 
-1111 11 u v:6 r:3 d:10 a:10 u 1 k:10 f_d:6 f_a:6 u:14 j:6
+1111 11 u v:6 r:3 d:10 a:10 u 1 k:10 f_d:6 f_a:6 f_i:14 j:6
     V&lt;op&gt; R_d, R_a, #(j&lt;&lt;10 | k) {REP r}
     2nd operand is 16-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 </pre>
