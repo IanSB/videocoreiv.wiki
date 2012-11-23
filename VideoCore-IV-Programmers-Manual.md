@@ -51,7 +51,7 @@ Extended registers:
 Special purpose 32-bit registers:
 - sp or r25 the stack pointer.
 - lr or r26 the link register for saving return address on execution of branch-and-link instructions.
-- r28 the stack pointer for interrupt handlers.
+- r28 the stack pointer for exception handlers.  During an exception handler r25 refers to r28 and the original r25 is not accessible.
 - sr or r30 the processor status register (---- ---- ---- ---- ---- ---- ---- ZNCV).
 - pc or r31 the program counter holding the current execution address.
 
