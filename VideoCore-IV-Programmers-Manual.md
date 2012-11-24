@@ -153,6 +153,8 @@ The width of memory operations _&lt;w&gt;_ is encoded as follows:
 <pre>
 0000 0000 0000 0001    nop                 No operation
 
+0000 0000 0000 1010    rti                 Return from interrupt, ie. sr = *sp++; pc = *sp++;
+
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
 0000 0000 011d dddd    bl rd               Save pc to lr and branch to target, ie. pc = rd.
 
