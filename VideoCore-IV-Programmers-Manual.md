@@ -83,12 +83,13 @@ The program counter can't be accessed directly, due to pipeline restrictions. Tr
 
 ### Vector Register Configuration
 
-The vector register file is a 2d array of 64x64 8 bit values.  Register addressing modes exist to reference horizontal, vertical, (and neighbourhood?) slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities - where 16 and 32 bit quantities are formed by combining multiple 8 bit values of the underlying 64x64 byte array.
+The vector register file P(y,x) is a 2d array of 64x64 8 bit values.  Register addressing modes exist to reference horizontal, vertical, (and neighbourhood?) slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities - where 16 and 32 bit quantities are formed by combining multiple 8 bit values of the underlying 64x64 byte array.
 <pre>
-P(0,0)  P(0,1) ... P(0,63)
-P(1,0)  P(1,1) ... P(1,63)
-...     ...    ... ...
-P(63,0) P(63,1)... P(63,63)
+Vector Register File:
+    P(0,0)  P(0,1) ... P(0,63)
+    P(1,0)  P(1,1) ... P(1,63)
+    ...     ...        ...
+    P(63,0) P(63,1)... P(63,63)
 </pre>
 
 ## Instructions
