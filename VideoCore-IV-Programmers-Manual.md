@@ -48,11 +48,12 @@ The processor has at least 3 states configured by bits 31 and 29 of the processo
 - Exception mode, active when bit 29 of sr is clear.
 - User mode, active when bit 31 of sr is set and bit 29 is set.
 
-### Register Configuration
+### Scalar Register Configuration
+
 General purpose 32-bit registers:
 - r0, r1, ..., r15 are used for both integer, logical and floating point operations.
 
-Extended registers:
+Extended 32-bit registers:
 - r16, r17, ..., r24 are available for integer, logical and floating point operations in a range of instructions.
 
 Special purpose 32-bit registers:
