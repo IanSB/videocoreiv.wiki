@@ -41,6 +41,13 @@ The scalar processor uses 2's complement encoding for arithmetic operations and 
 
 The vector (or multimedia) instructions can process up to 16 quantities at a time in a SIMD fashion.  The vector unit has a 64x64 register bank - that can be addressed in horizontal or vertical fashion to select a horizontal or vertical slice of 16 adjacent values.
 
+### Processor Modes (provisional)
+
+The processor has at least 3 states configured by bits 31 and 29 of the processor status register sr (r30):
+- Supervisor mode, active when bit 29 of sr is set.
+- Exception mode, active when bit 29 of sr is clear.
+- User mode, active when bit 31 of sr is set and bit 29 is set.
+
 ### Register Configuration
 General purpose 32-bit registers:
 - r0, r1, ..., r15 are used for both integer, logical and floating point operations.
@@ -51,8 +58,16 @@ Extended registers:
 Special purpose 32-bit registers:
 - sp or r25 the stack pointer.
 - lr or r26 the link register for saving return address on execution of branch-and-link instructions.
-- r28 the stack pointer for exception handlers.  During an exception handler r25 refers to r28 and the original r25 is not accessible.
-- sr or r30 the processor status register (---- ---- ---- ---- ---- ---- ---- ZNCV).
+- r28 the stack pointer for exception handlers.  During an exception handler r25 refers to r28 and the original r25 is not accessible. In user mode r28 is not accessible and is mapped to r27.
+- sr or r30 the processor status register (UIS- ---- ---- ---- ---- ---- --XY ZNCV).
+  - V overflow flag,
+  - C carry flag,
+  - N negative flag,
+  - Z zero flag,
+  - XY (multicore sync?)
+  - S supervisor flag,
+  - I interrupt flag,
+  - U user flag.
 - pc or r31 the program counter holding the current execution address.
 
 The program counter can't be accessed directly, due to pipeline restrictions. Trying to access will cause a crash, but the push/pop will safely skip over it.
