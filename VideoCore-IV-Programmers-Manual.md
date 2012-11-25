@@ -55,6 +55,7 @@ General purpose 32-bit registers:
 
 Extended 32-bit registers:
 - r16, r17, ..., r24 are available for integer, logical and floating point operations in a range of instructions.
+- r24 is typically used to refer to the base of the data section.
 
 Special purpose 32-bit registers:
 - sp or r25 the stack pointer.
@@ -73,7 +74,9 @@ Special purpose 32-bit registers:
   - U user flag.
 - pc or r31 the program counter holding the current execution address.
 
-The program counter can't be accessed directly, due to pipeline restrictions. Trying to access will cause a crash, but the push/pop will safely skip over it.
+The program counter isn't typically accessed directly, due to pipeline restrictions. Direct access using the standard instruction forms will typically raise an illegal instruction exception.  Instead alternate ld/st/lea encodings exist to reference addresses relative to the pc.
+
+Special instruction encodings for ld/st are availible for relative r0, r24, sp and pc addressing.
 
 #### Recommended Calling Convention
 * Parameters in r0-r5
