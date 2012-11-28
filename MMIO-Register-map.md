@@ -52,7 +52,7 @@
     <tr><td>7E809000</td><td></td><td>hdcp</td><td>mailbox</td><td></td></tr>
     <tr><td>7E80a000</td><td></td><td>arbr</td><td>mailbox</td><td></td></tr>
 
-    <tr><td>7E910000</td><td>dbus</td><td></td><td>mailbox</td><td>Size 0x8000 (related to hdmi?)</td></tr>
+    <tr><td>7E900000</td><td>dbus</td><td></td><td>mailbox</td><td>Size 0x8000 (related to hdmi?)</td></tr>
     <tr><td>7E910000</td><td>ave0</td><td></td><td>mailbox</td><td>Size 0x8000</td></tr>
 
     <tr><td>7E980000</td><td>USB</td><td></td><td>Documentation</td><td></td></tr>
