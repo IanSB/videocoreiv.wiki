@@ -36,15 +36,24 @@
     <tr><td>7E211000</td><td></td><td>cpg</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E212000</td><td></td><td></td><td>Dump unregistered MMIO.</td><td>Needs confirmation, all I got was 0x448</td></tr>
     <tr><td>7E213000</td><td></td><td>AVSP</td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E214000</td><td></td><td>0</td><td>bootrom</td><td>There is some kind of fifo here. <br> 
-The bootrom writes 0x66 to 0x8, 0x1305 to 0xc and 1 to 0x30. When bit 1 of 0x10 is set, a byte of data is read out of 0x0</td></tr>
+    <tr><td>7E214000</td><td></td><td>0</td><td>bootrom</td><td></td></tr>
     <tr><td>7E215000</td><td>Auxiliaries</td><td>aux0</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
 
     <tr><td>7E300000</td><td>EMMC</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E400000</td><td>ddrv</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E600000</td><td>SMI</td><td>smi_</td><td>???</td><td></td></tr>
-    <tr><td>7E804000</td><td>BSC1</td><td></td><td>Documentation</td><td></td></tr>
-    <tr><td>7E805000</td><td>BSC2</td><td></td><td>Documentation</td><td>Used for HDMI interface </td></tr>
+    <tr><td>7E800000</td><td></td><td>ucam</td><td>mailbox</td><td>Size 0x2000</td></tr>
+    <tr><td>7E802000</td><td></td><td>cmi</td><td>mailbox</td><td></td></tr>
+    <tr><td>7E804000</td><td>BSC1</td><td>i2c</td><td>Documentation</td><td></td></tr>
+    <tr><td>7E805000</td><td>BSC2</td><td>i2c</td><td>Documentation</td><td>Used for HDMI interface </td></tr>
+    <tr><td>7E806000</td><td></td><td>veca</td><td>mailbox</td><td></td></tr>
+    <tr><td>7E807000</td><td></td><td>pixv</td><td>mailbox</td><td></td></tr>
+    <tr><td>7E808000</td><td></td><td>hdmi</td><td>mailbox</td><td></td></tr>
+    <tr><td>7E809000</td><td></td><td>hdcp</td><td>mailbox</td><td></td></tr>
+    <tr><td>7E80a000</td><td></td><td>arbr</td><td>mailbox</td><td></td></tr>
+
+    <tr><td>7E910000</td><td>ave0</td><td></td><td>mailbox</td><td>Size 0x8000</td></tr>
+
     <tr><td>7E980000</td><td>USB</td><td></td><td>Documentation</td><td></td></tr>
 
     <tr><td>7EE00000</td><td>SDRAM Controller</td><td>sdco</td><td>bootcode.bin</td><td></td></tr>
