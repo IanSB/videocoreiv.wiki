@@ -77,3 +77,19 @@ void alpha_blt_block(unsigned char *dest, unsigned char *src1, unsigned char *sr
 00000072: 1000 1011 0000 0000: ...S       :8b00 53ca                ; blt r0, r4, 0x00000006
 00000076: 0000 0000 0101 1010: Z.         :005a                     ; rts
 ```
+
+#### Commentary
+```
+vld HX(16++,0), (r2+=r5) REP8
+; REP8 causes the instruction to be repeated 8 times, and is equivalent to the 8 instructions:
+;   vld HX(16, 0), (r2+'0*r5')
+;   vld HX(17, 0), (r2+'1*r5')
+;   ...
+;   vld HX(23, 0), (r2+'7*r5')
+;
+; vld HX(16, 0), (r2+0*r5) means
+;  unsigned char *src = r2+0*r5;
+;  P(16,0) = *src++; P(16,16) = *src++; 
+;  P(16,1) = *src++; P(16,17) = *src++; 
+;  ...
+;  P(16,15) = *src++; P(16,31) = *src++; 
