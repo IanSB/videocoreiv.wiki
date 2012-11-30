@@ -51,7 +51,7 @@ Required for the newer firmware images - see: http://www.raspberrypi.org/phpBB3/
   change #include ".../vcio.h"
   to     #include "vcio.h"
 - gcc mailbox.c
-- ./a.out
+- sudo ./a.out
 
 ### Inside the sample kernel
 (Vector orientation not yet confirmed).
