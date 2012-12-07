@@ -150,7 +150,7 @@ The operations are encoded as follows:
 01101    or     rd, ra        rd = rd or ra                   Logical or.
 01110    extu   rd, ra        rd = rd & mask(ra)              Mask left most bits.
 01111    max    rd, ra        rd = max(ra, rd)                Maximum.
-10000    bset   rd, ra        rd = rd & bit(ra)               Bit set.
+10000    bset   rd, ra        rd = rd | bit(ra)               Bit set.
 10001    min    rd, ra        rd = min(ra, rd)                Minimum.
 10010    bclr   rd, ra        rd = rd & ~bit(ra)              Bit clear.
 10011    adds2  rd, ra        rd = rd + ra * 2                Add scaled by 2.
