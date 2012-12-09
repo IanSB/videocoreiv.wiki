@@ -475,9 +475,9 @@ Quoting from US Patent Application 20030159023 ( http://www.google.com/patents/U
 *This is much easier to understand than it first appears...*
 
 1. Values _Baddr_, _Aaddr_ and _Daddr_ are determined from the instruction and the contents of referenced scalar registers.  Addressing modes include:
-  * R(y, x), absolute vector register reference.
-  * R(y, x) + rs, relative vector register reference where an offset from an absolute position is encoded as a 6:6 bit number in rd.
-  * R(0, 0) + rs, absolute vector register reference in scalar register, encoded as 6:6 as above.
+  * R(y, x), absolute vector register reference.  Also R(y++, x), and R(y, x++).
+  * R(y, x) + rs, relative vector register reference where an offset from an absolute position is encoded as a 6:6 bit number in rd.  Also R(y++,x)+rs, and R(y,x++)+rs.
+  * R(0, 0) + rs, absolute vector register reference in scalar register, encoded as 6:6 as above.  Also R(0++,0)+rs, and R(0,0++)+rs.
   * rb, a 32 bit value from a scalar register (only available for vector operand B).
   * rb+#s9, a 32 bit value calculated from the scalar register and constant (only available for vector operand B).
   * #s16, a 16 bit immediate value (only available for vector operand B).
