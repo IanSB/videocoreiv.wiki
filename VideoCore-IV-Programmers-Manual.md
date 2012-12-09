@@ -396,7 +396,8 @@ Other:
 1111      UNKNOWN
 </pre>
 
-### Execution Model
+### Vector Instruction Execution Model
+
 
 ### Vector 48 Bit Instruction Word
 Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above.
