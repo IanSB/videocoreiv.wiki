@@ -516,7 +516,8 @@ Each argument, in addition to the 10 bits described above, has an additional 6 b
 
 In addition to the arguments, there are 14 bits of flags which alter the behaviour of the instruction. The mnemonic f_i denotes these flags. The usage of each bit is as follows:
 <pre>
-13:7     UNKNOWN
+13:10    Ra_XY[3:0]    Low order bits for ya or xa in Ra(ya, xa) depending on the orientation.
+9:7      COND[2:0]     Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 6        SRU_DEST      Set to 0. If 1, see below.
 5        ACC           If set, the accumulator is added to the result of the operation before the result is used.
 4:3      UNKNOWN
@@ -527,7 +528,8 @@ In addition to the arguments, there are 14 bits of flags which alter the behavio
 
 If the SRU_DEST flag is set, the 16 elements are aggregated to a scalar register, and the behaviour of the flags is changed:
 <pre>
-13:7     UNKNOWN
+13:10    Ra_XY[3:0]    Low order bits for ya or xa in Ra(ya, xa) depending on the orientation.
+9:7      COND[2:0]     Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 6        SRU_DEST      Set to 1. If 0, see above.
 5:3      UNKNOWN
 2:0      SRU_SX        Indicates which register to scalar result is written to.
