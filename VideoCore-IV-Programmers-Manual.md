@@ -411,7 +411,7 @@ Refer to the diagram below which has been taken from Patent application EP132002
 2. For vector load instructions, MEM is fetched from the 32 bit address _Baddr_: MEM = memory[ _Baddr_ ].
 3. Vectors A and B are taken from the vector register file: A = VRF[ _Aaddr_ ], B = VRF[ _Baddr_ ].
 4. For vector store instructions, A is written to memory: memory[ _Baddr_ ] = A.
-4. OP2 is selected as either B or B _addr_ : OP2 = choose(B, { _Baddr_, _Baddr_, ..., _Baddr_}).
+4. OP2 is selected as either B or _Baddr_ : OP2 = choose(B, { _Baddr_, _Baddr_, ..., _Baddr_}).
 5. The pixel processing units (PPU) perform their calculations: D = vop(A, OP2, MEM)
 6. If this is the first cycle of a repeated instruction the accumulator ACC is optionally reset to 0.
 7. Accumulation occurs as specified by the instruction, one of:
@@ -424,7 +424,7 @@ Refer to the diagram below which has been taken from Patent application EP132002
 11. Increment _Aaddr_, _Baddr_, _Daddr_ according to the instruction specification: this is often an optional step to the adjacent vector position below (horizontal vectors), or to the right (vertical vectors).  When _Baddr_ is used as a memory address, it is typically a memory stride to step to the next storage position (a value from a scalar register): eg. (rb+#offset+=rs) would mean start at rb+offset and add rs for each instruction repetition.
 11. If the repeat count or condition is not yet exhausted then goto 2.
 
-Note the expression D = vop(A, OP2, MEM), means the evaluation of a 16 element wide vector expression.  In the case of conditional execution: IFZ, IFNZ, IFN, IFNN, IFC, IFNC, then individual pixel processing units may be disabled based on the state it's condition flags (zero, negative, carry).
+Note the expression D = vop(A, OP2, MEM), means the evaluation of a 16 element wide vector expression.  In the case of conditional execution: IFZ, IFNZ, IFN, IFNN, IFC, IFNC, then individual pixel processing units may be disabled based on the state of each units condition flags (zero, negative, carry).
  
 ### Vector 48 Bit Instruction Word
 Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above.
