@@ -412,10 +412,13 @@ Refer to the diagram below which has been taken from Patent application EP132002
   * No accumulation.
   * Accumulation: tmp = ACC + D, optional: D = tmp, optional: ACC = tmp.
   * Subtraction: tmp = ACC - D, optional: D = tmp, optional: ACC = tmp.
-8. Optional: Vector result write back: VRF[D _addr] = D.
+8. Optional: Vector result write back: VRF[D _addr_] = D.
 9. Optional: Scalar Result Unit: rs = SRU(D), where SRU is maps many values to a single scalar value such as sum of values: SUM(), index of minimum value: IMIN(), index of maximum value: IMAX().
-10. If the repeat count or condition is not yet exhausted then increment  A _addr_, B _addr_, D _addr_ according to the instruction specification and goto 2.
+10. If the instruction has the SETF bit set, then the conditional codes of each PPU is updated.
+11. If the repeat count or condition is not yet exhausted then increment  A _addr_, B _addr_, D _addr_ according to the instruction specification and goto 2.
 
+Note the expression D = vop(A, OP2, MEM), means the evaluation of a 16 element wide vector expression.  In the case of conditional execution: IFZ, IFNZ, IFN, IFNN, IFC, IFNC individual pixel processing units may be disabled based on the state it's condition flags (zero, negative, carry).
+ 
 
 ### Vector 48 Bit Instruction Word
 Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above.
