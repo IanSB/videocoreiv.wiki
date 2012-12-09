@@ -189,7 +189,7 @@ Reviewing the patents again, gives the following instruction mnemonics:
   btest for btst.
   mask for extu.
   signext for exts.
-  addscale rd, [, ra], rb [lsr|shr|&lt;&lt;] [2 | 4 | 8 | 16] for adds2, adds4, adds8, adds16.
+  addscale rd, [, ra], rb [lsl|shl|&lt;&lt;] [2 | 4 | 8 | 16] for adds2, adds4, adds8, adds16.
   shr for lsr.
   count for clz.
   shl for lsl.
