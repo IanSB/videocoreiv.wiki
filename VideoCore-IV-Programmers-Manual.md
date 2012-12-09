@@ -401,7 +401,13 @@ Refer to the diagram below which has been taken from Patent application EP132002
 ![Vector Instruction Execution](images/EP1320029/FIG4.png)
 
 #### Steps in Executing a Vector Instruction
-1. Values B _addr_, A _addr_ and D _addr_ are determined from the instruction.
+1. Values B _addr_, A _addr_ and D _addr_ are determined from the instruction.  Addressing modes include:
+  * R(y, x), absolute vector register reference.
+  * R(y, x) + rs, relative vector register reference where an offset from an absolute position is encoded as a 6:6 bit number in rd.
+  * R(0, 0) + rs, absolute vector register reference in scalar register, encoded as 6:6 as above.
+  * rb, a 32 bit value from a scalar register (only available for vector operand B).
+  * rb+#s9, a 32 bit value calculated from the scalar register and constant (only available for vector operand B).
+  * #s16, a 16 bit immediate value (only available for vector operand B).
 2. For vector load instructions, MEM is fetched from the 32 bit address B _addr_: MEM = memory[B _addr_].
 3. Vectors A and B are taken from the vector register file: A = VRF[A _addr_], B = VRF[B _addr_].
 4. For vector store instructions, A is written to memory: memory[B _addr_] = A.
