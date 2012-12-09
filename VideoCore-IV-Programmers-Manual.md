@@ -401,16 +401,17 @@ Refer to the diagram below which has been taken from Patent application EP132002
 ![Vector Instruction Execution](images/EP1320029/FIG4.png)
 #### Simplified View of Vector Instruction Execution
 1. Two 16 element long vectors **A** and **B** are fetched from the vector register file.
-2. The Pixel Processing Units (*note the name is misleading this is not for pixel data only*) execute the same operation in parallel (**SIMD**) on the 16 element pairs.  **D**[i] = **A**[i] op **B**[i] for i=0...15.
+2. The Pixel Processing Units ( *PPUs* ) execute the same operation in parallel (**SIMD**) on the 16 element pairs.  **D**[i] = **A**[i] op **B**[i] for i=0...15.  Despite the name they may be used for a variety of purposes in addition to graphics.
 3. The result is written back to the register file.
 
 ##### Instruction Repetition #####
-Instructions can be repeated 2, 4, 8, 16, 32, 64 or a conditional number of times.  A single instruction repeated 64 times would be working on a total of 64x16, or 1024 elements.
+Instructions can be repeated 2, 4, 8, 16, 32, 64 or a conditional number of times.  A single instruction repeated 64 times (using *REP 64* ) would be working on a total of 64x16, or 1024 elements.
 
 ##### Predication / Conditions #####
 Each Pixel Processing Unit has a set of 3 condition flags, Z, N, C which can be updated by executing an instruction (using the *SETF* flag).  In subsequent instructions Pixel Processing Units may be directed to disable themselves based on the state of the condition flags.  eg. The *IFNZ* modifier would mean only enable PPUs with a zero flag that is clear.
 
 ##### Accumulation #####
+![Vector Instruction Execution](images/EP1320029/FIG12.png)
 
 ##### Scalar Register Unit #####
 
