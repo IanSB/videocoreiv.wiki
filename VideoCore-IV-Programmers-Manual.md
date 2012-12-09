@@ -413,11 +413,11 @@ Note that load/store, like all vector operations, always operate on 16 values. S
 Vector data operations:
 6-bit opcode is denoted by 'v'. See operations list below.
 <pre>
-1111 01 u v:6 u:3 d:10 a:10 u 0 b:10
+1111 01 u v:6 u:3 d:10 a:10 F 0 b:10
     V&lt;op&gt; R_d, R_a, R_b
     2nd operand is vector register
 
-1111 01 u v:6 u:3 d:10 a:10 u 1 u:4 i:6
+1111 01 u v:6 u:3 d:10 a:10 F 1 u:4 i:6
     V&lt;op&gt; R_d, R_a, #i
     2nd operand is 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 </pre>
@@ -558,11 +558,11 @@ Memory access:
 Vector data operations:
 6-bit opcode is denoted by 'v'. Same opcodes as 48-bit (see above).
 <pre>
-1111 11 u v:6 r:3 d:10 a:10 u 0 b:10 f_d:6 f_a:6 f_i:14 f_b:6
+1111 11 u v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 f_i:14 f_b:6
     V&lt;op&gt; R_d, R_a, R_b {REP r}
     2nd operand is vector register
 
-1111 11 u v:6 r:3 d:10 a:10 u 1 k:10 f_d:6 f_a:6 f_i:14 j:6
+1111 11 u v:6 r:3 d:10 a:10 F 1 k:10 f_d:6 f_a:6 f_i:14 j:6
     V&lt;op&gt; R_d, R_a, #(j&lt;&lt;10 | k) {REP r}
     2nd operand is 16-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 </pre>
