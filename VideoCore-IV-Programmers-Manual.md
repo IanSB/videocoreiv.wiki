@@ -427,7 +427,53 @@ After calculation the PPUs may accumulate results over a number of instructions 
 ##### Optional: Scalar Result Unit #####
 The scalar result unit is used to optionally update a scalar register (r0...r7) with a value computed from the vector result.  For instance *SUM*, *IMIN*, *IMAX*, *MAX* modifiers may be used to calculate the sum, or index of minimum element, or index of maximum element, or the maximum value from the 16 vector result values.
 
-##### Detailed Steps in Executing a Vector Instruction #####
+***
+
+##### Example Vector Instructions #####
+<pre>
+The following examples are taken from US Patent Application 20030159023 and believed to not be subject to any copyright
+restrictions.
+</pre>
+
+###### EXAMPLE 1 ######
+ 
+<pre>vadd H(0,0), H(0,0), #1
+</pre>
+
+16 horizontally contiguous 8-bit pixels (“H”) are read from the top left (0,0) of the VRF. The PPUs add the immediate value 1 to each and the results are written back to the same location (only the least significant 8 bits are returned because the destination register is an 8-bit register). No flags are changed, and no accumulation occurs.
+
+###### EXAMPLE 2 ######
+
+<pre>vadd −, H(0,0), #0 SETF
+vadd H(0,0), H(0,0), #1 IFN
+</pre>
+
+These instructions process sixteen horizontally contiguous 8-bit values (“H”) located at (0,0) in the VRF. The first instruction sets the PPU flags according to the values there (but does not need to write the values back anywhere—hence “−” as the destination); the second instruction adds one only to the negative values (“IFN”), leaving the others alone.
+
+###### EXAMPLE 3 ######
+
+<pre>vadd H(0++, 16), H(0++, 0), #0 REP 16
+</pre>
+
+The 16×16 block of 8-bit pixels at (0,0) in the VRF is copied to (0,16) (adding zero is being used here just to copy registers). The H indicates that we read and write 16 horizontally contiguous pixels from the VRF. Upon each of the 16 repetitions (“REP 16”), the x-component of the source and destination are each incremented by 1 (“++”), that is 1 byte.
+
+###### EXAMPLE 4 ######
+
+<pre>vdist −, H(0++,0), H(0++,16) REP 16 CLRA ACC SUM r0
+</pre>
+
+Computes the distance (absolute difference) between two 16×16 pixel blocks. Each repetition computes the 16 distances between two sets of 16 values and each PPU adds the answer to its own accumulator (“ACC”), which also means these accumulated values become the PPU outputs. Finally we sum these 16 values and write the result, now the total distance between the two blocks, into scalar register r0 (“SUM r0”). The CLRA modifier clears the accumulators on the initial repetition, and is the only modifier to behave differently on subsequent repetitions (on which it does nothing).
+
+###### EXAMPLE 5 ######
+
+<pre>vsub −, H(0++,0)+r0, r1 REP 16
+</pre>
+A constant value taken from register r1 (in the SRF) is subtracted from every pixel in an arbitrary 16×16 block. The scalar register r0 (in the SRF) supplies the address of the top left corner of the block to be processed. When used in this way, the 6 least significant bits of r0 indicate the x-offset of the block, and the next 6 bits indicate the y-offset.
+
+***
+
+
+##### Putting it All Together #####
 *This is much easier to understand than it first appears...*
 
 1. Values _Baddr_, _Aaddr_ and _Daddr_ are determined from the instruction and the contents of referenced scalar registers.  Addressing modes include:
