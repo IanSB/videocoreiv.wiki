@@ -185,6 +185,7 @@ Where:
 ##### Synonyms
 Reviewing the patents again, gives the following instruction mnemonics:
 <pre>
+  not for mvn.
   rsub for rsb.
   btest for btst.
   mask for extu.
