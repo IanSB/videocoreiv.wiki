@@ -397,7 +397,22 @@ Other:
 </pre>
 
 ### Vector Instruction Execution Model
+Refer to the diagram below which has been taken from Patent application EP1320029 (note no copyright claim has been made in the patent application so it is assumed to be free from any copyright restrictions - see http://en.wikipedia.org/wiki/Copyright_on_the_content_of_patents_and_in_the_context_of_patent_prosecution).
+![Vector Instruction Execution](images/EP1320029/FIG4.png)
 
+#### Execution
+1. Values B _addr_, A _addr_ and D _addr_ are determined.
+2. For vector load instructions, MEM is fetched from the 32 bit address B _addr_: MEM = memory[B _addr_].
+3. Vectors A and B are taken from the vector register file: A = VRF(A _addr_), B = VRF(B _addr_).
+4. For vector store instructions, A is written to memory: memory[B _addr_] = A.
+4. OP2 is selected as either B or B _addr_ : OP2 = choose(B, {B _addr_, B _addr_, ..., B _addr_}).
+5. The pixel processing units (PPU) perform their calculations: D = vop(A, OP2, MEM)
+6. Accumulation occurs as specified by the instruction, one of:
+  * No accumulation.
+  * Accumulation: A = A + D, D = A
+  * Subtraction: A = A - D, D = A
+7. Vector result write back: VRF[D _addr] = D.
+8. Scalar Result Unit: rs = SRU(D).
 
 ### Vector 48 Bit Instruction Word
 Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above.
