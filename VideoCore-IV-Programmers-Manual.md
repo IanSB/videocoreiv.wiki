@@ -408,6 +408,7 @@ Refer to the diagram below which has been taken from Patent application EP132002
   * rb, a 32 bit value from a scalar register (only available for vector operand B).
   * rb+#s9, a 32 bit value calculated from the scalar register and constant (only available for vector operand B).
   * #s16, a 16 bit immediate value (only available for vector operand B).
+  * -  , discard value (only available for vector operand D).
 2. For vector load instructions, MEM is fetched from the 32 bit address B _addr_: MEM = memory[B _addr_].
 3. Vectors A and B are taken from the vector register file: A = VRF[A _addr_], B = VRF[B _addr_].
 4. For vector store instructions, A is written to memory: memory[B _addr_] = A.
