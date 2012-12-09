@@ -335,6 +335,7 @@ A note about endian order: The VideoCore's vector unit, like the scalar unit, is
 I[1], I[0], I[3], I[2], I[5], I[4] {, I[7], I[6], I[9], I[8]}
 </pre>
 
+### Vector Register File (VRF)
 As stated above, the Vector Register File (VRF) is a 64x64 matrix of 8-bit integer "cells". These cells can be accessed in a variety of different ways:
 - Horizontal rows or vertical columns
 - 8, 16, or 32-bit values
@@ -394,6 +395,8 @@ Other:
 1110      Indicates value comes from a scalar register
 1111      UNKNOWN
 </pre>
+
+### Execution Model
 
 ### Vector 48 Bit Instruction Word
 Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above.
