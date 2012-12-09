@@ -25,6 +25,7 @@ Contributors:
 * Herman
 * David
 * thubble
+* mgottschlag
 
 ## Notes
 1. NOTE: This is in a very early state and is of limited accuracy.  This is an early release by request.
@@ -181,6 +182,16 @@ Where:
   bit(x) =  1 &lt;&lt; x
   mask(x) = bit(x)-1
 </pre>
+##### Synonyms
+Reviewing the patents again, gives the following instruction mnemonics:
+* rsub for rsb.
+* btest for btst.
+* mask for extu.
+* signext for exts.
+* addscale rd, [, ra], rb [lsr|shr|<<] [2 | 4 | 8 | 16] for adds2, adds4, adds8, adds16.
+* shr for lsr.
+* count for clz.
+* shl for lsl.
 #### Load/Store Operation Width
 The width of memory operations _&lt;w&gt;_ is encoded as follows:
 <pre>
