@@ -522,8 +522,8 @@ In addition to the arguments, there are 14 bits of flags which alter the behavio
 5        ACC           If set, the accumulator is added to the result of the operation before the result is used.
 4:3      UNKNOWN
 2        CLRA          Clear Accumulator - If set, the accumulator is set to 0 before beginning the instruction.
-1        ???           Possibly indicates whether or not to increment the accumulator on each repetition (if 0, the existing accumulator value seems to be used for the result).
-0        UNKNOWN
+1        ACC           Possibly indicates whether or not to increment the accumulator on each repetition (if 0, the existing accumulator value seems to be used for the result).
+0        SBA           Subtract value from accumulator (A=A-x) instead of add (A=A+x).
 </pre>
 
 If the SRU_DEST flag is set, the 16 elements are aggregated to a scalar register, and the behaviour of the flags is changed:
@@ -531,8 +531,8 @@ If the SRU_DEST flag is set, the 16 elements are aggregated to a scalar register
 13:10    Ra_XY[3:0]    Low order bits for ya or xa in Ra(ya, xa) depending on the orientation.
 9:7      COND[2:0]     Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 6        SRU_DEST      Set to 1. If 0, see above.
-5:3      UNKNOWN
-2:0      SRU_SX        Indicates which register to scalar result is written to.
+5:3      SRU[2:0]      Scalar Register Update function: SUMU, sum?, max?, IMIN, max?, IMAX, max?, max?.
+2:0      SRU_SX[2:0]   Indicates which register to scalar result is written to.
 </pre>
 NOTE: With all unknown bits set to 0, the aggregation used is summation. Others are likely supported as well.
 
