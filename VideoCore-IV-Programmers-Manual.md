@@ -519,11 +519,10 @@ In addition to the arguments, there are 14 bits of flags which alter the behavio
 13:10    Ra_XY[3:0]    Low order bits for ya or xa in Ra(ya, xa) depending on the orientation.
 9:7      COND[2:0]     Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 6        SRU_DEST      Set to 0. If 1, see below.
-5        ACC           If set, the accumulator is added to the result of the operation before the result is used.
-4:3      UNKNOWN
-2        CLRA          Clear Accumulator - If set, the accumulator is set to 0 before beginning the instruction.
-1        ACC           Possibly indicates whether or not to increment the accumulator on each repetition (if 0, the existing accumulator value seems to be used for the result).
-0        SBA           Subtract value from accumulator (A=A-x) instead of add (A=A+x).
+5:3      UNKNOWN       One of these must be set to add the accumulator to the current result.
+2        CLRA          If set, clear accumulator on first iteration.
+1        ACC           If set, write new value back to accumulator.
+0        SBA           If set, subtract value from accumulator (A=A-x), otherwise add (A=A+x).
 </pre>
 
 If the SRU_DEST flag is set, the 16 elements are aggregated to a scalar register, and the behaviour of the flags is changed:
