@@ -14,7 +14,7 @@ understanding to a larger audience of potential customers and developers.
 
 Broadcom should be commended with making their SoC available for a project as exciting as the Raspberry Pi.
 
-No copyrighted materials are contained in this repository.
+No copyrighted materials are contained in this repository.  Diagrams from patents have been included here but they are believed to not be covered by copyright - see: http://en.wikipedia.org/wiki/Copyright_on_the_content_of_patents_and_in_the_context_of_patent_prosecution).
 </pre>
 Contributors:
 * Phire
@@ -397,11 +397,11 @@ Other:
 </pre>
 
 ### Vector Instruction Execution Model
-Refer to the diagram below which has been taken from Patent application EP1320029 (note no copyright claim has been made in the patent application so it is assumed to be free from any copyright restrictions - see http://en.wikipedia.org/wiki/Copyright_on_the_content_of_patents_and_in_the_context_of_patent_prosecution).
+Refer to the diagram below which has been taken from Patent application EP1320029. 
 ![Vector Instruction Execution](images/EP1320029/FIG4.png)
 #### Simplified View of Vector Instruction Execution
 1. Two 16 element long vectors **A** and **B** are fetched from the vector register file.
-2. The Pixel Processing Units ( *PPUs* ) execute the same operation in parallel (**SIMD**) on the 16 element pairs.  **D**[i] = **A**[i] op **B**[i] for i=0...15.  Despite the name they may be used for a variety of purposes in addition to graphics.
+2. The Pixel Processing Units ( *PPUs* ) execute the same operation in parallel ( **SIMD** ) on the 16 element pairs.  **D**[i] = **A**[i] op **B**[i] for i=0...15.  Despite the name they may be used for a variety of purposes in addition to graphics.
 3. The result is written back to the register file.
 
 ##### Optional: Instruction Repetition #####
@@ -411,10 +411,11 @@ Instructions can be repeated 2, 4, 8, 16, 32, 64 or a conditional number of time
 Each Pixel Processing Unit has a set of 3 condition flags, Z, N, C which can be updated by executing an instruction (using the *SETF* flag).  In subsequent instructions Pixel Processing Units may be directed to disable themselves based on the state of the condition flags.  eg. The *IFNZ* modifier would mean only enable PPUs with a zero flag that is clear.
 
 ##### Optional: Accumulation #####
-After calculation the PPUs may accumulate results over a number of instructions using an *accumulator* or *ACC* located in each PPU.
+After calculation the PPUs may accumulate results over a number of instructions using an *accumulator* or *ACC* located in each PPU.  Result values may either be added or subtracted to the accumulator, and the accumulated value may be used to replace the result value for write back to the vector register file.
 ![Vector Instruction Execution](images/EP1320029/FIG12.png)
 
-##### Optional: Scalar Register Unit #####
+##### Optional: Scalar Result Unit #####
+The scalar result unit is used to optionally update a scalar register (r0...r7) with a value computed from the vector result.  For instance *SUM*, *IMIN*, *IMAX*, *MAX* modifiers may be used to calculate the sum, or index of minimum element, or index of maximum element, or the maximum value from the 16 vector result values.
 
 ##### Detailed Steps in Executing a Vector Instruction #####
 *This is much easier to understand than it first appears...*
