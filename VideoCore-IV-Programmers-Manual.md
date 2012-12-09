@@ -399,7 +399,23 @@ Other:
 ### Vector Instruction Execution Model
 Refer to the diagram below which has been taken from Patent application EP1320029 (note no copyright claim has been made in the patent application so it is assumed to be free from any copyright restrictions - see http://en.wikipedia.org/wiki/Copyright_on_the_content_of_patents_and_in_the_context_of_patent_prosecution).
 ![Vector Instruction Execution](images/EP1320029/FIG4.png)
-#### Steps in Executing a Vector Instruction
+#### Simplified View of Vector Instruction Execution
+1. Two 16 element long vectors **A** and **B** are fetched from the vector register file.
+2. The Pixel Processing Units (*note the name is misleading this is not for pixel data only*) execute the same operation in parallel (**SIMD**) on the 16 element pairs.  **D**[i] = **A**[i] op **B**[i] for i=0...15.
+3. The result is written back to the register file.
+
+##### Instruction Repetition #####
+Instructions can be repeated 2, 4, 8, 16, 32, 64 or a conditional number of times.  A single instruction repeated 64 times would be working on a total of 64x16, or 1024 elements.
+
+##### Predication / Conditions #####
+Each Pixel Processing Unit has a set of 3 condition flags, Z, N, C which can be updated by executing an instruction (using the *SETF* flag).  In subsequent instructions Pixel Processing Units may be directed to disable themselves based on the state of the condition flags.  eg. The *IFNZ* modifier would mean only enable PPUs with a zero flag that is clear.
+
+##### Accumulation #####
+
+##### Scalar Register Unit #####
+
+##### Detailed Steps in Executing a Vector Instruction #####
+*This is much easier to understand than it first appears...*
 1. Values _Baddr_, _Aaddr_ and _Daddr_ are determined from the instruction and the contents of referenced scalar registers.  Addressing modes include:
   * R(y, x), absolute vector register reference.
   * R(y, x) + rs, relative vector register reference where an offset from an absolute position is encoded as a 6:6 bit number in rd.
