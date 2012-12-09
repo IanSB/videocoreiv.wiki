@@ -96,6 +96,13 @@ Vector Register File:
     ...     ...        ...
     P(63,0) P(63,1)... P(63,63)
 </pre>
+#### Vector Registers
+* H(y,x), a horizontal register of 16x 8 bit quantities located at (y,x) in the Vector Register File.
+* HX(y,x), a horizontal register of 16x 16 bit quantities located at (y,x) in the Vector Register File.
+* HY(y,x), a horizontal register of 16x 32 bit quantities located at (y,x) in the Vector Register File.
+* V(y,x), a vertical register of 16x 8 bit quantities located at (y,x) in the Vector Register File.
+* VX(y,x), a vertical register of 16x 16 bit quantities located at (y,x) in the Vector Register File.
+* VY(y,x), a vertical register of 16x 32 bit quantities located at (y,x) in the Vector Register File.
 
 ## Instructions
 
@@ -343,24 +350,25 @@ As stated above, the Vector Register File (VRF) is a 64x64 matrix of 8-bit integ
 - 8, 16, or 32-bit values
 - Note that the vector unit always operates on exactly 16 input values, the only difference being the bit width of each value.
 
-The mnemonic "P(y, x)" denotes a single 8-bit cell at coordinates (y, x).
+The mnemonic "P(y, x)" denotes a single 8-bit cell at coordinates (y, x).  Sometimes we write this as *VRF[x+y*64]*
 
-Horizontal vs. vertical (these return an array of 16 values in SIMD fashion):
+Cells / Elements:
 <pre>
-H(y, x)      Horizontal row      P(y, x); P(y, x+1); ...; P(y, x+15)
-V(y, x)      Vertical column     P(y, x); P(y+1, x); ...; P(y+15, x)
-</pre>
-
-Bit width (see explanation below):
-<pre>
+P(y, x)       8-bit cell                P(y, x)
 PX(y, x)      16-bit cell               [P(y, x)]+[P(y, x+16)&lt;&lt;8]
 PY(y, x)      32-bit cell               [P(y, x)]+[P(y, x+16)&lt;&lt;8]+[P(y, x+32)&lt;&lt;16]+[P(y, x+48)&lt;&lt;24]
+</pre>
+
+Vectors:
+<pre>
+H(y, x)       Horizontal row            P(y, x); P(y, x+1); ...; P(y, x+15)
+V(y, x)       Vertical column           P(y, x); P(y+1, x); ...; P(y+15, x)
+
 HX(y, x)      16-bit Horizontal row     PX(y, x); PX(y, x+1); ...; PX(y, x+15)
 VX(y, x)      16-bit Vertical column    PX(y, x); PX(y+1, x); ...; PX(y+15, x)
 
-32-bit: same pattern as 16-bit
-HY(y, x)
-VY(y, x)
+HY(y, x)      32-bit Horizontal row     PY(y, x); PY(y, x+1); ...; PY(y, x+15)
+VY(y, x)      32-bit Vertical column    PY(y, x); PY(y+1, x); ...; PY(y+15, x)
 </pre>
 
 Notes:
@@ -421,6 +429,7 @@ The scalar result unit is used to optionally update a scalar register (r0...r7) 
 
 ##### Detailed Steps in Executing a Vector Instruction #####
 *This is much easier to understand than it first appears...*
+
 1. Values _Baddr_, _Aaddr_ and _Daddr_ are determined from the instruction and the contents of referenced scalar registers.  Addressing modes include:
   * R(y, x), absolute vector register reference.
   * R(y, x) + rs, relative vector register reference where an offset from an absolute position is encoded as a 6:6 bit number in rd.
