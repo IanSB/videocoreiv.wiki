@@ -401,7 +401,7 @@ Refer to the diagram below which has been taken from Patent application EP132002
 ![Vector Instruction Execution](images/EP1320029/FIG4.png)
 
 #### Steps in Executing a Vector Instruction
-1. Values B _addr_, A _addr_ and D _addr_ are determined from the instruction.  Addressing modes include:
+1. Values _Baddr_, _Aaddr_ and _Daddr_ are determined from the instruction and the contents of referenced scalar registers.  Addressing modes include:
   * R(y, x), absolute vector register reference.
   * R(y, x) + rs, relative vector register reference where an offset from an absolute position is encoded as a 6:6 bit number in rd.
   * R(0, 0) + rs, absolute vector register reference in scalar register, encoded as 6:6 as above.
@@ -409,20 +409,21 @@ Refer to the diagram below which has been taken from Patent application EP132002
   * rb+#s9, a 32 bit value calculated from the scalar register and constant (only available for vector operand B).
   * #s16, a 16 bit immediate value (only available for vector operand B).
   * -  , discard value (only available for vector operand D).
-2. For vector load instructions, MEM is fetched from the 32 bit address B _addr_: MEM = memory[B _addr_].
-3. Vectors A and B are taken from the vector register file: A = VRF[A _addr_], B = VRF[B _addr_].
+2. For vector load instructions, MEM is fetched from the 32 bit address _Baddr_: MEM = memory[_Baddr_].
+3. Vectors A and B are taken from the vector register file: A = VRF[_Aaddr_], B = VRF[_Baddr_].
 4. For vector store instructions, A is written to memory: memory[B _addr_] = A.
-4. OP2 is selected as either B or B _addr_ : OP2 = choose(B, {B _addr_, B _addr_, ..., B _addr_}).
+4. OP2 is selected as either B or B _addr_ : OP2 = choose(B, {_Baddr_, _Baddr_, ..., _Baddr_}).
 5. The pixel processing units (PPU) perform their calculations: D = vop(A, OP2, MEM)
 6. If this is the first cycle of a repeated instruction the accumulator ACC is optionally reset to 0.
 7. Accumulation occurs as specified by the instruction, one of:
   * No accumulation.
   * Accumulation: tmp = ACC + D, optional: D = tmp, optional: ACC = tmp.
   * Subtraction: tmp = ACC - D, optional: D = tmp, optional: ACC = tmp.
-8. Optional: Vector result write back: VRF[D _addr_] = D.
+8. Optional: Vector result write back: VRF[_Daddr_] = D.
 9. Optional: Scalar Result Unit: rs = SRU(D), where SRU is maps many values to a single scalar value such as sum of values: SUM(), index of minimum value: IMIN(), index of maximum value: IMAX().
 10. If the instruction has the SETF bit set, then the conditional codes of each PPU is updated.
-11. If the repeat count or condition is not yet exhausted then increment  A _addr_, B _addr_, D _addr_ according to the instruction specification and goto 2.
+11. Increment _Aaddr_, _Baddr_, _Daddr_ according to the instruction specification: this is often an optional step to the adjacent vector position below (horizontal vectors), or to the right (vertical vectors).  When _Baddr_ is used as a memory address, it is typically a memory stride to step to the next storage position (a value from a scalar register): eg. (rb+#offset+=rs) would mean start at rb+offset and add rs for each vector repetition.
+11. If the repeat count or condition is not yet exhausted then goto 2.
 
 Note the expression D = vop(A, OP2, MEM), means the evaluation of a 16 element wide vector expression.  In the case of conditional execution: IFZ, IFNZ, IFN, IFNN, IFC, IFNC individual pixel processing units may be disabled based on the state it's condition flags (zero, negative, carry).
  
