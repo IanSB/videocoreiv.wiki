@@ -14,7 +14,9 @@ understanding to a larger audience of potential customers and developers.
 
 Broadcom should be commended with making their SoC available for a project as exciting as the Raspberry Pi.
 
-No copyrighted materials are contained in this repository.  Diagrams from patents have been included here but they are believed to not be covered by copyright - see: http://en.wikipedia.org/wiki/Copyright_on_the_content_of_patents_and_in_the_context_of_patent_prosecution).
+No copyrighted materials are contained in this repository.  Diagrams from patents have been included here
+but they are believed to not be covered by copyright - see:
+http://en.wikipedia.org/wiki/Copyright_on_the_content_of_patents_and_in_the_context_of_patent_prosecution).
 </pre>
 Contributors:
 * Phire
