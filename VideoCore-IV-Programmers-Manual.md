@@ -430,10 +430,8 @@ The scalar result unit is used to optionally update a scalar register (r0...r7) 
 ***
 
 ##### Example Vector Instructions #####
-<pre>
-The following examples are taken from US Patent Application 20030159023 and believed to not be subject to any copyright
-restrictions.
-</pre>
+
+Quoting from US Patent Application 20030159023 ( http://www.google.com/patents/US20030159023 ):
 
 > ###### EXAMPLE 1 ######
 > 
