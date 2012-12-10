@@ -469,6 +469,9 @@ Quoting from US Patent Application 20030159023 ( http://www.google.com/patents/U
 > </pre>
 > 
 > The 16×16 block of 8-bit pixels at (0,0) in the VRF is copied to (0,16) (adding zero is being used here just to copy registers). The H indicates that we read and write 16 horizontally contiguous pixels from the VRF. Upon each of the 16 repetitions (“REP 16”), the x-component of the source and destination are each incremented by 1 (“++”), that is 1 byte.
+
+**NOTE**: This looks like a typo, I think it should say "...the *y-component* of the source and destination [position] are each increment by 1 ("++"), ...
+
 > 
 > ###### EXAMPLE 4 ######
 > 
