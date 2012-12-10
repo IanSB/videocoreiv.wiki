@@ -667,15 +667,22 @@ NOTE: With all unknown bits set to 0, the aggregation used is summation. Others 
 
 Memory access:
 <pre>
-1111 10 u:2 0 u:4 r:3 d:10 u:15 k:7 f_d:6 u t:3 u:17 s:3 j:2
+1111 10 u:2 0 u:2 W:2 r:3 d:10 u:15 k:7 f_d:6 u t:3 u:17 s:3 j:2
     Vld R_d, (r[s] {+ #(j&lt;&lt;7 | k) {+= r[t]}}) {REP r}
     Load 16 values from address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k), into the VRF destination R_d
     If the instruction is repeated, the value in scalar register rt is added to the source address on each repetition.
 
-1111 10 u:2 1 u:4 r:3 u:10 a:10 u:5 k:7 u t:3 u:2 f_a:6 u:15 s:3 j:2
+1111 10 u:2 1 u:2 W:2 r:3 u:10 a:10 u:5 k:7 u t:3 u:2 f_a:6 u:15 s:3 j:2
     Vst R_a, (r[s] {+ #(j&lt;&lt;7 | k) {+= r[t]}}) {REP r}
     Store 16 values from VRF source R_a into the address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k)
     If the instruction is repeated, the value in scalar register rt is added to the destination address on each repetition.
+</pre>
+The width of memory operations *<W>* is encoded as follows:
+<pre>
+  W:2 is 00 to read/write vector elements as bytes.
+  W:2 is 01 to read/write vector elements as 16 bits.
+  W:2 is 10 to read/write vector elements as 32 bits.
+  W:2 is 11 acts as 00, but is probably reserved for future use.
 </pre>
 
 Vector data operations:
