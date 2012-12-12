@@ -173,7 +173,7 @@ The operations are encoded as follows:
 11010    lsr    rd, ra        rd = rd &gt;&gt;&gt; ra                  Logical shift right.
 11011    clz    rd, ra        rd = count_leading_zeros(ra)    Count leading zeros.
 11100    lsl    rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
-11101    brev   rd, ra        rd = reverse(ra) &gt;&gt; (32-ra)     Reverse bits and shift right.
+11101    brev   rd, ra        rd = reverse(rd) &gt;&gt; (32-ra)     Reverse bits and shift right.
 11110    asr    rd, ra        rd = rd &gt;&gt; ra                   Arithmetic shift right.
 11111    abs    rd, ra        rd = abs(ra)                    Absolute value.
 
@@ -553,7 +553,7 @@ The operations are encoded as follows:
 000011    Vcmbev   Combine - even indexes of R_a followed by even indexes of R_b.
 000100    Valtl    intersperse (alternate) lower 8 cells from Va & Vb. (Va[0], Vb[0], Va[1], Vb[1], ...)
 000101    Valtu    intersperse (alternate) upper 8 cells from Va & Vb. (Va[8], Vb[8], Va[9], Vb[9], ...)
-000110    ???
+000110    vbrev    Reverse bits and shift right. Rd[i] = reverse(Ra[i]) >> ((32-Rb[i])&31)     
 000111    ???
 001000    Vlsl     Logical shift left.  R_d[i] = R_a[i] &lt;&lt; R_b[i]
 001001    ???
