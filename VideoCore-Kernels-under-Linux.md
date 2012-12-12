@@ -13,8 +13,8 @@ Starting with https://github.com/Hexxeh/rpi-firmware/commit/6b437596141c19718f9e
 ```
     sudo apt-get update
     sudo wget http://goo.gl/1BOfJ -O /usr/bin/rpi-update && sudo chmod +x /usr/bin/rpi-update
-    sudo apt-get git-core
-    sudo rbi-update
+    sudo apt-get install git-core
+    sudo rpi-update
     sudo reboot
     sudo rpi-update d27ca   # or a later version, see https://github.com/Hexxeh/rpi-firmware/commits/next
 ```
