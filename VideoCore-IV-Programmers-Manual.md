@@ -580,9 +580,9 @@ The operations are encoded as follows:
 011110    vclamp   Clamp???      Rd[i] = max(min(Ra[i], Rb[i]), -Ra[i]).
 011111    Vcmpgt   Compare       R_d[i] = 0x01 if (R_a[i] &gt; R_b[i]); 0x00 otherwise
 100000    Vadd     Add           R_d[i] = R_a[i] + R_b[i]
-100001    Vadd (?) Same as above ???
+100001    Vadds    Add with saturation  R_d[i] = saturate(R_a[i] + R_b[i]) ; saturate to max/min int.
 100010    Vaddc    Add with carry R_d[i] = R_a[i] + R_b[i] + C[i]
-100011    Vadds    Add with saturation  R_d[i] = saturate(R_a[i] + R_b[i]) ; saturate to max/min int.
+100011    Vaddsc   Add with saturation and carry R_d[i] = saturate(R_a[i] + R_b[i] + C[i]) ; saturate to max/min int.
 100100    Vsub     Subtract      R_d[i] = R_a[i] - R_b[i]
 100101    Vsub (?) Same as above ???
 100110    Vsub (?) Same as above ???
