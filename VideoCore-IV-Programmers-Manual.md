@@ -581,7 +581,7 @@ The operations are encoded as follows:
 011111    Vcmpgt   Compare       R_d[i] = 0x01 if (R_a[i] &gt; R_b[i]); 0x00 otherwise
 100000    Vadd     Add           R_d[i] = R_a[i] + R_b[i]
 100001    Vadd (?) Same as above ???
-100010    Vadd (?) Same as above ???
+100010    Vaddc    Add with carry R_d[i] = R_a[i] + R_b[i] + C[i]
 100011    Vadd (?) Same as above ???
 100100    Vsub     Subtract      R_d[i] = R_a[i] - R_b[i]
 100101    Vsub (?) Same as above ???
