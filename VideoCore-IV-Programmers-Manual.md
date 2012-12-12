@@ -548,7 +548,7 @@ Vector data operations:
 The operations are encoded as follows:
 <pre>
 000000    Vmov     Move.
-000001    ???
+000001    vmask    Make mask.  Rd[i] = (Rb[i]&(1<<i)) ? -1 : 0.
 000010    Vcmbod   Combine - odd indexes of R_a followed by odd indexes of R_b.
 000011    Vcmbev   Combine - even indexes of R_a followed by even indexes of R_b.
 000100    Valtl    intersperse (alternate) lower 8 cells from Va & Vb. (Va[0], Vb[0], Va[1], Vb[1], ...)
