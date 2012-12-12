@@ -559,10 +559,10 @@ The operations are encoded as follows:
 001001    vasl     Saturating Arithmetic shift left.  Rd[i] = shift_left_saturate(Ra[i], Rb[i]).
 001010    Vlsr     Logical shift right. R_d[i] = R_a[i] &gt;&gt;&gt; R_b[i]
 001011    vasr     Arithmetic shift right. Rd[i] = Ra[i] &gt;&gt; Rb[i] 
-001100    ???
+001100    ???      same as lsl?
 001101    ???
-001110    ???
-001111    ???
+001110    ???      same as lsl?
+001111    ???      same as lsl?
 010000    Vand     Bitwise AND   R_d[i] = R_a[i] &amp; R_b[i]
 010001    Vor      Bitwise OR    R_d[i] = R_a[i] | R_b[i]
 010010    Veor     Bitwise XOR   R_d[i] = R_a[i] ^ R_b[i]
