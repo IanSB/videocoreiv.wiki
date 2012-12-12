@@ -630,8 +630,7 @@ The mnemonic 'r' describes a 3-bit argument indicating the number of times to re
 
 Each argument, in addition to the 10 bits described above, has an additional 6 bits which are flags describing additional options for the argument (repeat/increment, scalar, offset, etc.) The mnemonics (f_d, f_a, f_b) denote the flags for each argument. The usage of each bit is as follows:
 <pre>
-5        UNKNOWN.
-4:2      Scalar register, if required; otherwise, all 1's (unconfirmed)
+5:2      Scalar register r0-r14, if required; otherwise, all 1's (ie r15 is not available)
 1        If set, increment argument by 1 for each instruction repetition.
          Y coordinate is incremented if argument is horizontal; X coordinate if vertical.
 0        UNKNOWN
