@@ -576,7 +576,7 @@ The operations are encoded as follows:
 011010    Vdist    Distance      R_d[i] = ABS(R_a[i] - R_b[i])
 011011    Vdist (?) Same as 011010 ???
 011100    Vmin (?) Same as 011000 ???
-011101    ???
+011101    vsgn     Sign.         Rd[i] = Ra[i] + sgn(Rb[i]).
 011110    ???
 011111    Vcmpgt   Compare       R_d[i] = 0x01 if (R_a[i] &gt; R_b[i]); 0x00 otherwise
 100000    Vadd     Add           R_d[i] = R_a[i] + R_b[i]
