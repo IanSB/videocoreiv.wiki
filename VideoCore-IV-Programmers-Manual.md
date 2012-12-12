@@ -587,10 +587,10 @@ The operations are encoded as follows:
 100101    Vsubs    Subtract with saturation  R_d[i] = saturate(R_a[i] - R_b[i]) ; saturate to max/min int.
 100110    Vsubc    Subtract with carry. R_d[i] = R_a[i] - R_b[i] - C[i]
 100111    Vsubsc   Subtract with saturation and carry R_d[i] = saturate(R_a[i] - R_b[i]) ; saturate to max/min int.
-101000    Vrsb     Rev. Subtract R_d[i] = R_b[i] - R_a[i]
-101001    Vrsb (?) Same as above ???
-101010    Vrsb (?) Same as above ???
-101011    Vrsb (?) Same as above ???
+101000    Vrsb     Rev. Subtract R_d[i] = R_b[i] - R_a[i] 
+101001    Vrsbs    Rev. Subtract with saturation R_d[i] = R_b[i] - R_a[i] ; saturate to max/min int.
+101010    Vrsbc    Rev. Subtract with carry R_d[i] = R_b[i] - R_a[i] - C[i] ;
+101011    Vrsbsc   Rev. Subtract with saturation and carry R_d[i] = R_b[i] - R_a[i] - C[i] ; saturate to max/min int.
 101100    ???
 101101    ???
 101110    ???
