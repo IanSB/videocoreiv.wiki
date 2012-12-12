@@ -568,7 +568,7 @@ The operations are encoded as follows:
 010010    Veor     Bitwise XOR   R_d[i] = R_a[i] ^ R_b[i]
 010011    Vandn    Bitwise NAND  R_d[i] = R_a[i] &amp; ~(R_b[i])
 010100    Vpopcnt  Population count   R_d[i] = (# of nonzero bits in R_a[i]) + (# of nonzero bits in R_b[i])
-010101    ???
+010101    vlog2    Most significant bit position in Rd[i] = msb(Rb[i])
 010110    ???
 010111    ???
 011000    Vmin     Minimum       R_d[i] = MIN(R_a[i], R_b[i])
