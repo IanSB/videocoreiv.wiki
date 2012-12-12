@@ -584,9 +584,9 @@ The operations are encoded as follows:
 100010    Vaddc    Add with carry R_d[i] = R_a[i] + R_b[i] + C[i]
 100011    Vaddsc   Add with saturation and carry R_d[i] = saturate(R_a[i] + R_b[i] + C[i]) ; saturate to max/min int.
 100100    Vsub     Subtract      R_d[i] = R_a[i] - R_b[i]
-100101    Vsub (?) Same as above ???
-100110    Vsub (?) Same as above ???
-100111    Vsub (?) Same as above ???
+100101    Vsubs    Subtract with saturation  R_d[i] = saturate(R_a[i] - R_b[i]) ; saturate to max/min int.
+100110    Vsubc    Subtract with carry. R_d[i] = R_a[i] - R_b[i] - C[i]
+100111    Vsubsc   Subtract with saturation and carry R_d[i] = saturate(R_a[i] - R_b[i]) ; saturate to max/min int.
 101000    Vrsb     Rev. Subtract R_d[i] = R_b[i] - R_a[i]
 101001    Vrsb (?) Same as above ???
 101010    Vrsb (?) Same as above ???
