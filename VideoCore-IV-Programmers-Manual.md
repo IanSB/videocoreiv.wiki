@@ -596,8 +596,8 @@ The operations are encoded as follows:
 101110    ???
 101111    ???
 110000    Vmul     Multiply      R_d[i] = R_a[i] * R_b[i]
-110001    Vmul (?) Same as above ???
-110010    ???
+110001    Vmul     Saturated Multiply (unsigned?)
+110010    vmulhd   Multiply high word result (unsigned)
 110011    ???
 110100    ???
 110101    ???
