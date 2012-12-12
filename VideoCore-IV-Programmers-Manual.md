@@ -554,7 +554,7 @@ The operations are encoded as follows:
 000100    Valtl    intersperse (alternate) lower 8 cells from Va & Vb. (Va[0], Vb[0], Va[1], Vb[1], ...)
 000101    Valtu    intersperse (alternate) upper 8 cells from Va & Vb. (Va[8], Vb[8], Va[9], Vb[9], ...)
 000110    vbrev    Reverse bits and shift right. Rd[i] = reverse(Ra[i]) >> ((32-Rb[i])&31)     
-000111    ???
+000111    vror     Rd[i] = rotate_right(Ra[i], Rb[i]).
 001000    Vlsl     Logical shift left.  R_d[i] = R_a[i] &lt;&lt; R_b[i]
 001001    ???
 001010    Vlsr     Logical shift right. R_d[i] = R_a[i] &gt;&gt; R_b[i]
