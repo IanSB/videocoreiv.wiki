@@ -556,8 +556,8 @@ The operations are encoded as follows:
 000110    vbrev    Reverse bits and shift right. Rd[i] = reverse(Ra[i]) >> ((32-Rb[i])&31)     
 000111    vror     Rotate right. Rd[i] = rotate_right(Ra[i], Rb[i]).
 001000    Vlsl     Logical shift left.  R_d[i] = R_a[i] &lt;&lt; R_b[i]
-001001    ???
-001010    Vlsr     Logical shift right. R_d[i] = R_a[i] &gt;&gt;&gt R_b[i]
+001001    vasl     Saturating Arithmetic shift left.  Rd[i] = shift_left_saturate(Ra[i], Rb[i]).
+001010    Vlsr     Logical shift right. R_d[i] = R_a[i] &gt;&gt;&gt; R_b[i]
 001011    vasr     Arithmetic shift right. Rd[i] = Ra[i] &gt;&gt; Rb[i] 
 001100    ???
 001101    ???
