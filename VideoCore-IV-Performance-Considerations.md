@@ -1,8 +1,8 @@
+#### Cycles
 
-## An Anonymous person wrote
+Eizo-san writes:
 
-
-> I've had some great luck getting a basic but key function working. It's much faster than I can do with SIMD on the ARM CPU.
+> It's much faster than I can do with SIMD on the ARM CPU.
 
 > I've tried timing some instructions just for the lols. Data is not VPU L1 cached, but it is L2 cached. I'm super guessing the clock speed is 250 MHz.
 
