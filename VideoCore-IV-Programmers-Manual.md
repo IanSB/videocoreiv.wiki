@@ -578,7 +578,7 @@ The operations are encoded as follows:
 011100    Vmin (?) Same as 011000 ???
 011101    vsgn     Sign.         Rd[i] = Ra[i] + sgn(Rb[i]).
 011110    vclamp   Clamp???      Rd[i] = max(min(Ra[i], Rb[i]), -Ra[i]).
-011111    Vcmpgt   Compare       R_d[i] = 0x01 if (R_a[i] &gt; R_b[i]); 0x00 otherwise
+011111    Vcmpge   Compare GE    R_d[i] = (R_a[i] &gt;= R_b[i]); 
 100000    Vadd     Add           R_d[i] = R_a[i] + R_b[i]
 100001    Vadds    Add with saturation  R_d[i] = saturate(R_a[i] + R_b[i]) ; saturate to max/min int.
 100010    Vaddc    Add with carry R_d[i] = R_a[i] + R_b[i] + C[i]
