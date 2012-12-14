@@ -43,7 +43,7 @@ Required for the newer firmware images - see: http://www.raspberrypi.org/phpBB3/
     mkdir videocoretest
     cd videocoretest
     sudo mknod char_dev c 100 0
-    wget https://github.com/raspberrypi/linux/blob/rpi-3.6.y/arch/arm/mach-bcm2708/include/mach/vcio.h
+    wget https://raw.github.com/raspberrypi/linux/rpi-3.6.y/arch/arm/mach-bcm2708/include/mach/vcio.h
     wget https://dl.dropbox.com/u/3669512/temp/mailbox.c
     wget https://dl.dropbox.com/u/3669512/temp/alpha.bin
 ```
