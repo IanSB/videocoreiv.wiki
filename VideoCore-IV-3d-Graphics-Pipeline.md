@@ -38,4 +38,8 @@ Possible Configuration for 24 gigaflops:
 ### 3d Pipeline Operation Operation
 ### QPU Instruction Set
 * Fixed length instruction word of 64 bits.
-* 
+* Instructions contain multiple slots.
+* There is a slot for the **Add vector ALU** and **Multiply vector ALU**.
+* Registers written in one cycle, should not be read back for 1 instruction cycle.
+* Branch instructions have 3 delay slots.
+* Thread switching is handled by (cooperative) thread switch instructions.
