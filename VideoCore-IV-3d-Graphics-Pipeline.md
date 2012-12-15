@@ -37,7 +37,8 @@ Possible Configuration for 24 gigaflops:
 
 ### 3d Pipeline Operation Operation
 #### Glossary
-**First phase Binning**
+**First Phase**
+> [0050] The 3D pipeline 218 may comprise a tile mode architecture in which a rendering operation may be separated into a first phase and a second phase. During the first phase, the 3D pipeline 218 may utilize a coordinate shader to perform a binning operation. The coordinate shader may be obtained from a vertex shader at compile time, for example. In one embodiment of the invention, the coordinate shader may be obtained automatically during vertex shader compilation. The coordinate shader may comprise those portions of the vertex shader that relate to the processing of the coordinates of the vertices. Such coordinates may be utilized to, for example, control the binning operation and need not be stored for subsequent use such as during the second phase, for example. 
 
 A **Coordinate Shader** is a shader derived automatically from a Vertex Shader.  The coordinate shader generates sufficient information to perform the binning operation, without wasting computational effort of applying the full vertex shader in the instance the primitive is eliminated.  For example, a coordinate shader avoids applying lighting and texturing calculations.
 
