@@ -36,6 +36,9 @@ Possible Configuration for 24 gigaflops:
 * Fed by a shared common pipeline of CP, VCM, VCD, PTB, FEP, CAP, TLB, QSH and VPM.
 
 ### 3d Pipeline Operation Operation
+#### Shaders
+A **Coordinate Shader** is a shader derived automatically from a Vertex Shader.
+
 ### QPU Instruction Set
 * Fixed length instruction word of 64 bits.
 * Instructions contain multiple issue slots.
