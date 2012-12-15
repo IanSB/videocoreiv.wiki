@@ -23,7 +23,7 @@ Functional blocks/stages of the Shader processor are:
 * **QUC** - Uniforms Cache.
 * **QIC** - Instruction Cache.
 * **TL2** - Texture Unit L2 Cache.
-* **TMU** - Texture and Memory Lookup Unit.
+* **TMU** - Texture and Memory Lookup Unit (with small L1 cache).
 * **QSH** - QPU Scheduler.
 * **VPM** - Vertex and Primitive Memory.
 * **QPU** - Quad Processor Unit (floating point shader processors).
