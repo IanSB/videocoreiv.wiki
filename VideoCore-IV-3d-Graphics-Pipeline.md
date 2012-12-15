@@ -20,5 +20,11 @@ Functional blocks/stages of the Shader processor are:
 * **VPM** - Vertex and Primitive Memory.
 * **QPU** - Quad Processor Unit (floating point shader processors).
 
+Possible Configuration:
+* 32x32 pixel tiles.
+* 3 slices of:
+  * QVI, Coeffs Memory, QUC, QIC, TMU
+  * 4x QPU
+* Fed by a shared common pipeline of CP, VCM, VCD, PTB, FEP, CAP, TLB, QSH and VPM.
 
 
