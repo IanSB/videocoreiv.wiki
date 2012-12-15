@@ -43,3 +43,4 @@ Possible Configuration for 24 gigaflops:
 * Registers written in one cycle, should not be read back for 1 instruction cycle.
 * Branch instructions have 3 delay slots.
 * Thread switching is handled by (cooperative) thread switch instructions.
+* Program may be terminated by instruction with program end signal, two delay slots will be executed before the unit becomes idle.
