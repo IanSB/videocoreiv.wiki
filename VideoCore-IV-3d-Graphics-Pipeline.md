@@ -36,8 +36,10 @@ Possible Configuration for 24 gigaflops:
 * Fed by a shared common pipeline of CP, VCM, VCD, PTB, FEP, CAP, TLB, QSH and VPM.
 
 ### 3d Pipeline Operation Operation
-#### Shaders
-A **Coordinate Shader** is a shader derived automatically from a Vertex Shader.  The coordinate shader generates sufficient information to perform the binning operation, without wasting computational effort of applying the full vertex shader in the instance the primitive is eliminated.
+#### Glossary
+**First phase Binning**
+
+A **Coordinate Shader** is a shader derived automatically from a Vertex Shader.  The coordinate shader generates sufficient information to perform the binning operation, without wasting computational effort of applying the full vertex shader in the instance the primitive is eliminated.  For example, a coordinate shader avoids applying lighting and texturing calculations.
 
 
 ### QPU Instruction Set
