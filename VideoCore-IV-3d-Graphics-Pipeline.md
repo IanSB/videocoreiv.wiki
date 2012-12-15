@@ -8,7 +8,7 @@ This page contains some initial understanding of the RaspberryPi's 2835 graphics
 * Familiarity with [OpenGL ES 2.x Pixel and Vertex shaders](http://www.khronos.org/registry/gles/specs/2.0/GLSL_ES_Specification_1.0.17.pdf).
 * Fabien Giesen's [A trip through the Graphics Pipeline 2011](http://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/).
 
-### Shader processor with tightly coupled peripherals.
+### 3d Pipeline Elements
 
 Functional blocks/stages of the Shader processor are:
 * **CP** - Control Processor.
@@ -35,4 +35,7 @@ Possible Configuration for 24 gigaflops:
   * 4x QPU
 * Fed by a shared common pipeline of CP, VCM, VCD, PTB, FEP, CAP, TLB, QSH and VPM.
 
-
+### 3d Pipeline Operation Operation
+### QPU Instruction Set
+* Fixed length instruction word of 64 bits.
+* 
