@@ -1,9 +1,12 @@
 (Note: whether this should be named *VideoCore* graphics pipeline isn't obvious, but for the sake of simplicity we use this name).
 
+This page contains some initial understanding of the RaspberryPi's 2835 graphics pipeline.
+
 ### Recommended Background Knowledge
 * Basic graphics understanding (pixels, colours, rasterisation/rendering).
-* Understanding of PowerVR's Tile Based Deferred Rendering ( **TBDR** ), or Intel's Zone Rendering, Gigapixels work.
+* Understanding of PowerVR's Tile Based Deferred Rendering ( **TBDR** ), Intel's Zone Rendering ( **ZBR** ), Gigapixel's work.
 * OpenGL ES 2.x Pixel and Vertex shaders.
+* http://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/
 
 ### Shader processor with tightly coupled peripherals.
 
@@ -25,7 +28,7 @@ Functional blocks/stages of the Shader processor are:
 * **VPM** - Vertex and Primitive Memory.
 * **QPU** - Quad Processor Unit (floating point shader processors).
 
-Possible Configuration:
+Possible Configuration for 24 gigaflops:
 * 32x32 pixel tiles.
 * 3 slices of:
   * QVI, Coeffs Memory, QUC, QIC, TMU
