@@ -4,19 +4,19 @@
 * **CP** - Control Processor.
 * **VCM** - Vertex Cache Manager.
 * **VCD** - Vertex Cache DMA.
-* PTB
-* PSE
-* FEP
-* CAP
-* TLB
-* QVI
-* QUC
-* QIC
-* TL2
-* TMU
-* QSH
-* VPM
-* QPU
+* PTB - Primitive Tile Binner.
+* PSE - Primitive Setup Engine.
+* FEP - Front-End Pipe.
+* CAP - Coverage Accumulate Pipe.
+* TLB - Tile Buffer.
+* QVI - Interpolator.
+* QUC - Uniforms Cache.
+* QIC - Instruction Cache.
+* TL2 - Texture Unit L2 Cache.
+* TMU - Texture and Memory Lookup Unit.
+* QSH - QPU Scheduler.
+* VPM - Vertex and Primitive Memory.
+* QPU - Quad Processor Unit.
 
 
 
