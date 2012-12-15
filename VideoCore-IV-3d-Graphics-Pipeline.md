@@ -18,7 +18,7 @@ Functional blocks/stages of the Shader processor are:
 * **TMU** - Texture and Memory Lookup Unit.
 * **QSH** - QPU Scheduler.
 * **VPM** - Vertex and Primitive Memory.
-* **QPU** - Quad Processor Unit.
+* **QPU** - Quad Processor Unit (floating point shader processors).
 
 
 
