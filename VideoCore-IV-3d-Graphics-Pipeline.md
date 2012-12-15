@@ -1,5 +1,10 @@
 (Note: whether this should be named *VideoCore* graphics pipeline isn't obvious, but for the sake of simplicity we use this name).
 
+### Recommended Background Knowledge
+* Basic graphics understanding (pixels, colours, rasterisation/rendering).
+* Understanding of PowerVR's Tile Based Deferred Rendering (**TBDR**), or Intel's Zone Rendering, Gigapixels work.
+* OpenGL ES 2.x Pixel and Vertex shaders.
+
 ### Shader processor with tightly coupled peripherals.
 
 Functional blocks/stages of the Shader processor are:
