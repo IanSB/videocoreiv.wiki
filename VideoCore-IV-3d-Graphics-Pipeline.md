@@ -2,7 +2,7 @@
 
 ### Recommended Background Knowledge
 * Basic graphics understanding (pixels, colours, rasterisation/rendering).
-* Understanding of PowerVR's Tile Based Deferred Rendering (**TBDR**), or Intel's Zone Rendering, Gigapixels work.
+* Understanding of PowerVR's Tile Based Deferred Rendering ( **TBDR** ), or Intel's Zone Rendering, Gigapixels work.
 * OpenGL ES 2.x Pixel and Vertex shaders.
 
 ### Shader processor with tightly coupled peripherals.
