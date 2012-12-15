@@ -6,7 +6,7 @@ This page contains some initial understanding of the RaspberryPi's 2835 graphics
 * Basic graphics understanding (pixels, colours, rasterisation/rendering).
 * Understanding of PowerVR's Tile Based Deferred Rendering ( **TBDR** ), Intel's Zone Rendering ( **ZBR** ), Gigapixel's work.
 * OpenGL ES 2.x Pixel and Vertex shaders.
-* http://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/
+* Fabien Geisen's A trip through the Graphics Pipeline 2011 http://fgiesen.wordpress.com/2011/07/09/a-trip-through-the-graphics-pipeline-2011-index/
 
 ### Shader processor with tightly coupled peripherals.
 
