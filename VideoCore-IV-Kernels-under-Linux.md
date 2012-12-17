@@ -54,7 +54,6 @@ Required for the newer firmware images - see: http://www.raspberrypi.org/phpBB3/
 - sudo ./a.out
 
 ### Inside the sample kernel
-(Vector orientation not yet confirmed).
 ```
 void alpha_blt_block(unsigned char *dest, unsigned char *src1, unsigned char *src2, unsigned char *alpha, int size);
 
