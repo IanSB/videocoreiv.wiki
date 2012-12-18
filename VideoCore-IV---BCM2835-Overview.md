@@ -11,6 +11,11 @@ The content is reproduced from the patents under the assumption that they are a 
 ![SoC](images/US20110264902/FIG1B.png)
 ![SoC](images/US20110264902/FIG2.png)
 
+#### Host Device & Message Passing Host Interface
+  * ARM11
+
+#### DMA Engine
+
 #### Scalar/Vector Processor (VPU)
 ![Scalar/Vector Processor](images/US20110249744/FIG3B.png)
 
@@ -23,4 +28,4 @@ The content is reproduced from the patents under the assumption that they are a 
 
 #### Image Sensor Pipeline (ISP)
 
-#### Hardware Video Scalar
+#### Hardware Video Scaler
