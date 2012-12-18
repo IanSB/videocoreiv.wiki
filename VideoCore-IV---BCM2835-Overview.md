@@ -15,3 +15,12 @@ The content is reproduced from the patents under the assumption that they are a 
 ![Scalar/Vector Processor](images/US20110249744/FIG3B.png)
 
 #### 3d Pipeline
+![3d Pipeline](images/US20110148901/FIG3.png)
+
+#### JPEG Encoder / Decoder
+
+#### Video Encoder / Decoder
+
+#### Image Sensor Pipeline (ISP)
+
+#### Hardware Video Scalar
