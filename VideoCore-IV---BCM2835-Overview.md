@@ -29,5 +29,6 @@ The content is reproduced from the patents under the assumption that they are a 
   * 1080p30 Full HD HP H.264 Video Encode/Decode
 
 #### Image Sensor Pipeline (ISP)
+  * Advanced Image Sensor Pipeline (ISP) for up to 20-megapixel cameras operating at up to 220 megapixels per second
 
 #### Hardware Video Scaler
