@@ -596,18 +596,18 @@ The operations are encoded as follows:
 101101    ???
 101110    ???
 101111    ???
-110000    Vmul     Multiply      R_d[i] = R_a[i] * R_b[i]
-110001    Vmul     Saturated Multiply (unsigned?)
-110010    vmulhd   Multiply high word result (unsigned)
-110011    ???
-110100    ???
-110101    ???
-110110    ???
-110111    ???
-111000    ???
-111001    ???
-111010    ???
-111011    ???
+110000    vmul        Multiply      R_d[i] = R_a[i] * R_b[i]
+110001    vmuls       Saturated Multiply (signed - saturated to max/min int)
+110010    vmulmd      Multiply middle word result (bytes 2:1) (only byte 2 signed)
+110011    vmulmds     Saturated Multiply middle word result (signed - saturated to max/min int)
+110100    vmulhd.ss   Multiply high word result (Ra and Rb signed)
+110101    vmulhd.su   Multiply high word result (Ra signed, Rb unsigned)
+110110    vmulhd.us   Multiply high word result (Ra unsigned, Rb signed)
+110111    vmulhd.uu   Multiply high word result (Ra and Rb unsigned)
+111000    vmulhdr.ss  Multiply high word result with rounding (Ra and Rb signed)
+111001    vmulhdr.su  Multiply high word result with rounding (Ra signed, Rb unsigned)
+111010    vmulhdr.us  Multiply high word result with rounding (Ra unsigned, Rb signed)
+111011    vmulhdr.uu  Multiply high word result with rounding (Ra and Rb unsigned)
 111100    ???
 111101    ???
 111110    ???
