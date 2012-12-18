@@ -10,6 +10,8 @@ This page contains some initial understanding of the RaspberryPi's 2835 graphics
 
 ### 3d Pipeline Elements
 
+![3d Pipeline](images/US20110148901/FIG3.png)
+
 Functional blocks/stages of the Shader processor are:
 * **CP** - Control Processor.
 * **VCM** - Vertex Cache Manager.
