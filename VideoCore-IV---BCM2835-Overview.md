@@ -12,11 +12,12 @@ The content is reproduced from the patents under the assumption that they are a 
 ![SoC](images/US20110264902/FIG2.png)
 
 #### Host Device & Message Passing Host Interface
-  * ARM11
+  * Low Power ARM1176JZ-F Applications Processor
 
 #### DMA Engine
 
 #### Scalar/Vector Processor (VPU)
+  * Dual Core VideoCore IV® Multimedia Co-Processor
 ![Scalar/Vector Processor](images/US20110249744/FIG3B.png)
 
 #### 3d Pipeline
@@ -25,6 +26,7 @@ The content is reproduced from the patents under the assumption that they are a 
 #### JPEG Encoder / Decoder
 
 #### Video Encoder / Decoder
+  * 1080p30 Full HD HP H.264 Video Encode/Decode
 
 #### Image Sensor Pipeline (ISP)
 
