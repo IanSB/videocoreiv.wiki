@@ -20,7 +20,9 @@ The content is reproduced from the patents under the assumption that they are a 
   * Dual Core VideoCore IV® Multimedia Co-Processor
 ![Scalar/Vector Processor](images/US20110249744/FIG3B.png)
 
-#### 3d Pipeline
+#### GPU and 3d Pipeline
+  * Low power, high performance OpenGL-ES® 1.1/2.0 VideoCore GPU. 1 Gigapixel per second fill rate.
+
 ![3d Pipeline](images/US20110148901/FIG3.png)
 
 #### JPEG Encoder / Decoder
