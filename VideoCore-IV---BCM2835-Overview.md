@@ -18,6 +18,7 @@ The content is reproduced from the patents under the assumption that they are a 
 
 #### Scalar/Vector Processor (VPU)
   * Dual Core VideoCore IV® Multimedia Co-Processor
+  * Using the vector unit, it can software decode VP6, VP7, VP8, RV, Theora, WMV9 at DVD resolutions. 
 ![Scalar/Vector Processor](images/US20110249744/FIG3B.png)
 
 #### GPU and 3d Pipeline
@@ -29,6 +30,7 @@ The content is reproduced from the patents under the assumption that they are a 
 
 #### Video Encoder / Decoder
   * 1080p30 Full HD HP H.264 Video Encode/Decode
+  * The GPU can hardware decode H264, MPEG1/2/4, VC1, AVS, MJPG at 1080p30. 
 
 #### Image Sensor Pipeline (ISP)
   * Advanced Image Sensor Pipeline (ISP) for up to 20-megapixel cameras operating at up to 220 megapixels per second
