@@ -1,7 +1,7 @@
 ### The BCM2835 at a glance.
 This page contains a set of diagrams taken from various patents covering the BCM2835 or related families of multimedia processor devices.  It is provided here for those interested in gaining a high level understanding quickly.  Not all information may be directly relevant to the BCM2835 but reading between the lines should work a treat.
 
-The content is reproduced from the patents under the assumption that they are a matter of public record and the patents contain no explicit statement of copyright (as is required for instance in a USA filed patent).
+The content is reproduced from the patents under the assumption that they are a matter of public record and the patents contain no explicit statement of copyright (as is required for copyright protection in a USA filed patent).
 
 #### The Multimedia Processor (MMP) in a typical setup:
 ![SoC](images/US20110264902/FIG1A.png)
