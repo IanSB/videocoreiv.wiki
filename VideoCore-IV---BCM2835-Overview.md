@@ -3,6 +3,10 @@ This page contains a set of diagrams taken from various patents covering the BCM
 
 The content is reproduced from the patents under the assumption that they are a matter of public record and the patents contain no explicit statement of copyright (as is required for copyright protection in a USA filed patent).
 
+Ok, so lets get rolling... What exactly is in the BCM2835?
+* ARM1176JZ-F Applications Processor nominally clocked at 700 MHz.
+  * ARMv6 architecture.
+ 
 #### The Multimedia Processor (MMP) in a typical setup:
 ![SoC](images/US20110264902/FIG1A.png)
 (from Patent US20110264902)
@@ -23,10 +27,12 @@ The content is reproduced from the patents under the assumption that they are a 
 
 #### GPU and 3d Pipeline
   * Low power, high performance OpenGL-ES® 1.1/2.0 VideoCore GPU. 1 Gigapixel per second fill rate.
+  * 24 Gigaflops of floating point performance (3x4x8x250MHz)
 
 ![3d Pipeline](images/US20110148901/FIG3.png)
 
 #### JPEG Encoder / Decoder
+  * Hardware block assisting JPEG encode and decode.
 
 #### Video Encoder / Decoder
   * 1080p30 Full HD HP H.264 Video Encode/Decode
