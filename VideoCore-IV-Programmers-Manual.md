@@ -330,7 +330,7 @@ Floating Point Operations:
 
 Where:
   fop is an operation according to the 4 bit floating point operation table:
-    fadd, fsub, fmul, fdiv, fcmp, fabs, frsb, fmax, frcp, frsqrt, fnmul, fmin, fld1, fld0, fop14?, fop15?
+    fadd, fsub, fmul, fdiv, fcmp, fabs, frsb, fmax, frcp, frsqrt, fnmul, fmin, fld1, fld0, log2, exp2
 
   cc is a condition code test (see condition code table);
     eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
