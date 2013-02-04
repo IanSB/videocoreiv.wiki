@@ -172,7 +172,7 @@ The operations are encoded as follows:
 11000    exts   rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
 11001    neg    rd, ra        rd = -ra                        Negate.
 11010    lsr    rd, ra        rd = rd &gt;&gt;&gt; ra                  Logical shift right.
-11011    clz    rd, ra        rd = count_leading_zeros(ra)    Count leading zeros.
+11011    clz    rd, ra        rd = count_leading_zeros(ra)    Count leading zeros (32 - no. of leading 0 bits).
 11100    lsl    rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
 11101    brev   rd, ra        rd = reverse(rd) &gt;&gt; (32-ra)     Reverse bits and shift right.
 11110    asr    rd, ra        rd = rd &gt;&gt; ra                   Arithmetic shift right.
