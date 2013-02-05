@@ -19,6 +19,6 @@ Base: 7E002000
     <tr><td>7E002030</td><td>Interrupt table address</td><td>loader.bin</td><td>Write the address of the interrupt vector table here to enable interrupts. You should make sure r28 contains a valid stack pointer for interrupt handlers to use before setting this. </td></tr>
     <tr><td>7E002034</td><td></td><td></td><td></td></tr>
     <tr><td>7E002038</td><td></td><td></td><td></td></tr>
-    <tr><td>7E002040</td><td></td><td></td><td></td></tr>
-    <tr><td>7E002044</td><td></td><td></td><td></td></tr>
+    <tr><td>7E002040</td><td></td><td>start_cd</td><td>1 unknown bit of information per interrupt (0-31)</td></tr>
+    <tr><td>7E002044</td><td></td><td>start_cd</td><td>1 unknown bit of information per interrupt (32-63)</td></tr>
 </table>
