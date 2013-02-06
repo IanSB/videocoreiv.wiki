@@ -230,6 +230,11 @@ Memory Operations:
                                            - rb is r0, r6, r16, or r24 for bb == 00, 01, 10, 11.
                                            - rm = (rb+m)&31
 
+                                           If sp is pushed, then the value after the push is pushed.
+                                           If mmmmm is 31 and pc/lr are pushed/popped, then no register
+                                           but pc/lr is pushed/popped ("push lr/pop pc"). The same
+                                           applies at least to "push r24-r7, lr".
+
 0000 010o oooo dddd    ld   rd, o*4(sp)    Load from memory relative to stack pointer.
 0000 011o oooo dddd    st   rd, o*4(sp)    Store to memory relative to stack pointer.
 
