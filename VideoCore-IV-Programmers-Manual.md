@@ -696,3 +696,27 @@ Vector data operations:
     V&lt;op&gt; R_d, R_a, #(j&lt;&lt;10 | k) {REP r}
     2nd operand is 16-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 </pre>
+
+## Interrupts
+
+The chip contains a vectored interrupt controller which is programmed through the registers at 0x7e002000.
+The interrupt vector table contains 128 4-byte entries which contain the address of the interrupt handler for each interrupt.
+
+Interrupt numbers:
+<pre>
+0-31: processor internal exceptions
+    1: unaligned memory access or non-existent memory
+    2: division through zero
+	3: illegal instruction
+	4: privilege violation
+32-63: software triggered interrupts (swi instruction)
+64-127: external hardware interrupts
+    0x4c-0x4d: multicore sync
+    0x50-0x5f: DMA
+</pre>
+
+On an interrupt, the interrupt mode is entered (r25 is mapped to r28), then pc and then sr are pushed onto the stack.
+
+If the least significant bit of the table entry is set, then the supervisor bit (bit 29) or sr is set when the handler is executed.
+If the least significant bit is not set, an exception is raised if user code (sr bit 31) tries to execute swi.
+
