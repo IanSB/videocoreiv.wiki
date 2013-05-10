@@ -631,7 +631,7 @@ The mnemonic 'r' describes a 3-bit argument indicating the number of times to re
 100      Repeat 16x
 101      Repeat 32x
 110      Repeat 64x
-111      ???  Possibly indicates REPLTn (repeat each PPU while result is negative).
+111      Repeat count comes from a register ("REP rx"); bits indicating which register are TBD.
 </pre>
 
 Each argument, in addition to the 10 bits described above, has an additional 6 bits which are flags describing additional options for the argument (repeat/increment, scalar, offset, etc.) The mnemonics (f_d, f_a, f_b) denote the flags for each argument. The usage of each bit is as follows:
