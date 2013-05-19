@@ -325,6 +325,8 @@ Where:
     mov, cmn, add, bic, mul, eor, sub, and, mvn, ror, cmp, rsb, btst, or, extu, max,
     bset, min, bclr, adds2, bchg, adds4, adds8, adds16, exts, neg, lsr, clz, lsl, brev, asr, abs
 
+  unary operations ignore ra, ie '<op><cc> rd, ra, rb' behaves as 'if (<cc>) rd = <op>(rb)'
+
   cc is a condition code test (see condition code table):
     eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
 </pre>
