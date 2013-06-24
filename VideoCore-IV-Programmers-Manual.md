@@ -404,29 +404,31 @@ The first bytes of HY(1, 0) and VY(1, 0) are the same.
 </pre>
 
 ### Argument format
-Vector instruction arguments are normally 10 bits long. The first 4 bits describe the nature of the argument as well as the X coordinate; the last 6 bits simply give the exact Y coordinate (row):
+Vector instruction arguments are normally 10 bits long. The first 4 bits describe the nature of the argument as well as the 2 high order bits of X coordinate; the last 6 bits give the exact Y coordinate (row) in the case of horizontal vectors, or the 2 bits of high order Y coordinate and 4 bits of low order X coordinate (column) in the case of vertical vectors:
 <pre>
+0 x5 x4 v y5 y4 xy3 xy2 xy1 xy0
+
 Horizontal:
-0000      H(y, 0)
-0010      H(y, 16)
-0100      H(y, 32)
-0110      H(y, 48)
-1000      HX(y, 0)
-1010      HX(y, 32)
-1100      HY(y, 0)
+0000 y5 y4 y3 y2 y1 y0     H(y, 0)
+0010 y5 y4 y3 y2 y1 y0     H(y, 16)
+0100 y5 y4 y3 y2 y1 y0     H(y, 32)
+0110 y5 y4 y3 y2 y1 y0     H(y, 48)
+1000 y5 y4 y3 y2 y1 y0     HX(y, 0)
+1010 y5 y4 y3 y2 y1 y0     HX(y, 32)
+1100 y5 y4 y3 y2 y1 y0     HY(y, 0)
 
 Vertical:
-0001      V(y, 0)
-0011      V(y, 16)
-0101      V(y, 32)
-0111      V(y, 48)
-1001      VX(y, 0)
-1011      VX(y, 32)
-1101      VY(y, 0)
+0001 y5 y4 x3 x2 x1 x0     V(y, 0+x)
+0011 y5 y4 x3 x2 x1 x0     V(y, 16+x)
+0101 y5 y4 x3 x2 x1 x0     V(y, 32+x)
+0111 y5 y4 x3 x2 x1 x0     V(y, 48+x)
+1001 y5 y4 x3 x2 x1 x0     VX(y, 0+X)
+1011 y5 y4 x3 x2 x1 x0     VX(y, 32+x)
+1101 y5 y4 x3 x2 x1 x0     VY(y, 0+x)
 
 Other:
-1110      Indicates value comes from a scalar register
-1111      UNKNOWN
+1110      For destination discard result, as first source ignore value, as second source use coordinate as scalar value.
+1111      
 </pre>
 
 ### Vector Instruction Execution Model
@@ -726,4 +728,3 @@ On an interrupt, the interrupt mode is entered (r25 is mapped to r28), then pc a
 
 If the least significant bit of the table entry is set, then the supervisor bit (bit 29) or sr is set when the handler is executed.
 If the least significant bit is not set, an exception is raised if user code (sr bit 31) tries to execute swi.
-
