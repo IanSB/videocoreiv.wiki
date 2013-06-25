@@ -626,6 +626,38 @@ The operations are encoded as follows:
 ### Vector 80 Bit Instruction Word
 Format of the first 48 bits is very similar to 48-bit (above). The main difference is that there are flags for repeating an instruction a specified number of times, and additional vector addressing modes.
 
+Memory access:
+<pre>
+1111 10 u:2 0 u:2 W:2 r:3 d:10 u:15 k:7 f_d:6 u t:3 u:17 s:3 j:2
+    Vld R_d, (r[s] {+ #(j&lt;&lt;7 | k) {+= r[t]}}) {REP r}
+    Load 16 values from address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k), into the VRF destination R_d
+    If the instruction is repeated, the value in scalar register rt is added to the source address on each repetition.
+
+1111 10 u:2 1 u:2 W:2 r:3 u:10 a:10 u:5 k:7 u t:3 u:2 f_a:6 u:15 s:3 j:2
+    Vst R_a, (r[s] {+ #(j&lt;&lt;7 | k) {+= r[t]}}) {REP r}
+    Store 16 values from VRF source R_a into the address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k)
+    If the instruction is repeated, the value in scalar register rt is added to the destination address on each repetition.
+</pre>
+The width of memory operations *<W>* is encoded as follows:
+<pre>
+  W:2 is 00 to read/write vector elements as bytes.
+  W:2 is 01 to read/write vector elements as 16 bits.
+  W:2 is 10 to read/write vector elements as 32 bits.
+  W:2 is 11 acts as 00, but is probably reserved for future use.
+</pre>
+
+Vector data operations:
+6-bit opcode is denoted by 'v'. Same opcodes as 48-bit (see above).
+<pre>
+1111 11 u v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 f_i:14 f_b:6
+    V&lt;op&gt; R_d, R_a, R_b {REP r}
+    2nd operand is vector register
+
+1111 11 u v:6 r:3 d:10 a:10 F 1 k:10 f_d:6 f_a:6 f_i:14 j:6
+    V&lt;op&gt; R_d, R_a, #(j&lt;&lt;10 | k) {REP r}
+    2nd operand is 16-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
+</pre>
+
 The mnemonic 'r' describes a 3-bit argument indicating the number of times to repeat the instruction; the flags for each argument describe how the x/y coordinates are incremented each iteration.
 <pre>
 000      Do not repeat
@@ -673,38 +705,6 @@ If the SRU_DEST flag is set, the 16 elements are aggregated to a scalar register
 2:0      SRU_SX[2:0]   Indicates which register to scalar result is written to.
 </pre>
 NOTE: With all unknown bits set to 0, the aggregation used is summation. Others are likely supported as well.
-
-Memory access:
-<pre>
-1111 10 u:2 0 u:2 W:2 r:3 d:10 u:15 k:7 f_d:6 u t:3 u:17 s:3 j:2
-    Vld R_d, (r[s] {+ #(j&lt;&lt;7 | k) {+= r[t]}}) {REP r}
-    Load 16 values from address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k), into the VRF destination R_d
-    If the instruction is repeated, the value in scalar register rt is added to the source address on each repetition.
-
-1111 10 u:2 1 u:2 W:2 r:3 u:10 a:10 u:5 k:7 u t:3 u:2 f_a:6 u:15 s:3 j:2
-    Vst R_a, (r[s] {+ #(j&lt;&lt;7 | k) {+= r[t]}}) {REP r}
-    Store 16 values from VRF source R_a into the address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k)
-    If the instruction is repeated, the value in scalar register rt is added to the destination address on each repetition.
-</pre>
-The width of memory operations *<W>* is encoded as follows:
-<pre>
-  W:2 is 00 to read/write vector elements as bytes.
-  W:2 is 01 to read/write vector elements as 16 bits.
-  W:2 is 10 to read/write vector elements as 32 bits.
-  W:2 is 11 acts as 00, but is probably reserved for future use.
-</pre>
-
-Vector data operations:
-6-bit opcode is denoted by 'v'. Same opcodes as 48-bit (see above).
-<pre>
-1111 11 u v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 f_i:14 f_b:6
-    V&lt;op&gt; R_d, R_a, R_b {REP r}
-    2nd operand is vector register
-
-1111 11 u v:6 r:3 d:10 a:10 F 1 k:10 f_d:6 f_a:6 f_i:14 j:6
-    V&lt;op&gt; R_d, R_a, #(j&lt;&lt;10 | k) {REP r}
-    2nd operand is 16-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
-</pre>
 
 ## Interrupts
 
