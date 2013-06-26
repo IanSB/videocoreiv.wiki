@@ -683,14 +683,9 @@ In addition to the arguments, there are 14 bits of flags which alter the behavio
 13:10    Ra_X[3:0]    Low order bits for xa in Ra(ya, xa).
 9:7      COND[2:0]     Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 6        SRU_DEST      Set to 0. If 1, see below.
-5:3      UNKNOWN       One of these must be set to add the accumulator to the current result.
-           000           Don't add ACC to result
-           001
-           010
-           100
-           101
-           110           Use ACC asr 16
-           111           Use ACC asr 16
+5
+4        HIGH          Set for UACCH or SACCH
+3        S             Set for SACC or SACCH
 2        CLRA          If set, clear accumulator on first iteration.
 1        ACC           If set, write new value back to accumulator.
 0        SBA           If set, subtract value from accumulator (A=A-x), otherwise add (A=A+x).
