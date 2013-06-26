@@ -649,7 +649,7 @@ The width of memory operations *<W>* is encoded as follows:
 Vector data operations:
 6-bit opcode is denoted by 'v'. Same opcodes as 48-bit (see above).
 <pre>
-1111 11 u v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 f_i:14 f_b:6
+1111 11 u v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 Cond:3 f_i:7 f_b:6
     V&lt;op&gt; R_d, R_a, R_b {REP r}
     2nd operand is vector register
 
@@ -678,13 +678,21 @@ Each argument, in addition to the 10 bits described above, has an additional 6 b
 0        UNKNOWN
 </pre>
 
+Ra_X, provides additional bits for the position of the Ra vector, allowing it to be fully specified.
+<pre>
+3:0      Low order bits for xa in Ra(ya, xa).
+</pre>
+
+Cond, controls which vector lanes/elements are active.
+<pre>
+2:0      Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
+</pre>
+
 In addition to the arguments, there are 14 bits of flags which alter the behaviour of the instruction. The mnemonic f_i denotes these flags. The usage of each bit is as follows:
 <pre>
-13:10    Ra_X[3:0]    Low order bits for xa in Ra(ya, xa).
-9:7      COND[2:0]     Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 6        SRU_DEST      Set to 0. If 1, see below.
 5
-4        HIGH          Set for UACCH or SACCH
+4        HIGH          Set to work with the top 16 bits of the accumulator (UACCH or SACCH).
 3        S             Set for SACC or SACCH
 2        CLRA          If set, clear accumulator on first iteration.
 1        ACC           If set, write new value back to accumulator.
@@ -693,13 +701,10 @@ In addition to the arguments, there are 14 bits of flags which alter the behavio
 
 If the SRU_DEST flag is set, the 16 elements are aggregated to a scalar register, and the behaviour of the flags is changed:
 <pre>
-13:10    Ra_X[3:0]    Low order bits for xa in Ra(ya, xa).
-9:7      COND[2:0]     Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 6        SRU_DEST      Set to 1. If 0, see above.
 5:3      SRU[2:0]      Scalar Register Update function: SUMU, sum?, max?, IMIN, max?, IMAX, max?, max?.
 2:0      SRU_SX[2:0]   Indicates which register to scalar result is written to.
 </pre>
-NOTE: With all unknown bits set to 0, the aggregation used is summation. Others are likely supported as well.
 
 ## Interrupts
 
