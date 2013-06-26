@@ -688,7 +688,7 @@ Cond, controls which vector lanes/elements are active.
 2:0      Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 </pre>
 
-In addition to the arguments, there are 14 bits of flags which alter the behaviour of the instruction. The mnemonic f_i denotes these flags. The usage of each bit is as follows:
+In addition to the arguments, there are 7 bits of flags which alter the behaviour of the instruction. The mnemonic f_i denotes these flags. The usage of each bit is as follows:
 <pre>
 6        SRU_DEST      Set to 0. If 1, see below.
 5
