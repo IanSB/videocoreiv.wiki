@@ -699,12 +699,13 @@ In addition to the arguments, there are 7 bits of flags which alter the behaviou
 0        SBA           If set, subtract value from accumulator (A=A-x), otherwise add (A=A+x).
 </pre>
 
-If the SRU_DEST flag is set, the 16 elements are aggregated to a scalar register, and the behaviour of the flags is changed:
+If the SRU_DEST flag is set, the subset of 16 active elements are aggregated to a scalar register, and the behaviour of the flags is changed:
 <pre>
 6        SRU_DEST      Set to 1. If 0, see above.
-5:3      SRU[2:0]      Scalar Register Update function: SUMU, sum?, max?, IMIN, max?, IMAX, max?, max?.
-2:0      SRU_SX[2:0]   Indicates which register to scalar result is written to.
+5:3      SRU[2:0]      Scalar Register Update function: SUMU, SUMS, (max), IMIN, (max), IMAX, (max), MAX.
+2:0      SRU_SX[2:0]   Indicates which scalar register to write to r0, r1 .. r7.
 </pre>
+All calculations occur on signed quantities except SUMU.  The functions (max) find the max value like MAX, but the latter is preferred in existing binaries.
 
 ## Interrupts
 
