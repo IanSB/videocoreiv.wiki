@@ -557,50 +557,50 @@ Vector data operations:
 
 The operations are encoded as follows:
 <pre>
-000000    Vmov     Move.
+000000    vmov     Move.
 000001    vmask    Make mask.  Rd[i] = (Rb[i]&(1&lt;&lt;i)) ? -1 : 0.
-000010    Vcmbod   Combine - odd indexes of R_a followed by odd indexes of R_b.
-000011    Vcmbev   Combine - even indexes of R_a followed by even indexes of R_b.
+000010    veven    Combine - odd indexes of R_a followed by odd indexes of R_b.
+000011    vodd     Combine - even indexes of R_a followed by even indexes of R_b.
 000100    Valtl    intersperse (alternate) lower 8 cells from Va & Vb. (Va[0], Vb[0], Va[1], Vb[1], ...)
 000101    Valtu    intersperse (alternate) upper 8 cells from Va & Vb. (Va[8], Vb[8], Va[9], Vb[9], ...)
 000110    vbrev    Reverse bits and shift right. Rd[i] = reverse(Ra[i]) >> ((32-Rb[i])&31)     
 000111    vror     Rotate right. Rd[i] = rotate_right(Ra[i], Rb[i]).
-001000    Vlsl     Logical shift left.  Rd[i] = Ra[i] &lt;&lt; (Rb[i]&31)
+001000    vlsl     Logical shift left.  Rd[i] = Ra[i] &lt;&lt; (Rb[i]&31)
 001001    vasls    Saturating Arithmetic shift left.  Rd[i] = shift_left_saturate(Ra[i], Rb[i]&31).
-001010    Vlsr     Logical shift right. Rd[i] = Ra[i] &gt;&gt;&gt; (R_b[i]&31)
+001010    vlsr     Logical shift right. Rd[i] = Ra[i] &gt;&gt;&gt; (R_b[i]&31)
 001011    vasr     Arithmetic shift right. Rd[i] = Ra[i] &gt;&gt; (Rb[i]&31) 
 001100    vslsl    Logical shift left by signed amount (ie logical shift right if Rb negative).  
 001101    vop13    Unused.       R_d[i] = 0
 001110    vsasl    Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
 001111    vsasls   Saturating Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
-010000    Vand     Bitwise AND   R_d[i] = R_a[i] &amp; R_b[i]
-010001    Vor      Bitwise OR    R_d[i] = R_a[i] | R_b[i]
-010010    Veor     Bitwise XOR   R_d[i] = R_a[i] ^ R_b[i]
-010011    Vandn    Bitwise NAND  R_d[i] = R_a[i] &amp; ~(R_b[i])
-010100    Vpopcnt  Population count   R_d[i] = (# of nonzero bits in R_a[i]) + (# of nonzero bits in R_b[i])
+010000    vand     Bitwise AND   R_d[i] = R_a[i] &amp; R_b[i]
+010001    vor      Bitwise OR    R_d[i] = R_a[i] | R_b[i]
+010010    veor     Bitwise XOR   R_d[i] = R_a[i] ^ R_b[i]
+010011    vbi      Bitwise Clear R_d[i] = R_a[i] &amp; ~(R_b[i])
+010100    vpopcnt  Population count   R_d[i] = (# of nonzero bits in R_a[i]) + (# of nonzero bits in R_b[i])
 010101    vlog2    Most significant bit position in Rd[i] = msb(Ra[i]|Rb[i])
 010110    vop22    Unused.       R_d[i] = 0
 010111    vop23    Unused.       R_d[i] = 0
-011000    Vmin     Minimum       R_d[i] = MIN(R_a[i], R_b[i])
-011001    Vmax     Maximum       R_d[i] = MAX(R_a[i], R_b[i])
-011010    Vdist    Distance      R_d[i] = ABS(R_a[i] - R_b[i])
+011000    vmin     Minimum       R_d[i] = MIN(R_a[i], R_b[i])
+011001    vmax     Maximum       R_d[i] = MAX(R_a[i], R_b[i])
+011010    vdist    Distance      R_d[i] = ABS(R_a[i] - R_b[i])
 011011    vdists   Distance      R_d[i] = MIN(MAX_INT<WIDTH>, ABS(R_a[i] - R_b[i]))
 011100    vclamp   Bounds Clamp  R_d[i] = MAX(0, MIN(R_a[i], R_b[i])) ; eg R_d[i] = clamp(R_a[i], 0, R_b[i])
 011101    vsgn     Sign.         Rd[i] = sgn(Ra[i]) + Rb[i].
 011110    vop30    Unused.       R_d[i] = 0
-011111    Vcmpge   Compare GE    R_d[i] = (R_a[i] &gt;= R_b[i]); 
-100000    Vadd     Add           R_d[i] = R_a[i] + R_b[i]
-100001    Vadds    Add with saturation  R_d[i] = saturate(R_a[i] + R_b[i]) ; saturate to max/min int.
-100010    Vaddc    Add with carry R_d[i] = R_a[i] + R_b[i] + C[i]
-100011    Vaddsc   Add with saturation and carry R_d[i] = saturate(R_a[i] + R_b[i] + C[i]) ; saturate to max/min int.
-100100    Vsub     Subtract      R_d[i] = R_a[i] - R_b[i]
-100101    Vsubs    Subtract with saturation  R_d[i] = saturate(R_a[i] - R_b[i]) ; saturate to max/min int.
-100110    Vsubc    Subtract with carry. R_d[i] = R_a[i] - R_b[i] - C[i]
-100111    Vsubsc   Subtract with saturation and carry R_d[i] = saturate(R_a[i] - R_b[i]) ; saturate to max/min int.
-101000    Vrsb     Rev. Subtract R_d[i] = R_b[i] - R_a[i] 
-101001    Vrsbs    Rev. Subtract with saturation R_d[i] = R_b[i] - R_a[i] ; saturate to max/min int.
-101010    Vrsbc    Rev. Subtract with carry R_d[i] = R_b[i] - R_a[i] - C[i] ;
-101011    Vrsbsc   Rev. Subtract with saturation and carry R_d[i] = R_b[i] - R_a[i] - C[i] ; saturate to max/min int.
+011111    vcmpge   Compare GE    R_d[i] = (R_a[i] &gt;= R_b[i]); 
+100000    vadd     Add           R_d[i] = R_a[i] + R_b[i]
+100001    vadds    Add with saturation  R_d[i] = saturate(R_a[i] + R_b[i]) ; saturate to max/min int.
+100010    vaddc    Add with carry R_d[i] = R_a[i] + R_b[i] + C[i]
+100011    vaddsc   Add with saturation and carry R_d[i] = saturate(R_a[i] + R_b[i] + C[i]) ; saturate to max/min int.
+100100    vsub     Subtract      R_d[i] = R_a[i] - R_b[i]
+100101    vsubs    Subtract with saturation  R_d[i] = saturate(R_a[i] - R_b[i]) ; saturate to max/min int.
+100110    vsubc    Subtract with carry. R_d[i] = R_a[i] - R_b[i] - C[i]
+100111    vsubsc   Subtract with saturation and carry R_d[i] = saturate(R_a[i] - R_b[i]) ; saturate to max/min int.
+101000    vrsub    Rev. Subtract R_d[i] = R_b[i] - R_a[i] 
+101001    vrsubs   Rev. Subtract with saturation R_d[i] = R_b[i] - R_a[i] ; saturate to max/min int.
+101010    vrsubc   Rev. Subtract with carry R_d[i] = R_b[i] - R_a[i] - C[i] ;
+101011    vrsubsc  Rev. Subtract with saturation and carry R_d[i] = R_b[i] - R_a[i] - C[i] ; saturate to max/min int.
 101100    vop44    Unused.       R_d[i] = 0
 101101    vop45    Unused.       R_d[i] = 0
 101110    vop46    Unused.       R_d[i] = 0
