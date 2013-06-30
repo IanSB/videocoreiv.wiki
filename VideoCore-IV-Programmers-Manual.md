@@ -585,8 +585,8 @@ The operations are encoded as follows:
 011001    Vmax     Maximum       R_d[i] = MAX(R_a[i], R_b[i])
 011010    Vdist    Distance      R_d[i] = ABS(R_a[i] - R_b[i])
 011011    vdists   Distance      R_d[i] = MIN(MAX_INT<WIDTH>, ABS(R_a[i] - R_b[i]))
-011100    vclamp   Bounds Clamp  R_d[i] = MAX(0, MIN(R_a[i], R_b[i]))
-011101    vsgn     Sign.         Rd[i] = Ra[i] + sgn(Rb[i]).
+011100    vclamp   Bounds Clamp  R_d[i] = MAX(0, MIN(R_a[i], R_b[i])) ; eg R_d[i] = clamp(R_a[i], 0, R_b[i])
+011101    vsgn     Sign.         Rd[i] = sgn(Ra[i]) + Rb[i].
 011110    ???
 011111    Vcmpge   Compare GE    R_d[i] = (R_a[i] &gt;= R_b[i]); 
 100000    Vadd     Add           R_d[i] = R_a[i] + R_b[i]
