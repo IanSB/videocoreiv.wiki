@@ -215,8 +215,8 @@ The width of memory operations _&lt;w&gt;_ is encoded as follows:
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
 0000 0000 011d dddd    bl rd               Save pc to lr and branch to target, ie. pc = rd.
 
-0000 0000 1000 dddd    tbb rd              Table branch byte.  pc = pc + *(s8 *)(pc+rd)
-0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + *(s16 *)(pc+rd)    
+0000 0000 1000 dddd    tbb rd              Table branch byte.  pc = pc + 2*(*(s8 *)(pc+rd))
+0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + 2*(*(s16 *)(pc+rd))    
 </pre>
 
 Memory Operations:
