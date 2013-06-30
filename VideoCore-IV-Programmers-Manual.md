@@ -570,7 +570,7 @@ The operations are encoded as follows:
 001010    Vlsr     Logical shift right. Rd[i] = Ra[i] &gt;&gt;&gt; (R_b[i]&31)
 001011    vasr     Arithmetic shift right. Rd[i] = Ra[i] &gt;&gt; (Rb[i]&31) 
 001100    vslsl    Logical shift left by signed amount (ie logical shift right if Rb negative).  
-001101    ???
+001101    vop13    Unused.       R_d[i] = 0
 001110    vsasl    Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
 001111    vsasls   Saturating Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
 010000    Vand     Bitwise AND   R_d[i] = R_a[i] &amp; R_b[i]
@@ -579,15 +579,15 @@ The operations are encoded as follows:
 010011    Vandn    Bitwise NAND  R_d[i] = R_a[i] &amp; ~(R_b[i])
 010100    Vpopcnt  Population count   R_d[i] = (# of nonzero bits in R_a[i]) + (# of nonzero bits in R_b[i])
 010101    vlog2    Most significant bit position in Rd[i] = msb(Ra[i]|Rb[i])
-010110    ???
-010111    ???
+010110    vop22    Unused.       R_d[i] = 0
+010111    vop23    Unused.       R_d[i] = 0
 011000    Vmin     Minimum       R_d[i] = MIN(R_a[i], R_b[i])
 011001    Vmax     Maximum       R_d[i] = MAX(R_a[i], R_b[i])
 011010    Vdist    Distance      R_d[i] = ABS(R_a[i] - R_b[i])
 011011    vdists   Distance      R_d[i] = MIN(MAX_INT<WIDTH>, ABS(R_a[i] - R_b[i]))
 011100    vclamp   Bounds Clamp  R_d[i] = MAX(0, MIN(R_a[i], R_b[i])) ; eg R_d[i] = clamp(R_a[i], 0, R_b[i])
 011101    vsgn     Sign.         Rd[i] = sgn(Ra[i]) + Rb[i].
-011110    ???
+011110    vop30    Unused.       R_d[i] = 0
 011111    Vcmpge   Compare GE    R_d[i] = (R_a[i] &gt;= R_b[i]); 
 100000    Vadd     Add           R_d[i] = R_a[i] + R_b[i]
 100001    Vadds    Add with saturation  R_d[i] = saturate(R_a[i] + R_b[i]) ; saturate to max/min int.
@@ -601,10 +601,10 @@ The operations are encoded as follows:
 101001    Vrsbs    Rev. Subtract with saturation R_d[i] = R_b[i] - R_a[i] ; saturate to max/min int.
 101010    Vrsbc    Rev. Subtract with carry R_d[i] = R_b[i] - R_a[i] - C[i] ;
 101011    Vrsbsc   Rev. Subtract with saturation and carry R_d[i] = R_b[i] - R_a[i] - C[i] ; saturate to max/min int.
-101100    ???
-101101    ???
-101110    ???
-101111    ???
+101100    vop44    Unused.       R_d[i] = 0
+101101    vop45    Unused.       R_d[i] = 0
+101110    vop46    Unused.       R_d[i] = 0
+101111    vop47    Unused.       R_d[i] = 0
 110000    vmull.ss    Multiply      R_d[i] = R_a[i] * R_b[i]
 110001    vmulls.ss   Saturated Multiply (signed - saturated to max/min int)
 110010    vmulmd.ss   Multiply middle word result (bytes 2:1) (only byte 2 signed)
@@ -619,8 +619,8 @@ The operations are encoded as follows:
 111011    vmulhdr.uu  Multiply high word result with round-to-nearest/round (Ra and Rb unsigned)
 111100    vmulhdt.ss  Multiply high word result with round-to-zero/truncation (Ra and Rb signed)  
 111101    vmulhdt.su  Multiply high word result with round-to-zero/truncation (Ra signed, Rb unsigned)
-111110    ???
-111111    ???
+111110    vop62       Unused. R_d[i] = 0
+111111    vop63       Unused. R_d[i] = 0
 </pre>
 
 ### Vector 80 Bit Instruction Word
