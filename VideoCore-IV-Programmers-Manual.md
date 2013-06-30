@@ -609,16 +609,16 @@ The operations are encoded as follows:
 110001    vmuls       Saturated Multiply (signed - saturated to max/min int)
 110010    vmulmd      Multiply middle word result (bytes 2:1) (only byte 2 signed)
 110011    vmulmds     Saturated Multiply middle word result (signed - saturated to max/min int)
-110100    vmulhd.ss   Multiply high word result (Ra and Rb signed)
-110101    vmulhd.su   Multiply high word result (Ra signed, Rb unsigned)
-110110    vmulhd.us   Multiply high word result (Ra unsigned, Rb signed)
-110111    vmulhd.uu   Multiply high word result (Ra and Rb unsigned)
-111000    vmulhdr.ss  Multiply high word result with rounding (Ra and Rb signed)
-111001    vmulhdr.su  Multiply high word result with rounding (Ra signed, Rb unsigned)
-111010    vmulhdr.us  Multiply high word result with rounding (Ra unsigned, Rb signed)
-111011    vmulhdr.uu  Multiply high word result with rounding (Ra and Rb unsigned)
-111100    ???
-111101    ???
+110100    vmulhd.ss   Multiply high word result (round-to-minus-inf/floor) (Ra and Rb signed)
+110101    vmulhd.su   Multiply high word result (round-to-minus-inf/floor) (Ra signed, Rb unsigned)
+110110    vmulhd.us   Multiply high word result (round-to-minus-inf/floor) (Ra unsigned, Rb signed)
+110111    vmulhd.uu   Multiply high word result (round-to-minus-inf/floor) (Ra and Rb unsigned)
+111000    vmulhdr.ss  Multiply high word result with round-to-nearest/round (Ra and Rb signed)
+111001    vmulhdr.su  Multiply high word result with round-to-nearest/round (Ra signed, Rb unsigned)
+111010    vmulhdr.us  Multiply high word result with round-to-nearest/round (Ra unsigned, Rb signed)
+111011    vmulhdr.uu  Multiply high word result with round-to-nearest/round (Ra and Rb unsigned)
+111100    vmulhdt.ss  Multiply high word result with round-to-zero/truncation (Ra and Rb signed)  
+111101    vmulhdt.su  Multiply high word result with round-to-zero/truncation (Ra signed, Rb unsigned)
 111110    ???
 111111    ???
 </pre>
