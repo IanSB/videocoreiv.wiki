@@ -605,10 +605,10 @@ The operations are encoded as follows:
 101101    ???
 101110    ???
 101111    ???
-110000    vmul        Multiply      R_d[i] = R_a[i] * R_b[i]
-110001    vmuls       Saturated Multiply (signed - saturated to max/min int)
-110010    vmulmd      Multiply middle word result (bytes 2:1) (only byte 2 signed)
-110011    vmulmds     Saturated Multiply middle word result (signed - saturated to max/min int)
+110000    vmull.ss    Multiply      R_d[i] = R_a[i] * R_b[i]
+110001    vmulls.ss   Saturated Multiply (signed - saturated to max/min int)
+110010    vmulmd.ss   Multiply middle word result (bytes 2:1) (only byte 2 signed)
+110011    vmulmds.ss  Saturated Multiply middle word result (signed - saturated to max/min int)
 110100    vmulhd.ss   Multiply high word result (round-to-minus-inf/floor) (Ra and Rb signed)
 110101    vmulhd.su   Multiply high word result (round-to-minus-inf/floor) (Ra signed, Rb unsigned)
 110110    vmulhd.us   Multiply high word result (round-to-minus-inf/floor) (Ra unsigned, Rb signed)
