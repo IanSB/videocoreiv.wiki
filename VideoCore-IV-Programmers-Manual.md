@@ -67,12 +67,12 @@ Special purpose 32-bit registers:
 - r27
 - r28 the stack pointer for exception handlers.  During an exception handler r25 refers to r28 and the original r25 is not accessible. In user mode r28 is not accessible and is mapped to r27.
 - r29
-- sr or r30 the processor status register (UIS- ---- ---- ---- ---- ---- --XY ZNCV).
+- sr or r30 the processor status register (UIS- ---- ---- ---- ---- ---- --cb ZNCV).
   - V overflow flag,
   - C carry flag,
   - N negative flag,
   - Z zero flag,
-  - CB (Vector Register File offset?)
+  - CB Vector Register file column base/offset.
   - S supervisor flag,
   - I interrupt flag,
   - U user flag.
@@ -209,6 +209,11 @@ The width of memory operations _&lt;w&gt;_ is encoded as follows:
 ### Scalar 16 Bit Instruction Word
 <pre>
 0000 0000 0000 0001    nop                 No operation
+
+0000 0000 0000 0110    cbclr               Clear vector column base ie SR[5:4] = 0
+0000 0000 0000 0111    cbinc               Increment vector column base ie SR[5:4]++
+0000 0000 0000 1000    cbchg               Toggle vector column base ie SR[5] = ~SR[5]
+0000 0000 0000 1001    cbdec               Decrement vector column base ie SR[5:4]--
 
 0000 0000 0000 1010    rti                 Return from interrupt, ie. sr = *sp++; pc = *sp++;
 
@@ -675,7 +680,7 @@ Each argument, in addition to the 10 bits described above, has an additional 6 b
 5:2      Scalar register r0-r14, if required; otherwise, all 1's (ie r15 is not available)
 1        If set, increment argument by 1 for each instruction repetition.
          Y coordinate is incremented if argument is horizontal; X coordinate if vertical.
-0        UNKNOWN
+0        If set use bits 5:4 of SR as a column offset for the vector reference.  ie. P(y,x) becomes P(y,(x+cb*16)&61).
 </pre>
 
 Ra_X, provides additional bits for the position of the Ra vector, allowing it to be fully specified.
