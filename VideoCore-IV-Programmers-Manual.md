@@ -680,7 +680,7 @@ Each argument, in addition to the 10 bits described above, has an additional 6 b
 5:2      Scalar register r0-r14, if required; otherwise, all 1's (ie r15 is not available)
 1        If set, increment argument by 1 for each instruction repetition.
          Y coordinate is incremented if argument is horizontal; X coordinate if vertical.
-0        If set use bits 5:4 of SR as a column offset for the vector reference.  ie. P(y,x) becomes P(y,(x+cb*16)&61).
+0        If set use bits 5:4 of SR as a column offset for the vector reference.  ie. P(y,x) becomes P(y,(x+cb*16)&63).
 </pre>
 
 Ra_X, provides additional bits for the position of the Ra vector, allowing it to be fully specified.
