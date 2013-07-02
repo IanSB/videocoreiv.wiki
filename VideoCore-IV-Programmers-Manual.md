@@ -581,7 +581,7 @@ The operations are encoded as follows:
 010000    vand     Bitwise AND   R_d[i] = R_a[i] &amp; R_b[i]
 010001    vor      Bitwise OR    R_d[i] = R_a[i] | R_b[i]
 010010    veor     Bitwise XOR   R_d[i] = R_a[i] ^ R_b[i]
-010011    vbi      Bitwise Clear R_d[i] = R_a[i] &amp; ~(R_b[i])
+010011    vbic     Bitwise Clear R_d[i] = R_a[i] &amp; ~(R_b[i])
 010100    vpopcnt  Population count   R_d[i] = (# of nonzero bits in R_a[i]) + (# of nonzero bits in R_b[i])
 010101    vlog2    Most significant bit position in Rd[i] = msb(Ra[i]|Rb[i])
 010110    vop22    Unused.       R_d[i] = 0
