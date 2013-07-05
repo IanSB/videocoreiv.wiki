@@ -290,6 +290,10 @@ Memory access:
 1010 0000 ww0 d:5 a:5 c:4 10 u:5           ld&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc&gt;) then rd = *(ra+u)
 1010 0000 ww1 d:5 a:5 c:4 10 u:5           st&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc&gt;) then *(ra+u) = d
 
+# Conditional with pre decrement
+1010 0100 ww0 d:5 a:5 c:4 00 0 0000        ld&lt;w&gt;&lt;cc&gt; rd, --(ra)         if (&lt;cc&gt;) then rd = *--ra
+1010 0100 ww1 d:5 a:5 c:4 00 0 0000        st&lt;w&gt;&lt;cc&gt; rd, --(ra)         if (&lt;cc&gt;) then *--ra = rd
+
 # Conditional with post increment
 1010 0101 ww0 d:5 a:5 c:4 00 0 0000        ld&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc&gt;) then rd = *ra++
 1010 0101 ww1 d:5 a:5 c:4 00 0 0000        st&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc&gt;) then *ra++ = rd
