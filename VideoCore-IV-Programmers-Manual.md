@@ -564,8 +564,8 @@ The operations are encoded as follows:
 <pre>
 000000    vmov     Move.
 000001    vmask    Make mask.  Rd[i] = (Rb[i]&(1&lt;&lt;i)) ? -1 : 0.
-000010    veven    Pluck elements at even index. Rd[i] = (i<8) ? Ra[i*2] : Rb[(i-8)*2].
-000011    vodd     Pluck elements at odd index.  Rd[i] = (i<8) ? Ra[1+i*2] : Rb[1+(i-8)*2].
+000010    veven    Pluck elements at even index. Rd[i] = (i&lt;8) ? Ra[i*2] : Rb[(i-8)*2].
+000011    vodd     Pluck elements at odd index.  Rd[i] = (i&lt;8) ? Ra[1+i*2] : Rb[1+(i-8)*2].
 000100    valtl    intersperse (alternate) lower 8 cells from Va & Vb. (Va[0], Vb[0], Va[1], Vb[1], ...)
 000101    valtu    intersperse (alternate) upper 8 cells from Va & Vb. (Va[8], Vb[8], Va[9], Vb[9], ...)
 000110    vbrev    Reverse bits and shift right. Rd[i] = reverse(Ra[i]) >> ((32-Rb[i])&31)     
