@@ -220,7 +220,15 @@ The width of memory operations _&lt;w&gt;_ is encoded as follows:
 
 ### Scalar 16 Bit Instruction Word
 <pre>
+0000 0000 0000 0000    halt                Halt/Breakpoint
+
 0000 0000 0000 0001    nop                 No operation
+
+0000 0000 0000 0010    wait                (provisional)
+0000 0000 0000 0011    user                (provisional) Enter user mode.
+
+0000 0000 0000 0100    enable              Enable interrupts
+0000 0000 0000 0101    disable             Disable interrupts
 
 0000 0000 0000 0110    cbclr               Clear vector column base ie SR[5:4] = 0
 0000 0000 0000 0111    cbinc               Increment vector column base ie SR[5:4]++
@@ -228,6 +236,8 @@ The width of memory operations _&lt;w&gt;_ is encoded as follows:
 0000 0000 0000 1001    cbdec               Decrement vector column base ie SR[5:4]--
 
 0000 0000 0000 1010    rti                 Return from interrupt, ie. sr = *sp++; pc = *sp++;
+
+0000 0000 001d dddd    swi rd              Software Interrupt.  Raise interrupt 0x20+(rd&0x1f)
 
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
 0000 0000 011d dddd    bl rd               Save pc to lr and branch to target, ie. pc = rd.
