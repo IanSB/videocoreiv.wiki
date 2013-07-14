@@ -307,8 +307,8 @@ Long conditional branch and branch and link:
 Memory access:
 <pre>
 # Conditional with indexed
-1010 0000 ww0 d:5 a:5 c:4 00 b:5           ld&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then rd = *(ra+rb)
-1010 0000 ww1 d:5 a:5 c:4 00 b:5           st&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then *(ra+rb) = d
+1010 0000 ww0 d:5 a:5 c:4 00 b:5           ld&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then rd = *(ra+rb*width)
+1010 0000 ww1 d:5 a:5 c:4 00 b:5           st&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) then *(ra+rb*width) = d
 
 # Conditional with 5 bit displacement
 1010 0000 ww0 d:5 a:5 c:4 10 u:5           ld&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc&gt;) then rd = *(ra+u)
