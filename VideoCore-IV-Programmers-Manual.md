@@ -379,23 +379,29 @@ Conditional Division Instructions:
 
 Additional Conditional Arithmetic and Logical Operations
 <pre>
-1100 0101 000 d:5 a:5 c:4 00 b:5           adds&lt;cc&gt; rd, ra, rb
-1100 0101 000 d:5 a:5 c:4 1 i:6            adds&lt;cc&gt; rd, ra, #i
-1100 0101 001 d:5 a:5 c:4 00 b:5           subs&lt;cc&gt; rd, ra, rb
-1100 0101 001 d:5 a:5 c:4 1 i:6            subs&lt;cc&gt; rd, ra, #i
-1100 0101 010 d:5 a:5 c:4 00 b:5           lsls&lt;cc&gt; rd, ra, rb
-1100 0101 010 d:5 a:5 c:4 1 i:6            lsls&lt;cc&gt; rd, ra, #i
-1100 0101 011 d:5 a:5 c:4 00 b:5           clamp16&lt;cc&gt; rd, ra, rb
-1100 0101 011 d:5 a:5 c:4 1 i:6            clamp16&lt;cc&gt; rd, ra, #i
-1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale&lt;cc&gt; rd, ra, rb lsl x+5
-1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale&lt;cc&gt; rd, ra, #i lsl x+5
-1100 0110 000 d:5 a:5 c:4 00 b:5           count&lt;cc&gt; rd, ra, rb
-1100 0110 000 d:5 a:5 c:4 1 i:6            count&lt;cc&gt; rd, ra, #i
-1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl x
-1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl x
-1100 0111 000 d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl 8
-1100 0111 000 d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl 8
+1100 0101 000 d:5 a:5 c:4 00 b:5           adds&lt;cc&gt; rd, ra, rb                   if (&lt;cc&gt;) then rd = saturate32(ra+rb)
+1100 0101 000 d:5 a:5 c:4 1 i:6            adds&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) then rd = saturate32(ra+i)
+1100 0101 001 d:5 a:5 c:4 00 b:5           subs&lt;cc&gt; rd, ra, rb                   if (&lt;cc&gt;) then rd = saturate32(ra-rb)
+1100 0101 001 d:5 a:5 c:4 1 i:6            subs&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) then rd = saturate32(ra-i)
+1100 0101 010 d:5 a:5 c:4 00 b:5           lsls&lt;cc&gt; rd, ra, rb                   if (&lt;cc&gt;) then rd = saturate32(ra &lt;&lt; rb)
+1100 0101 010 d:5 a:5 c:4 1 i:6            lsls&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) then rd = saturate32(ra &lt;&lt; i)
+1100 0101 011 d:5 a:5 c:4 00 b:5           clamp16&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) then rd = saturate16(rb)
+1100 0101 011 d:5 a:5 c:4 1 i:6            clamp16&lt;cc&gt; rd, ra, #i                if (&lt;cc&gt;) then rd = saturate16(i)
+1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale&lt;cc&gt; rd, ra, rb lsl x+5       if (&lt;cc&gt;) then rd = ra + (rb &lt;&lt; (x+5))
+1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale&lt;cc&gt; rd, ra, #i lsl x+5       if (&lt;cc&gt;) then rd = ra + (i &lt;&lt; (x+5))
+1100 0110 000 d:5 a:5 c:4 00 b:5           count&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = count(rb)
+1100 0110 000 d:5 a:5 c:4 1 i:6            count&lt;cc&gt; rd, ra, #i                  if (&lt;cc&gt;) then rd = count(i)
+1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl x         if (&lt;cc&gt;) then rd = ra - (rb &lt;&lt; (x+5))
+1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl x         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; (x+5))
+1100 0111 000 d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl 8         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; 8)
+1100 0111 000 d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl 8         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; 8)
+
+Where:
+  saturate16(x) = min(0x7fff, max(-0x8000, x))
+  saturate32(x) = min(0x7fffffff, max(-0x80000000, x))
+  count(x) = number of 1 bits in x.
 </pre>
+
 Floating Point Operations:
 <pre>
 1100 100 fop:4 d:5 a:5 c:4 00 b:5          &lt;fop&gt;&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) then rd = ra fop rb
