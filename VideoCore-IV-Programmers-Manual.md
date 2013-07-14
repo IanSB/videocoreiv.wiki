@@ -244,6 +244,8 @@ The width of memory operations _&lt;w&gt;_ is encoded as follows:
 
 0000 0000 1000 dddd    tbb rd              Table branch byte.  pc = pc + 2*(*(s8 *)(pc+rd))
 0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + 2*(*(s16 *)(pc+rd))    
+
+0000 0001 11uu uuuu    swi u               Software Interrupt.  Raise interrupt 0x20+u&0x1f
 </pre>
 
 Memory Operations:
