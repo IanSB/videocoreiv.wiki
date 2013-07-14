@@ -337,12 +337,28 @@ Memory access:
 1010 1011 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(r0)              *(r0+o) = rd
 </pre>
 
+Conditional Multiply Instructions:
+<pre>
+1100 0100 000 d:5 a:5 c:4 00 b:5           mulhd.ss&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) then rd = ra * rb
+1100 0100 000 d:5 a:5 c:4 1 i:6            mulhd.ss&lt;cc&gt; rd, ra, #i               if (&lt;cc&gt;) then rd = ra * i
+1100 0100 001 d:5 a:5 c:4 00 b:5           mulhd.su&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) then rd = ra * rb
+1100 0100 001 d:5 a:5 c:4 1 i:6            mulhd.su&lt;cc&gt; rd, ra, #i               if (&lt;cc&gt;) then rd = ra * i
+1100 0100 010 d:5 a:5 c:4 00 b:5           mulhd.us&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) then rd = ra * rb
+1100 0100 010 d:5 a:5 c:4 1 i:6            mulhd.us&lt;cc&gt; rd, ra, #i               if (&lt;cc&gt;) then rd = ra * i
+1100 0100 011 d:5 a:5 c:4 00 b:5           mulhd.uu&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) then rd = ra * rb
+1100 0100 011 d:5 a:5 c:4 1 i:6            mulhd.uu&lt;cc&gt; rd, ra, #i               if (&lt;cc&gt;) then rd = ra * i
+</pre>
+
 Conditional Division Instructions:
 <pre>
-1100 0100 100 d:5 a:5 c:4 00 b:5           divs&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb
-1100 0100 111 d:5 a:5 c:4 00 b:5           divu&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = ra / rb   (unsigned)
-1100 0100 100 d:5 a:5 c:4 10 u:5           divs&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra / u
-1100 0100 111 d:5 a:5 c:4 10 u:5           divu&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra / u    (unsigned)
+1100 0100 100 d:5 a:5 c:4 00 b:5           div.ss&lt;cc&gt; rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 100 d:5 a:5 c:4 1 i:6            div.ss&lt;cc&gt; rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
+1100 0100 101 d:5 a:5 c:4 00 b:5           div.su&lt;cc&gt; rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 101 d:5 a:5 c:4 1 i:6            div.su&lt;cc&gt; rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
+1100 0100 110 d:5 a:5 c:4 00 b:5           div.us&lt;cc&gt; rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 110 d:5 a:5 c:4 1 i:6            div.us&lt;cc&gt; rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
+1100 0100 111 d:5 a:5 c:4 00 b:5           div.uu&lt;cc&gt; rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 111 d:5 a:5 c:4 1 i:6            div.uu&lt;cc&gt; rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
 </pre>
 
 <pre>
