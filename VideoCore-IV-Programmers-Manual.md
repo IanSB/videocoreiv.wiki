@@ -109,19 +109,25 @@ Vector Register File:
 ## Instructions
 
 ### Instruction Formats
-Instructions are 16, 32, 48 or 80 bits.
+Instructions are encoded in 16, 32, 48 or 80 bits.  The basic pattern is:
 <pre>
-1111 1xxx xxxx xxxx y:32 z:32    vector80
+1111 1xxx xxxx xxxx y:32 z:32    vector80   
 1111 0xxx xxxx xxxx y:32         vector48
 1110 xxxx xxxx xxxx y:32         scalar48
 10xx xxxx xxxx xxxx y:16         scalar32
 0xxx xxxx xxxx xxxx              scalar16
 </pre>
-Instructions are generally best thought of as a sequence of little endian 16 bit words, the byte offsets being:
-  1 0,  3 2,  5 4,  7 6,  9 8
 
-The exception is the scalar48 instructions which are best thought of as little endian 16 bit word, followed by a little endian 32 bit word: 
-  1 0,  5 4 3 2
+Instructions can be thought of as sequences of little endian 16 bit words. The byte order is thus:
+
+    vector80  1 0,  3 2,  5 4,  7 6,  9 8
+    vector48  1 0,  3 2,  5 4
+    scalar32  1 0,  3 2,
+    scalar16  1 0
+
+The exception is the scalar48 instructions which can be thought of as a little endian 16 bit word, followed by a little endian 32 bit word: 
+
+    scalar48  1 0,  5 4 3 2
 
 ### Common Instruction Encodings
 #### Condition Codes
