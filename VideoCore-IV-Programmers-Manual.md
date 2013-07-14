@@ -391,8 +391,8 @@ Additional Conditional Arithmetic and Logical Operations
 1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale&lt;cc&gt; rd, ra, #i lsl x+5       if (&lt;cc&gt;) then rd = ra + (i &lt;&lt; (x+5))
 1100 0110 000 d:5 a:5 c:4 00 b:5           count&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = count(rb)
 1100 0110 000 d:5 a:5 c:4 1 i:6            count&lt;cc&gt; rd, ra, #i                  if (&lt;cc&gt;) then rd = count(i)
-1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl x         if (&lt;cc&gt;) then rd = ra - (rb &lt;&lt; (x+5))
-1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl x         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; (x+5))
+1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl x         if (&lt;cc&gt;) then rd = ra - (rb &lt;&lt; x))
+1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl x         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; x))
 1100 0111 000 d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl 8         if (&lt;cc&gt;) then rd = ra - (rb &lt;&lt; 8)
 1100 0111 000 d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl 8         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; 8)
 
