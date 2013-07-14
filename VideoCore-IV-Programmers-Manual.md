@@ -337,6 +337,22 @@ Memory access:
 1010 1011 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(r0)              *(r0+o) = rd
 </pre>
 
+Conditional Arithmetic and Logical Operations:
+<pre>
+1100 00 op:5 d:5 a:5 c:4 00 b:5            &lt;op&gt;&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = rd op ra
+1100 00 op:5 d:5 a:5 c:4 10 u:5            &lt;op&gt;&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra op u
+
+Where:
+  op is an operation is according to 5 bit operation table (see 16 bit instructions):
+    mov, cmn, add, bic, mul, eor, sub, and, mvn, ror, cmp, rsb, btst, or, extu, max,
+    bset, min, bclr, adds2, bchg, adds4, adds8, adds16, exts, neg, lsr, clz, lsl, brev, asr, abs
+
+  unary operations ignore ra, ie '&lt;op&gt;&lt;cc&gt; rd, ra, rb' behaves as 'if (&lt;cc&gt;) rd = &lt;op&gt;(rb)'
+
+  cc is a condition code test (see condition code table):
+    eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
+</pre>
+
 Conditional Multiply Instructions:
 <pre>
 1100 0100 000 d:5 a:5 c:4 00 b:5           mulhd.ss&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) then rd = (ra * rb) >> 32
@@ -361,25 +377,25 @@ Conditional Division Instructions:
 1100 0100 111 d:5 a:5 c:4 1 i:6            div.uu&lt;cc&gt; rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
 </pre>
 
+Additional Conditional Arithmetic and Logical Operations
 <pre>
-1100 0101 111 d:5 a:5 c:4 00 b:5           add&lt;cc&gt; rd, ra, rd shl 8
+1100 0101 000 d:5 a:5 c:4 00 b:5           adds&lt;cc&gt; rd, ra, rb
+1100 0101 000 d:5 a:5 c:4 1 i:6            adds&lt;cc&gt; rd, ra, #i
+1100 0101 001 d:5 a:5 c:4 00 b:5           subs&lt;cc&gt; rd, ra, rb
+1100 0101 001 d:5 a:5 c:4 1 i:6            subs&lt;cc&gt; rd, ra, #i
+1100 0101 010 d:5 a:5 c:4 00 b:5           lsls&lt;cc&gt; rd, ra, rb
+1100 0101 010 d:5 a:5 c:4 1 i:6            lsls&lt;cc&gt; rd, ra, #i
+1100 0101 011 d:5 a:5 c:4 00 b:5           clamp16&lt;cc&gt; rd, ra, rb
+1100 0101 011 d:5 a:5 c:4 1 i:6            clamp16&lt;cc&gt; rd, ra, #i
+1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale&lt;cc&gt; rd, ra, rb lsl x+5
+1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale&lt;cc&gt; rd, ra, #i lsl x+5
+1100 0110 000 d:5 a:5 c:4 00 b:5           count&lt;cc&gt; rd, ra, rb
+1100 0110 000 d:5 a:5 c:4 1 i:6            count&lt;cc&gt; rd, ra, #i
+1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl x
+1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl x
+1100 0111 000 d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl 8
+1100 0111 000 d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl 8
 </pre>
-Conditional Arithmetic and Logical Operations:
-<pre>
-1100 00 op:5 d:5 a:5 c:4 00 b:5            &lt;op&gt;&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = rd op ra
-1100 00 op:5 d:5 a:5 c:4 10 u:5            &lt;op&gt;&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) then rd = ra op u
-
-Where:
-  op is an operation is according to 5 bit operation table (see 16 bit instructions):
-    mov, cmn, add, bic, mul, eor, sub, and, mvn, ror, cmp, rsb, btst, or, extu, max,
-    bset, min, bclr, adds2, bchg, adds4, adds8, adds16, exts, neg, lsr, clz, lsl, brev, asr, abs
-
-  unary operations ignore ra, ie '&lt;op&gt;&lt;cc&gt; rd, ra, rb' behaves as 'if (&lt;cc&gt;) rd = &lt;op&gt;(rb)'
-
-  cc is a condition code test (see condition code table):
-    eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
-</pre>
-
 Floating Point Operations:
 <pre>
 1100 100 fop:4 d:5 a:5 c:4 00 b:5          &lt;fop&gt;&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) then rd = ra fop rb
