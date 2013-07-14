@@ -414,6 +414,19 @@ Where:
     eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
 </pre>
 
+Floating Point Integer Conversion:
+<pre>
+1100 101 0 000 d:5 a:5 c:4 1 00 0000       ftrunc&lt;cc&gt; rd, ra
+1100 101 0 001 d:5 a:5 c:4 1 00 0000       floor&lt;cc&gt; rd, ra
+1100 101 0 010 d:5 a:5 c:4 1 00 0000       flts&lt;cc&gt; rd, ra
+1100 101 0 011 d:5 a:5 c:4 1 00 0000       fltu&lt;cc&gt; rd, ra
+
+1100 101 0 000 d:5 a:5 c:4 1 i:6           ftrunc&lt;cc&gt; rd, ra, lsl #i
+1100 101 0 001 d:5 a:5 c:4 1 i:6           floor&lt;cc&gt; rd, ra, lsl #i
+1100 101 0 010 d:5 a:5 c:4 1 i:6           flts&lt;cc&gt; rd, ra, lsr #i
+1100 101 0 011 d:5 a:5 c:4 1 i:6           fltu&lt;cc&gt; rd, ra, lsr #i
+</pre>
+
 ### Scalar 48 Bit Instruction Word
 Memory access:
 <pre>
