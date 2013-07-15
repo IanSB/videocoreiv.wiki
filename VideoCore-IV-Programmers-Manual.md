@@ -405,13 +405,28 @@ Where:
 Floating Point Operations:
 <pre>
 1100 100 fop:4 d:5 a:5 c:4 00 b:5          &lt;fop&gt;&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) then rd = ra fop rb
-
+1100 100 fop:4 d:5 a:5 c:4 1 i:6           &lt;fop&gt;&lt;cc&gt; rd, ra, #i                if (&lt;cc&gt;) then rd = ra fop float6(i)
 Where:
   fop is an operation according to the 4 bit floating point operation table:
     fadd, fsub, fmul, fdiv, fcmp, fabs, frsb, fmax, frcp, frsqrt, fnmul, fmin, fld1, fld0, log2, exp2
 
   cc is a condition code test (see condition code table);
     eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
+
+  float6(x) converts a 6 bit binary number to float (1 sign bit, 3 bit exponent, 2 bit mantissa)
+      float float6(imm) {
+        uint32_t b = 0;
+        if (imm & 0x20) {
+            b |= 0x80000000;
+        }
+        int exponent = (imm &gt;&gt; 2) & 0x7;
+        if (exponent != 0) {
+            b |= (exponent + 124) &lt;&lt; 23;
+            int mantissa = imm & 0x3;
+            b |= mantissa &lt;&lt; 21;
+        }
+        return *(float *)&b;
+      }
 </pre>
 
 Floating Point Integer Conversion:
