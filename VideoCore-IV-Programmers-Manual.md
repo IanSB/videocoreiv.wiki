@@ -408,7 +408,7 @@ Floating Point Operations:
 1100 100 fop:4 d:5 a:5 c:4 1 i:6           &lt;fop&gt;&lt;cc&gt; rd, ra, #i                if (&lt;cc&gt;) then rd = ra fop float6(i)
 Where:
   fop is an operation according to the 4 bit floating point operation table:
-    fadd, fsub, fmul, fdiv, fcmp, fabs, frsb, fmax, frcp, frsqrt, fnmul, fmin, fld1, fld0, log2, exp2
+    fadd, fsub, fmul, fdiv, fcmp, fabs, frsb, fmax, frcp, frsqrt, fnmul, fmin, ffloor, fceil, flog2, fexp2
 
   cc is a condition code test (see condition code table);
     eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
