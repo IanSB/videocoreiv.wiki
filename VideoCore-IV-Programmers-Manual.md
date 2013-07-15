@@ -431,15 +431,18 @@ Where:
 
 Floating Point Integer Conversion:
 <pre>
-1100 101 0 000 d:5 a:5 c:4 1 00 0000       ftrunc&lt;cc&gt; rd, ra
-1100 101 0 001 d:5 a:5 c:4 1 00 0000       floor&lt;cc&gt; rd, ra
-1100 101 0 010 d:5 a:5 c:4 1 00 0000       flts&lt;cc&gt; rd, ra
-1100 101 0 011 d:5 a:5 c:4 1 00 0000       fltu&lt;cc&gt; rd, ra
+1100 101 0 000 d:5 a:5 c:4 00 b:5          ftrunc&lt;cc&gt; rd, ra, sasl rb         rd = (int)(ra*pow(2,rb))
+1100 101 0 000 d:5 a:5 c:4 1 i:6           ftrunc&lt;cc&gt; rd, ra, sasl #i         rd = (int)(ra*pow(2,i))
+1100 101 0 001 d:5 a:5 c:4 00 b:5          floor&lt;cc&gt; rd, ra, sasl rb          rd = (int)floor(ra*pow(2,rb))
+1100 101 0 001 d:5 a:5 c:4 1 i:6           floor&lt;cc&gt; rd, ra, sasl #i          rd = (int)floor(ra*pow(2,i))
+1100 101 0 010 d:5 a:5 c:4 00 b:5          flts&lt;cc&gt; rd, ra, sasr rb           rd = ((float)(int)ra)/pow(2,rb)
+1100 101 0 010 d:5 a:5 c:4 1 i:6           flts&lt;cc&gt; rd, ra, sasr #i           rd = ((float)(int)ra)/pow(2,i)
+1100 101 0 011 d:5 a:5 c:4 00 b:5          fltu&lt;cc&gt; rd, ra, sasr rb           rd = ((float)(uint)ra)/pow(2,rb)
+1100 101 0 011 d:5 a:5 c:4 1 i:6           fltu&lt;cc&gt; rd, ra, sasr #i           rd = ((float)(uint)ra)/pow(2,i)
 
-1100 101 0 000 d:5 a:5 c:4 1 i:6           ftrunc&lt;cc&gt; rd, ra, lsl #i
-1100 101 0 001 d:5 a:5 c:4 1 i:6           floor&lt;cc&gt; rd, ra, lsl #i
-1100 101 0 010 d:5 a:5 c:4 1 i:6           flts&lt;cc&gt; rd, ra, lsr #i
-1100 101 0 011 d:5 a:5 c:4 1 i:6           fltu&lt;cc&gt; rd, ra, lsr #i
+Where:
+  sasl is an arithmetic shift left by a signed amount (ie negative shifts, shift to the right).
+  sasr is an arithmetic shift right by a signed amount (ie negative shifts, shift to the left).
 </pre>
 
 ### Scalar 48 Bit Instruction Word
