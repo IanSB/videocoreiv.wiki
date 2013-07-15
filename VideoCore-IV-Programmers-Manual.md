@@ -355,26 +355,26 @@ Where:
 
 Conditional Multiply Instructions:
 <pre>
-1100 0100 000 d:5 a:5 c:4 00 b:5           mulhd.ss&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) then rd = (ra * rb) >> 32
-1100 0100 000 d:5 a:5 c:4 1 i:6            mulhd.ss&lt;cc&gt; rd, ra, #i               if (&lt;cc&gt;) then rd = (ra * i) >> 32
-1100 0100 001 d:5 a:5 c:4 00 b:5           mulhd.su&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) then rd = (ra * rb) >> 32
-1100 0100 001 d:5 a:5 c:4 1 i:6            mulhd.su&lt;cc&gt; rd, ra, #i               if (&lt;cc&gt;) then rd = (ra * i) >> 32
-1100 0100 010 d:5 a:5 c:4 00 b:5           mulhd.us&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) then rd = (ra * rb) >> 32
-1100 0100 010 d:5 a:5 c:4 1 i:6            mulhd.us&lt;cc&gt; rd, ra, #i               if (&lt;cc&gt;) then rd = (ra * i) >> 32
-1100 0100 011 d:5 a:5 c:4 00 b:5           mulhd.uu&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) then rd = (ra * rb) >> 32
-1100 0100 011 d:5 a:5 c:4 1 i:6            mulhd.uu&lt;cc&gt; rd, ra, #i               if (&lt;cc&gt;) then rd = (ra * i) >> 32
+1100 0100 000 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.ss rd, ra, rb               if (&lt;cc&gt;) then rd = (ra * rb) >> 32
+1100 0100 000 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.ss rd, ra, #i               if (&lt;cc&gt;) then rd = (ra * i) >> 32
+1100 0100 001 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.su rd, ra, rb               if (&lt;cc&gt;) then rd = (ra * rb) >> 32
+1100 0100 001 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.su rd, ra, #i               if (&lt;cc&gt;) then rd = (ra * i) >> 32
+1100 0100 010 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.us rd, ra, rb               if (&lt;cc&gt;) then rd = (ra * rb) >> 32
+1100 0100 010 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.us rd, ra, #i               if (&lt;cc&gt;) then rd = (ra * i) >> 32
+1100 0100 011 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.uu rd, ra, rb               if (&lt;cc&gt;) then rd = (ra * rb) >> 32
+1100 0100 011 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.uu rd, ra, #i               if (&lt;cc&gt;) then rd = (ra * i) >> 32
 </pre>
 
 Conditional Division Instructions:
 <pre>
-1100 0100 100 d:5 a:5 c:4 00 b:5           div.ss&lt;cc&gt; rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
-1100 0100 100 d:5 a:5 c:4 1 i:6            div.ss&lt;cc&gt; rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
-1100 0100 101 d:5 a:5 c:4 00 b:5           div.su&lt;cc&gt; rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
-1100 0100 101 d:5 a:5 c:4 1 i:6            div.su&lt;cc&gt; rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
-1100 0100 110 d:5 a:5 c:4 00 b:5           div.us&lt;cc&gt; rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
-1100 0100 110 d:5 a:5 c:4 1 i:6            div.us&lt;cc&gt; rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
-1100 0100 111 d:5 a:5 c:4 00 b:5           div.uu&lt;cc&gt; rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
-1100 0100 111 d:5 a:5 c:4 1 i:6            div.uu&lt;cc&gt; rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
+1100 0100 100 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.ss rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 100 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.ss rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
+1100 0100 101 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.su rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 101 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.su rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
+1100 0100 110 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.us rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 110 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.us rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
+1100 0100 111 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.uu rd, ra, rb                 if (&lt;cc&gt;) then rd = ra / rb
+1100 0100 111 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.uu rd, ra, #i                 if (&lt;cc&gt;) then rd = ra / i
 </pre>
 
 Additional Conditional Arithmetic and Logical Operations
