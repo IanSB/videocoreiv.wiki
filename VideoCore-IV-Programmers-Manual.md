@@ -157,38 +157,38 @@ Arithmetic and logical operations _&lt;op&gt;_ are encoded as a 4 or 5 bit field
 
 The operations are encoded as follows:
 <pre>
-00000    mov    rd, ra        rd = ra                         Move.
-00001    cmn    rd, ra        ZNCV = cc(rd + ra)              Compare values by addition.
-00010    add    rd, ra        rd = rd + ra                    Add
-00011    bic    rd, ra        rd = rd & ~ra                   Logical bit clear.
-00100    mul    rd, ra        rd = rd * ra                    Multiply.
-00101    eor    rd, ra        rd = rd ^ ra                    Logical Exclusive Or.
-00110    sub    rd, ra        rd = rd - ra                    Subtract.
-00111    and    rd, ra        rd = rd & ra                    Logical And.
-01000    mvn    rd, ra        rd = ~ra                        Not / 1s Complement.
-01001    ror    rd, ra        rd = rotate_right(rd, ra)       Rotate right.
-01010    cmp    rd, ra        ZNCV = cc(rd - ra)              Compare values.
-01011    rsb    rd, ra        rd = ra - rd                    Reverse subtract.
-01100    btst   rd, ra        Z = rd & bit(ra) == 0           Bit test.
-01101    or     rd, ra        rd = rd or ra                   Logical or.
-01110    extu   rd, ra        rd = rd & mask(ra)              Mask left most bits.
-01111    max    rd, ra        rd = max(ra, rd)                Maximum.
-10000    bset   rd, ra        rd = rd | bit(ra)               Bit set.
-10001    min    rd, ra        rd = min(ra, rd)                Minimum.
-10010    bclr   rd, ra        rd = rd & ~bit(ra)              Bit clear.
-10011    adds2  rd, ra        rd = rd + ra * 2                Add scaled by 2.
-10100    bchg   rd, ra        rd = rd ^ bit(ra)               Bit change.
-10101    adds4  rd, ra        rd = rd + ra * 4                Add scaled by 4.
-10110    adds8  rd, ra        rd = rd + ra * 8                Add scaled by 8.
-10111    adds16 rd, ra        rd = rd + ra * 16               Add scaled by 16.
-11000    exts   rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
-11001    neg    rd, ra        rd = -ra                        Negate.
-11010    lsr    rd, ra        rd = rd &gt;&gt;&gt; ra                  Logical shift right.
-11011    log2   rd, ra        rd = log2(ra)                   Bit position of most significant 1 bit. (note: log2(0)==-1)
-11100    lsl    rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
-11101    brev   rd, ra        rd = reverse(rd) &gt;&gt; (32-ra)     Reverse bits and shift right.
-11110    asr    rd, ra        rd = rd &gt;&gt; ra                   Arithmetic shift right.
-11111    abs    rd, ra        rd = abs(ra)                    Absolute value.
+00000    mov      rd, ra        rd = ra                         Move.
+00001    cmn      rd, ra        ZNCV = cc(rd + ra)              Compare values by addition.
+00010    add      rd, ra        rd = rd + ra                    Add
+00011    bic      rd, ra        rd = rd & ~ra                   Logical bit clear.
+00100    mul      rd, ra        rd = rd * ra                    Multiply.
+00101    eor      rd, ra        rd = rd ^ ra                    Logical Exclusive Or.
+00110    sub      rd, ra        rd = rd - ra                    Subtract.
+00111    and      rd, ra        rd = rd & ra                    Logical And.
+01000    mvn      rd, ra        rd = ~ra                        Not / 1s Complement.
+01001    ror      rd, ra        rd = rotate_right(rd, ra)       Rotate right.
+01010    cmp      rd, ra        ZNCV = cc(rd - ra)              Compare values.
+01011    rsb      rd, ra        rd = ra - rd                    Reverse subtract.
+01100    btst     rd, ra        Z = rd & bit(ra) == 0           Bit test.
+01101    or       rd, ra        rd = rd or ra                   Logical or.
+01110    extu     rd, ra        rd = rd & mask(ra)              Mask left most bits.
+01111    max      rd, ra        rd = max(ra, rd)                Maximum.
+10000    bset     rd, ra        rd = rd | bit(ra)               Bit set.
+10001    min      rd, ra        rd = min(ra, rd)                Minimum.
+10010    bclr     rd, ra        rd = rd & ~bit(ra)              Bit clear.
+10011    addscale rd, ra lsl 1  rd = rd + ra * 2                Add scaled by 2.
+10100    bchg     rd, ra        rd = rd ^ bit(ra)               Bit change.
+10101    addscale rd, ra lsl 2  rd = rd + ra * 4                Add scaled by 4.
+10110    addscale rd, ra lsl 3  rd = rd + ra * 8                Add scaled by 8.
+10111    addscale rd, ra lsl 4  rd = rd + ra * 16               Add scaled by 16.
+11000    exts     rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
+11001    neg      rd, ra        rd = -ra                        Negate.
+11010    lsr      rd, ra        rd = rd &gt;&gt;&gt; ra                  Logical shift right.
+11011    log2     rd, ra        rd = log2(ra)                   Bit position of most significant 1 bit. (note: log2(0)==-1)
+11100    lsl      rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
+11101    brev     rd, ra        rd = reverse(rd) &gt;&gt; (32-ra)     Reverse bits and shift right.
+11110    asr      rd, ra        rd = rd &gt;&gt; ra                   Arithmetic shift right.
+11111    abs      rd, ra        rd = abs(ra)                    Absolute value.
 
 Where:
   All bit shifts counts are modulo 32 (ie. masked with &31).
