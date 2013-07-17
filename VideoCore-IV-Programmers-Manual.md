@@ -590,7 +590,9 @@ Quoting from US Patent Application 20030159023 ( http://www.google.com/patents/U
 > </pre>
 > 
 > Computes the distance (absolute difference) between two 16×16 pixel blocks. Each repetition computes the 16 distances between two sets of 16 values and each PPU adds the answer to its own accumulator (“ACC”), which also means these accumulated values become the PPU outputs. Finally we sum these 16 values and write the result, now the total distance between the two blocks, into scalar register r0 (“SUM r0”). The CLRA modifier clears the accumulators on the initial repetition, and is the only modifier to behave differently on subsequent repetitions (on which it does nothing).
-> 
+
+**NOTE**: "CLRA ACC" and "SUM r0" seem mutually exclusive given the bit encodings below.  It may be the ability to perform both has been removed since the patent was written.
+ 
 > ###### EXAMPLE 5 ######
 > 
 > <pre>vsub −, H(0++,0)+r0, r1 REP 16
