@@ -107,18 +107,16 @@ Vector Register File:
 * VY(y,x), a vertical register of 16x 32 bit quantities located at (y,x) in the Vector Register File.
 
 #### Replicating Alias
-When performing a read access to V(y,x)+0x1000, the vector to be read as [V(y,x), V(y,x), ..., V(y,x)], rather than [V(y,x), V(y+1,x), ..., V(y+15,x)];
+When performing a read access to V(y,x)+0x1000, the vector to be read as [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y+1,x), ..., P(y+15,x)];
 
-Likewise H(y,x)+0x1000, the vector is read as [H(y,x), H(y,x), ..., H(y,x)], rather than [H(y,x), H(y,x+1), ..., H(y, x+15)].
+Likewise H(y,x)+0x1000, the vector is read as [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y,x+1), ..., P(y, x+15)].
 
-This replicating alias applies to 16 and 32 bit quantities as well.  It provides and efficient mechanism for loading all active lanes with the same value.
-
-The lower order 12 bits of of the vector position still contribute a valid offset, eg:
-
+This replicating alias applies to 16 and 32 bit quantities as well.  It provides and efficient mechanism for loading all active lanes with the same value.  The lower order 12 bits of of the vector position still contribute a valid offset, eg:
+<pre>
   mov r0, ( (1<<12) | (2<<6) | (1<<0) )
   vmov HX(0,0), HX(0, 16)+r0
-
-results in HX(0,0) = [ HX(2,17), HX(2,17), ..., HX(2,17) ]
+</pre>
+results in HX(0,0) = [ PX(2,17), PX(2,17), ..., PX(2,17) ]
 
 ## Instructions
 
