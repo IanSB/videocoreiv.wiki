@@ -793,6 +793,9 @@ Cond, controls which vector lanes/elements are active.
 In addition to the arguments, there are 7 bits of flags which alter the behaviour of the instruction. The mnemonic f_i denotes these flags. The usage of each bit is as follows:
 
 #### Accumulation
+
+There is a signed 48 bit Accumulator associated with each lane.  It saturates to MAX 0x7fffffffffff and MIN 0x800000000000.
+
 <pre>
 6        0             Enable ACC (accumulation) modifier
 5        ENA           Enable normal accumulation function.
