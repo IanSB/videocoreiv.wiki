@@ -865,7 +865,7 @@ All calculations occur on signed quantities except SUMU.  The functions (max) ap
 
 examples:
 <pre>
-  vmov -, H(0,0) IMIN r0       ; r0 = i, 0<=i<=15, where H(0+i, 0) <= H(0+j, 0) forall 0<=j<=15
+  vmov -, H(0,0) IMIN r0       ; r0 = i, 0&lt;=i&lt;=15, where H(0+i, 0) &lt;= H(0+j, 0) forall 0&lt;=j&lt;=15
   vmov H(1,0), H(0,0), SUMS r1 ; r1 = H(0,0)+H(1,0)+...+H(15,0)
 </pre>
 
