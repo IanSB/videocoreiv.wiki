@@ -52,6 +52,26 @@ The processor has at least 3 states configured by bits 31 and 29 of the processo
 - Exception mode, active when bit 29 of sr is clear.
 - User mode, active when bit 31 of sr is set and bit 29 is set.
 
+### Memory Map
+According to the BCM2835 ARM Peripherals manual, address ranges are:
+<pre>
+  00000000 - 3fffffff  ; L1 and L2 cached
+  40000000 - 7fffffff  ; L2 cache coherent (non allocating)
+  80000000 - bfffffff  ; L2 cached only
+  c0000000 - ffffffff  ; Direct uncached
+</pre>
+Responders are:
+<pre>
+  0x00000000 - 0x1FFFFFFF, SDRAM
+  0x20000000 - 0x20007FFF, Boot (OTP or) ROM.
+  0x7E000000 - 0x7EFFFFFF, IO
+</pre>
+#### L1 Instruction Cache
+Looks like a 16kb direct mapped icache.
+#### L1 Data Cache
+tbd.
+#### L2 Cache
+tbd.
 ### Scalar Register Configuration
 
 General purpose 32-bit registers:
