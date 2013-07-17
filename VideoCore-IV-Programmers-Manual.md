@@ -113,6 +113,13 @@ Likewise H(y,x)+0x1000, the vector is read as [H(y,x), H(y,x), ..., H(y,x)], rat
 
 This replicating alias applies to 16 and 32 bit quantities as well.  It provides and efficient mechanism for loading all active lanes with the same value.
 
+The lower order 12 bits of of the vector position still contribute a valid offset, eg:
+
+  mov r0, ( (1<<12) | (2<<6) | (1<<0) )
+  vmov HX(0,0), HX(0, 16)+r0
+
+results in HX(0,0) = [ HX(2,17), HX(2,17), ..., HX(2,17) ]
+
 ## Instructions
 
 ### Instruction Formats
