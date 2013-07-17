@@ -165,28 +165,28 @@ The operations are encoded as follows:
 00101    eor      rd, ra        rd = rd ^ ra                    Logical Exclusive Or.
 00110    sub      rd, ra        rd = rd - ra                    Subtract.
 00111    and      rd, ra        rd = rd & ra                    Logical And.
-01000    mvn      rd, ra        rd = ~ra                        Not / 1s Complement.
+01000    not      rd, ra        rd = ~ra                        Not / 1s Complement.
 01001    ror      rd, ra        rd = rotate_right(rd, ra)       Rotate right.
 01010    cmp      rd, ra        ZNCV = cc(rd - ra)              Compare values.
-01011    rsb      rd, ra        rd = ra - rd                    Reverse subtract.
+01011    rsub     rd, ra        rd = ra - rd                    Reverse subtract.
 01100    btst     rd, ra        Z = rd & bit(ra) == 0           Bit test.
 01101    or       rd, ra        rd = rd or ra                   Logical or.
-01110    extu     rd, ra        rd = rd & mask(ra)              Mask left most bits.
+01110    bmask    rd, ra        rd = rd & mask(ra)              Mask left most bits.
 01111    max      rd, ra        rd = max(ra, rd)                Maximum.
 10000    bset     rd, ra        rd = rd | bit(ra)               Bit set.
 10001    min      rd, ra        rd = min(ra, rd)                Minimum.
 10010    bclr     rd, ra        rd = rd & ~bit(ra)              Bit clear.
-10011    addscale rd, ra lsl 1  rd = rd + ra * 2                Add scaled by 2.
+10011    addscale rd, ra shl 1  rd = rd + ra * 2                Add scaled by 2.
 10100    bchg     rd, ra        rd = rd ^ bit(ra)               Bit change.
-10101    addscale rd, ra lsl 2  rd = rd + ra * 4                Add scaled by 4.
-10110    addscale rd, ra lsl 3  rd = rd + ra * 8                Add scaled by 8.
-10111    addscale rd, ra lsl 4  rd = rd + ra * 16               Add scaled by 16.
-11000    exts     rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
+10101    addscale rd, ra shl 2  rd = rd + ra * 4                Add scaled by 4.
+10110    addscale rd, ra shl 3  rd = rd + ra * 8                Add scaled by 8.
+10111    addscale rd, ra shl 4  rd = rd + ra * 16               Add scaled by 16.
+11000    signext  rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
 11001    neg      rd, ra        rd = -ra                        Negate.
 11010    lsr      rd, ra        rd = rd &gt;&gt;&gt; ra                  Logical shift right.
-11011    log2     rd, ra        rd = log2(ra)                   Bit position of most significant 1 bit. (note: log2(0)==-1)
-11100    lsl      rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
-11101    brev     rd, ra        rd = reverse(rd) &gt;&gt; (32-ra)     Reverse bits and shift right.
+11011    msb      rd, ra        rd = log2(ra)                   Bit position of most significant 1 bit. (msb(0)==-1)
+11100    shl      rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
+11101    bitrev   rd, ra        rd = reverse(rd) &gt;&gt; (32-ra)     Reverse bits and shift right.
 11110    asr      rd, ra        rd = rd &gt;&gt; ra                   Arithmetic shift right.
 11111    abs      rd, ra        rd = abs(ra)                    Absolute value.
 
@@ -201,11 +201,10 @@ Reviewing the patents again, gives the following instruction mnemonics:
   not for mvn.
   rsub for rsb.
   btest for btst.
-  mask for extu.
+  bmask for extu.
   signext for exts.
-  addscale rd, [, ra], rb [lsl|shl|&lt;&lt;] [2 | 4 | 8 | 16] for adds2, adds4, adds8, adds16.
-  shr for lsr.
-  count for clz.
+  addscale rd, [, ra], rb [shl|&lt;&lt;] [2 | 4 | 8 | 16] for adds2, adds4, adds8, adds16.
+  count was previously incorrectly called clz.
   shl for lsl.
 </pre>
 
@@ -344,8 +343,8 @@ Conditional Arithmetic and Logical Operations:
 
 Where:
   op is an operation is according to 5 bit operation table (see 16 bit instructions):
-    mov, cmn, add, bic, mul, eor, sub, and, mvn, ror, cmp, rsb, btst, or, extu, max,
-    bset, min, bclr, adds2, bchg, adds4, adds8, adds16, exts, neg, lsr, clz, lsl, brev, asr, abs
+    mov, cmn, add, bic, mul, eor, sub, and, not, ror, cmp, rsub, btst, or, bmask, max,
+    bset, min, bclr, addscale2, bchg, addscale4, addscale8, addscale16, signext, neg, lsr, count, shl, bitrev, asr, abs
 
   unary operations ignore ra, ie '&lt;op&gt;&lt;cc&gt; rd, ra, rb' behaves as 'if (&lt;cc&gt;) rd = &lt;op&gt;(rb)'
 
@@ -383,18 +382,18 @@ Additional Conditional Arithmetic and Logical Operations
 1100 0101 000 d:5 a:5 c:4 1 i:6            adds&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) then rd = saturate32(ra+i)
 1100 0101 001 d:5 a:5 c:4 00 b:5           subs&lt;cc&gt; rd, ra, rb                   if (&lt;cc&gt;) then rd = saturate32(ra-rb)
 1100 0101 001 d:5 a:5 c:4 1 i:6            subs&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) then rd = saturate32(ra-i)
-1100 0101 010 d:5 a:5 c:4 00 b:5           lsls&lt;cc&gt; rd, ra, rb                   if (&lt;cc&gt;) then rd = saturate32(ra &lt;&lt; rb)
-1100 0101 010 d:5 a:5 c:4 1 i:6            lsls&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) then rd = saturate32(ra &lt;&lt; i)
+1100 0101 010 d:5 a:5 c:4 00 b:5           shls&lt;cc&gt; rd, ra, rb                   if (&lt;cc&gt;) then rd = saturate32(ra &lt;&lt; rb)
+1100 0101 010 d:5 a:5 c:4 1 i:6            shls&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) then rd = saturate32(ra &lt;&lt; i)
 1100 0101 011 d:5 a:5 c:4 00 b:5           clamp16&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) then rd = saturate16(rb)
 1100 0101 011 d:5 a:5 c:4 1 i:6            clamp16&lt;cc&gt; rd, ra, #i                if (&lt;cc&gt;) then rd = saturate16(i)
-1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale&lt;cc&gt; rd, ra, rb lsl x+5       if (&lt;cc&gt;) then rd = ra + (rb &lt;&lt; (x+5))
-1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale&lt;cc&gt; rd, ra, #i lsl x+5       if (&lt;cc&gt;) then rd = ra + (i &lt;&lt; (x+5))
+1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale&lt;cc&gt; rd, ra, rb shl x+5       if (&lt;cc&gt;) then rd = ra + (rb &lt;&lt; (x+5))
+1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale&lt;cc&gt; rd, ra, #i shl x+5       if (&lt;cc&gt;) then rd = ra + (i &lt;&lt; (x+5))
 1100 0110 000 d:5 a:5 c:4 00 b:5           count&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) then rd = count(rb)
 1100 0110 000 d:5 a:5 c:4 1 i:6            count&lt;cc&gt; rd, ra, #i                  if (&lt;cc&gt;) then rd = count(i)
-1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl x         if (&lt;cc&gt;) then rd = ra - (rb &lt;&lt; x))
-1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl x         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; x))
-1100 0111 000 d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb lsl 8         if (&lt;cc&gt;) then rd = ra - (rb &lt;&lt; 8)
-1100 0111 000 d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i lsl 8         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; 8)
+1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb shl x         if (&lt;cc&gt;) then rd = ra - (rb &lt;&lt; x))
+1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i shl x         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; x))
+1100 0111 000 d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb shl 8         if (&lt;cc&gt;) then rd = ra - (rb &lt;&lt; 8)
+1100 0111 000 d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i shl 8         if (&lt;cc&gt;) then rd = ra - (i &lt;&lt; 8)
 
 Where:
   saturate16(x) = min(0x7fff, max(-0x8000, x))
@@ -667,11 +666,11 @@ The operations are encoded as follows:
 000101    valtu    intersperse (alternate) upper 8 cells from Va & Vb. (Va[8], Vb[8], Va[9], Vb[9], ...)
 000110    vbrev    Reverse bits and shift right. Rd[i] = reverse(Ra[i]) >> ((32-Rb[i])&31)     
 000111    vror     Rotate right. Rd[i] = rotate_right(Ra[i], Rb[i]).
-001000    vlsl     Logical shift left.  Rd[i] = Ra[i] &lt;&lt; (Rb[i]&31)
+001000    vshl     Logical shift left.  Rd[i] = Ra[i] &lt;&lt; (Rb[i]&31)
 001001    vasls    Saturating Arithmetic shift left.  Rd[i] = shift_left_saturate(Ra[i], Rb[i]&31).
 001010    vlsr     Logical shift right. Rd[i] = Ra[i] &gt;&gt;&gt; (R_b[i]&31)
 001011    vasr     Arithmetic shift right. Rd[i] = Ra[i] &gt;&gt; (Rb[i]&31) 
-001100    vslsl    Logical shift left by signed amount (ie logical shift right if Rb negative).  
+001100    vsshl    Logical shift left by signed amount (ie logical shift right if Rb negative).  
 001101    vop13    Unused.       R_d[i] = 0
 001110    vsasl    Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
 001111    vsasls   Saturating Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
