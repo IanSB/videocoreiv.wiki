@@ -864,7 +864,7 @@ If the top flag bit is set, the subset of 16 active elements are aggregated to a
 or viewed another way:
 <pre>
   1 000sss  SUMU rs    rs = unsigned sum of ALU results. (0 if no lanes active).
-  1 001sss  SUMS rs    rs = signed sum of ALU results. (1 if no lanes active).
+  1 001sss  SUMS rs    rs = signed sum of ALU results. (0 if no lanes active).
   1 010sss  max2 rs
   1 011sss  IMIN rs    rs = index of ALU lane containing smallest signed value (-1 if no lanes active).
   1 100sss  max4 rs
