@@ -791,23 +791,60 @@ Cond, controls which vector lanes/elements are active.
 </pre>
 
 In addition to the arguments, there are 7 bits of flags which alter the behaviour of the instruction. The mnemonic f_i denotes these flags. The usage of each bit is as follows:
+
+#### Accumulation
 <pre>
 6        0             Enable ACC (accumulation) modifier
 5        ENA           Enable normal accumulation function.
-4        HIGH          Set to work with the top 16 bits of the accumulator (UACCH or SACCH).
-3        SIG           Set for SACC or SACCH
+4        HIGH          Set to work with the top 32 bits of the accumulator (accumulator is 48 bits).
+3        SIGN          Sign extend before accumulating. 
 2        CLRA          If set, clear accumulator on first iteration.
 1        WBA           If set, write new value back to accumulator.
 0        SUB           If set, subtract value from accumulator (A=A-x), otherwise add (A=A+x).
 </pre>
 
-If the SRU_DEST flag is set, the subset of 16 active elements are aggregated to a scalar register, and the behaviour of the flags is changed:
+##### Common Accumulation Functions
+<pre>
+Clearing accumulator (can be combined with other operations)
+   CLRA                                Clear accumulator on initially entering instruction.
+ 
+Accumulation/Decumulation:
+   UACC    (ENA|WBA)                   Accumulate with unsigned value. 
+   UDEC    (ENA|WBA|SUB)               Decumulate with unsigned value.
+   SACC    (ENA|SIGN|WBA)              Accumulate with signed value.
+   SDEC    (ENA|SIGN|WBA|SUB)          Decumulate with unsigned value.
+   UACCH   (ENA|HIGH|WBA)              Accumulate with unsigned value to high word of accumulator.
+   UDECH   (ENA|HIGH|WBA|SUB)          Decumulate with unsigned value to high word of accumulator.
+   SACCH   (ENA|HIGH|SIGN|WBA)         Accumulate with signed value to high word of accumulator.
+   SDECH   (ENA|HIGH|SIGN|WBA|SUB)     Decumulate with signed value to high word of accumulator.
+ 
+Add/Sub Accumulator to result value (without accumulator update):
+   UADD    (ENA)                     D'[i] = ACC[i]+unsigned(D[i]).
+   USUB    (ENA|SUB)                 D'[i] = ACC[i]-unsigned(D[i]).
+   SADD    (ENA|SIGN)                D'[i] = ACC[i]+signed(D[i]).
+   SSUB    (ENA|SIGN|SUB)            D'[i] = ACC[i]-signed(D[i]).
+   UADDH   (ENA|HIGH)                D'[i] = ACCH[i]+unsigned(D[i]).
+   USUBH   (ENA|HIGH|SUB)            D'[i] = ACCH[i]-unsigned(D[i]).
+   SADDH   (ENA|HIGH|SIGN)           D'[i] = ACCH[i]+signed(D[i]).
+   SSUBH   (ENA|HIGH|SIGN|SUB)       D'[i] = ACCH[i]-signed(D[i]).
+
+The parts of the names are:
+  U, S  Unsigned, Signed value
+  ACC   Accumulate:       ie ACC[i] += unsigned(D[i]), or ACC[i] += signed(D[i])), D'[i] = ACC[i]
+  DEC   Decumulate:       ie ACC[i] -= unsigned(D[i]), or ACC[i] -= signed(D[i])), D'[i] = ACC[i]
+  ADD   Add accumulator:  ie D'[i] = ACC[i] + un/signed(D[i]), ACC[i] unchanged
+  SUB   Sub accumulator:  ie D'[i] = ACC[i] - un/signed(D[i]), ACC[i] unchanged
+  H     Use high 32 bits of accumulator.
+</pre>
+
+#### Scalar Register Update
+If the top flag bit is set, the subset of 16 active elements are aggregated to a scalar register, and the behaviour of the flags is changed:
 <pre>
 6        1             Enable SRU (Scalar Register Update) modifier
 5:3      SRU[2:0]      Scalar Register Update function: SUMU, SUMS, (max), IMIN, (max), IMAX, (max), MAX.
 2:0      SRU_SX[2:0]   Indicates which scalar register to write to r0, r1 .. r7.
 </pre>
-All calculations occur on signed quantities except SUMU.  The functions (max) find the max value like MAX, but the latter is preferred in existing binaries.
+All calculations occur on signed quantities except SUMU.  The functions (max) appear to find the max value like MAX, but the latter is preferred in existing binaries.
 
 ## Interrupts
 
