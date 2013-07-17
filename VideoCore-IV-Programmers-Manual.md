@@ -184,7 +184,7 @@ The operations are encoded as follows:
 11000    signext  rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
 11001    neg      rd, ra        rd = -ra                        Negate.
 11010    lsr      rd, ra        rd = rd &gt;&gt;&gt; ra                  Logical shift right.
-11011    msb      rd, ra        rd = log2(ra)                   Bit position of most significant 1 bit. (msb(0)==-1)
+11011    msb      rd, ra        rd = msb(ra)                    Position of most significant 1 bit, (msb(0)==-1)
 11100    shl      rd, ra        rd = rd &lt;&lt; ra                   Logical shift left.
 11101    bitrev   rd, ra        rd = reverse(rd) &gt;&gt; (32-ra)     Reverse bits and shift right.
 11110    asr      rd, ra        rd = rd &gt;&gt; ra                   Arithmetic shift right.
@@ -679,7 +679,7 @@ The operations are encoded as follows:
 010010    veor     Bitwise XOR   R_d[i] = R_a[i] ^ R_b[i]
 010011    vbic     Bitwise Clear R_d[i] = R_a[i] &amp; ~(R_b[i])
 010100    vpopcnt  Population count   R_d[i] = (# of nonzero bits in R_a[i]) + (# of nonzero bits in R_b[i])
-010101    vlog2    Most significant bit position in Rd[i] = msb(Ra[i]|Rb[i])
+010101    vmsb     Most significant bit position in Rd[i] = msb(Ra[i]|Rb[i])
 010110    vop22    Unused.       R_d[i] = 0
 010111    vop23    Unused.       R_d[i] = 0
 011000    vmin     Minimum       R_d[i] = MIN(R_a[i], R_b[i])
@@ -791,18 +791,18 @@ Cond, controls which vector lanes/elements are active.
 
 In addition to the arguments, there are 7 bits of flags which alter the behaviour of the instruction. The mnemonic f_i denotes these flags. The usage of each bit is as follows:
 <pre>
-6        SRU_DEST      Set to 0. If 1, see below.
-5
+6        0             Enable ACC (accumulation) modifier
+5        ENA           Enable normal accumulation function.
 4        HIGH          Set to work with the top 16 bits of the accumulator (UACCH or SACCH).
-3        S             Set for SACC or SACCH
+3        SIG           Set for SACC or SACCH
 2        CLRA          If set, clear accumulator on first iteration.
-1        ACC           If set, write new value back to accumulator.
-0        SBA           If set, subtract value from accumulator (A=A-x), otherwise add (A=A+x).
+1        WBA           If set, write new value back to accumulator.
+0        SUB           If set, subtract value from accumulator (A=A-x), otherwise add (A=A+x).
 </pre>
 
 If the SRU_DEST flag is set, the subset of 16 active elements are aggregated to a scalar register, and the behaviour of the flags is changed:
 <pre>
-6        SRU_DEST      Set to 1. If 0, see above.
+6        1             Enable SRU (Scalar Register Update) modifier
 5:3      SRU[2:0]      Scalar Register Update function: SUMU, SUMS, (max), IMIN, (max), IMAX, (max), MAX.
 2:0      SRU_SX[2:0]   Indicates which scalar register to write to r0, r1 .. r7.
 </pre>
