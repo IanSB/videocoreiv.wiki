@@ -106,6 +106,13 @@ Vector Register File:
 * VX(y,x), a vertical register of 16x 16 bit quantities located at (y,x) in the Vector Register File.
 * VY(y,x), a vertical register of 16x 32 bit quantities located at (y,x) in the Vector Register File.
 
+#### Replicating Alias
+When performing a read access to V(y,x)+0x1000, the vector to be read as [V(y,x), V(y,x), ..., V(y,x)], rather than [V(y,x), V(y+1,x), ..., V(y+15,x)];
+
+Likewise H(y,x)+0x1000, the vector is read as [H(y,x), H(y,x), ..., H(y,x)], rather than [H(y,x), H(y,x+1), ..., H(y, x+15)].
+
+This replicating alias applies to 16 and 32 bit quantities as well.  It provides and efficient mechanism for loading all active lanes with the same value.
+
 ## Instructions
 
 ### Instruction Formats
