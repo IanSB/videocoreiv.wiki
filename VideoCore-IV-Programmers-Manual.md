@@ -861,16 +861,8 @@ If the top flag bit is set, the subset of 16 active elements are aggregated to a
 5:3      SRU[2:0]      Scalar Register Update function: SUMU, SUMS, (max), IMIN, (max), IMAX, (max), MAX.
 2:0      SRU_SX[2:0]   Indicates which scalar register to write to r0, r1 .. r7.
 </pre>
-All calculations occur on signed quantities except SUMU.  The functions (max) appear to find the max value like MAX, but the latter is preferred in existing binaries.
-
-examples:
+or viewed another way:
 <pre>
-  vmov -, H(0,0) IMIN r0       ; r0 = i, 0&lt;=i&lt;=15, where H(0+i, 0) &lt;= H(0+j, 0) forall 0&lt;=j&lt;=15
-  vmov H(1,0), H(0,0), SUMS r1 ; r1 = H(0,0)+H(1,0)+...+H(15,0)
-</pre>
-
-<pre>
-f_i:
   1 000sss  SUMU rs    rs = unsigned sum of ALU results. (0 if no lanes active).
   1 001sss  SUMS rs    rs = signed sum of ALU results. (1 if no lanes active).
   1 010sss  max2 rs
@@ -878,9 +870,15 @@ f_i:
   1 100sss  max4 rs
   1 101sss  IMAX rs    rs = index of ALU lane containing largest signed value (-1 if no lanes active).
   1 110sss  max6 rs
-  1 111sss  MAX  rs    rs = max signed element of ALU result (as a signed quantity) (MIN_INT if no lanes active).
+  1 111sss  MAX  rs    rs = max signed element of ALU result (MIN_INT if no lanes active).
 </pre>
-The maxn operations seem to produce same result as MAX but generally are not used in the existing blob.
+All calculations occur on signed quantities except SUMU.  The functions (max) appear to find the max value like MAX, but the latter is preferred in existing binaries.
+
+examples:
+<pre>
+  vmov -, H(0,0) IMIN r0       ; r0 = i, 0&lt;=i&lt;=15, where H(0+i, 0) &lt;= H(0+j, 0) forall 0&lt;=j&lt;=15
+  vmov H(1,0), H(0,0), SUMS r1 ; r1 = H(0,0)+H(1,0)+...+H(15,0)
+</pre>
 
 ## Interrupts
 
