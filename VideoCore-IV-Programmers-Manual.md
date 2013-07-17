@@ -67,11 +67,11 @@ Responders are:
   0x7E000000 - 0x7EFFFFFF, IO
 </pre>
 #### L1 Instruction Cache
-Looks like a 16kb direct mapped icache.
+Looks like a 16Kb direct mapped icache.
 #### L1 Data Cache
 tbd.
 #### L2 Cache
-tbd.
+128Kb 4 way set associative cache.
 ### Scalar Register Configuration
 
 General purpose 32-bit registers:
