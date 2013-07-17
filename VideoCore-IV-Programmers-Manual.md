@@ -668,7 +668,38 @@ Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) descri
 
 The mnemonic 'u' denotes an unknown value.
 
-Memory access:
+#### Memory access
+Seven types of memory access have been detected:
+<pre>
+Load/Store/Scatter/Gather:
+
+00000  ld            Load vector from memory.  D[i] = *(rb+i*width)
+00001  lookupmh      Gather values.            D[i] = *(rb+ACCH[i]*width)
+00010  lookupml      Gather values.            D[i] = *(rb+ACC[i]*width)
+
+00100  st            Store vector to memory.   *(rb+i*width) = A[i]
+00101  indexwritemh  Scatter values.           *(rb+ACCH[i]*width) = A[i].
+00110  indexwriteml  Scatter values.           *(rb+ACC[i]*width) = A[i].
+
+Lookup Table - A 1024 byte lookup-table for fast lookups.
+
+01000  readlut       Lookup values in LUT.     D[i] = lut(B[i]*width). eg. readlut V(0,0), -, V(16,0)
+01001  writelut      Write values to LUT.      lut(B[i]*width) = A[i]. eg. writelut 0, V(0,0), (r0)
+
+Accumulator Access:
+
+11000  readacc       Read from accumulator.    D[i] = ACC[i]>>> B[i]
+
+Width:
+  ld, lookup (gather), st, indexwrite (scatter), readlut, writelut,  
+  all support 8, 16, 32 bit operations (00, 01, 10).  Width (11) seems to be a no-op.
+
+For readacc, the width field behaves differently.
+  00  reads acc without saturation
+  01  reads acc saturating to 32 bits
+  10  no-op
+  11  reads acc saturating to 16 bits
+</pre>
 <pre>
 1111 00 u:2 0 u:7 d:10 u:19 s:3    Vld R_d, (r[s])
     Load 16 values from address in scalar register rs into the VRF destination R_d
@@ -678,7 +709,7 @@ Memory access:
 </pre>
 Note that load/store, like all vector operations, always operate on 16 values. So loading 32-bit values will load 64 bytes from memory at once.
 
-Vector data operations:
+#### Vector data operations
 6-bit opcode is denoted by 'v'. See operations list below.
 <pre>
 1111 01 u v:6 u:3 d:10 a:10 F 0 b:10
