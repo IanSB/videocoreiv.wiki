@@ -179,6 +179,9 @@ This replicating alias applies to 16 and 32 bit quantities as well.  It provides
 </pre>
 results in HX(0,0) = [ PX(2,17), PX(2,17), ..., PX(2,17) ]
 
+#### 1Kb Lookup Table
+For efficient implementation of palettized pixel formats or gamma conversions etc, the vector unit supports a 1024 byte lookup table.  This allows a 16 element vector to lookup values in parallel.  It has sufficient size for 4x 256 byte lookup tables for mapping 8 bit values to 8 bit, or 2x 512 byte tables for mapping 8 bit values to 16 bits, or 1x 1024 byte table for mapping 8 bit values to 32 bits.
+ 
 ## Instructions
 
 ### Instruction Formats
