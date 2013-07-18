@@ -541,33 +541,13 @@ Reminder: the scalar48 instructions are best thought of as a little endian 16 bi
 
 ## Vector Instructions
 
-### Argument format
-Vector instruction arguments are normally 10 bits long. The first 4 bits describe the nature of the argument as well as the 2 high order bits of X coordinate; the last 6 bits give the exact Y coordinate (row) in the case of horizontal vectors, or the 2 bits of high order Y coordinate and 4 bits of low order X coordinate (column) in the case of vertical vectors:
-<pre>
-0 x5 x4 v y5 y4 xy3 xy2 xy1 xy0
+There are two major groups of vector instructions - Vector Memory operations and Vector Data operations.
 
-Horizontal:
-0000 y5 y4 y3 y2 y1 y0     H(y, 0)
-0010 y5 y4 y3 y2 y1 y0     H(y, 16)
-0100 y5 y4 y3 y2 y1 y0     H(y, 32)
-0110 y5 y4 y3 y2 y1 y0     H(y, 48)
-1000 y5 y4 y3 y2 y1 y0     HX(y, 0)
-1010 y5 y4 y3 y2 y1 y0     HX(y, 32)
-1100 y5 y4 y3 y2 y1 y0     HY(y, 0)
+Vector memory operations allow the transfer of register contents to and from memory or the 1 Kb lookup table.
 
-Vertical:
-0001 y5 y4 x3 x2 x1 x0     V(y, 0+x)
-0011 y5 y4 x3 x2 x1 x0     V(y, 16+x)
-0101 y5 y4 x3 x2 x1 x0     V(y, 32+x)
-0111 y5 y4 x3 x2 x1 x0     V(y, 48+x)
-1001 y5 y4 x3 x2 x1 x0     VX(y, 0+X)
-1011 y5 y4 x3 x2 x1 x0     VX(y, 32+x)
-1101 y5 y4 x3 x2 x1 x0     VY(y, 0+x)
+Vector data operations allow computation between two 16 element vectors writing the result back to a third 16 element vector.  Vector data operations may also perform scalar register update (SRU), accumulation (ACC), repeated execution (REP2, ..., REP r0) and lane selection based on condition codes.
 
-Other:
-1110      For destination discard result, as first source ignore value, as second source use coordinate as scalar value.
-1111      
-</pre>
+Vector instructions are encoded in a full 80-bit format or a compact 48-bit format.  Instructions in the compact format support fewer options, but generate less icache pressure.
 
 ### Vector Instruction Execution Model
 Refer to the diagram below which has been taken from Patent application EP1320029. 
@@ -667,7 +647,35 @@ Quoting from US Patent Application 20030159023 ( http://www.google.com/patents/U
 11. If the repeat count or condition is not yet exhausted then goto 2.
 
 Note the expression D = vop(A, OP2, MEM), means the evaluation of a 16 element wide vector expression.  In the case of conditional execution: IFZ, IFNZ, IFN, IFNN, IFC, IFNC, then individual pixel processing units may be disabled based on the state of each units condition flags (zero, negative, carry).
- 
+
+### Argument format
+Vector instruction arguments are normally 10 bits long. The first 4 bits describe the nature of the argument as well as the 2 high order bits of X coordinate; the last 6 bits give the exact Y coordinate (row) in the case of horizontal vectors, or the 2 bits of high order Y coordinate and 4 bits of low order X coordinate (column) in the case of vertical vectors:
+<pre>
+0 x5 x4 v y5 y4 xy3 xy2 xy1 xy0
+
+Horizontal:
+0000 y5 y4 y3 y2 y1 y0     H(y, 0)
+0010 y5 y4 y3 y2 y1 y0     H(y, 16)
+0100 y5 y4 y3 y2 y1 y0     H(y, 32)
+0110 y5 y4 y3 y2 y1 y0     H(y, 48)
+1000 y5 y4 y3 y2 y1 y0     HX(y, 0)
+1010 y5 y4 y3 y2 y1 y0     HX(y, 32)
+1100 y5 y4 y3 y2 y1 y0     HY(y, 0)
+
+Vertical:
+0001 y5 y4 x3 x2 x1 x0     V(y, 0+x)
+0011 y5 y4 x3 x2 x1 x0     V(y, 16+x)
+0101 y5 y4 x3 x2 x1 x0     V(y, 32+x)
+0111 y5 y4 x3 x2 x1 x0     V(y, 48+x)
+1001 y5 y4 x3 x2 x1 x0     VX(y, 0+X)
+1011 y5 y4 x3 x2 x1 x0     VX(y, 32+x)
+1101 y5 y4 x3 x2 x1 x0     VY(y, 0+x)
+
+Other:
+1110      For destination discard result, as first source ignore value, as second source use coordinate as scalar value.
+1111      
+</pre>
+
 ### Vector 48 Bit Instruction Word
 Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above.
 
