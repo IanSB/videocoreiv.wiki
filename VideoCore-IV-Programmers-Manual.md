@@ -110,7 +110,7 @@ Special instruction encodings for ld/st are availible for relative r0, r24, sp a
 
 ### Vector Register Configuration
 
-The vector register file P(y,x) is a 2d array of 64x64 8 bit integer cells or elements.  Register addressing modes exist to reference horizontal, or vertical slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities - where 16 and 32 bit quantities are formed by combining multiple 8 bit values of the underlying 64x64 byte array.  Note that the vector unit always operates on exactly 16 input values, the only difference being the bit width of each value.
+The vector register file P(y,x) is a 2d array of 64x64 8 bit integer cells or elements.
 <pre>
 Vector Register File (as byte cells):
     P(0,0)  P(0,1) ... P(0,63)
@@ -119,10 +119,12 @@ Vector Register File (as byte cells):
     P(63,0) P(63,1)... P(63,63)
 </pre>
 
-Cells / Elements:
-The name P(y, x) denotes a single 8-bit cell at coordinates (y, x). Sometimes we write this as VRF[x+y*64]
-The name PX(y, x) denotes a 16-bit value at coordinates (y, x).  It is composed of two 8-bit cells.
-The name PY(y, x) denotes a 32-bit value at coordinates (y, x).  It is composed of four 8-bit cells.
+#### Cells / Elements:
+To support 16 and 32 bit quantities, the underlying 8-bit cells can be combined:
+- The name P(y, x) denotes a single 8-bit cell at coordinates (y, x). Sometimes we write this as VRF[x+y*64]
+- The name PX(y, x) denotes a 16-bit value at coordinates (y, x).  It is composed of two 8-bit cells.
+- The name PY(y, x) denotes a 32-bit value at coordinates (y, x).  It is composed of four 8-bit cells.
+
 <pre>
 P(y, x)       8-bit cell                value = P(y, x)
 PX(y, x)      16-bit cell               value = P(y, x) | (P(y, x+16)&lt;&lt;8)
@@ -130,6 +132,7 @@ PY(y, x)      32-bit cell               value = P(y, x) | (P(y, x+16)&lt;&lt;8) 
 </pre>
 
 #### Vector Registers
+Register addressing modes exist to reference horizontal, or vertical slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities - where 16 and 32 bit quantities are formed by combining multiple 8 bit values of the underlying 64x64 byte array. Note that the vector unit always operates on exactly 16 input values, the only difference being the bit width of each value.
 <pre>
 H(y, x)       Horizontal row of int8            [P(y, x), P(y, x+1), ..., P(y, x+15)]
 V(y, x)       Vertical column int8              [P(y, x), P(y+1, x), ..., P(y+15, x)]
@@ -143,11 +146,24 @@ VY(y, x)      32-bit Vertical column if int32   [PY(y, x), PY(y+1, x), ..., PY(y
 Notes:
 - Byte order is little-endian, meaning that for PX(y, x), P(y, x) holds the least-significant byte and P(y, x+16) holds the most-significant.
 - For bit values &gt; 8, the bytes of the word/halfword are always separated by 16 horizontal cells, regardless of if the access is horizontal or vertical. For instance:
+
 <pre>
 PY(1, 0)  =  P(1, 0) | (P(1, 16)&lt;&lt;8) | (P(1, 32)&lt;&lt;16) | (P(y, 48)&lt;&lt;24)
 PY(1, 1)  =  P(1, 1) | (P(1, 17)&lt;&lt;8) | (P(1, 33)&lt;&lt;16) | (P(y, 49)&lt;&lt;24)
 The first bytes of HY(1, 0) and VY(1, 0) are the same.
 </pre>
+
+Possible alternate names for registers are:
+<pre>
+  H(y,x),  as HB(y,x), or H8(y,x)
+  HX(y,x), as HH(y,x), or H16(y,x)
+  HY(y,x), as HL(y,x), or H32(y,x)
+  V(y,x),  as VB(y,x), or V8(y,x)
+  VX(y,x), as VH(y,x), or V16(y,x)
+  VY(y,x), as VL(y,x), or V32(y,x)
+</pre>
+Here B means byte (8 bits), H means halfword (16 bits), and L means longword (32 bits).
+
 #### Replicating Alias
 <pre>
 When performing a read access to V(y,x)+0x1000, the vector to be read as:
