@@ -713,6 +713,13 @@ Encoded as:
 </pre>
 
 Where &lt;width&gt; is B (8), H (16), or L (32), and determines the size of transfers to memory.
+<pre>
+  width:2 is 00 to read/write vector elements as bytes.
+  width:2 is 01 to read/write vector elements as 16 bits.
+  width:2 is 10 to read/write vector elements as 32 bits.
+  width:2 is 11 acts as 00, but is probably reserved for future use.
+</pre>
+
 - What would in an 80 bit instruction be the direction bits of A and B are used to choose if a single scalar register <rs> should be added to the location ie vadd H(0,0), H(1,0)+rs, H(2,0)+rs;
 - For D, bit 11 of the instruction decides if <rs> should be added.  eg.  vadd H(0,0)+rs, H(1,0), H(2,0)
 - When B is an immediate value, bits P:3 are used to select a lanes via flag predication.
@@ -856,13 +863,6 @@ Memory access:
     Vst R_a, (r[s] {+ #(j&lt;&lt;7 | k) {+= r[t]}}) {REP r}
     Store 16 values from VRF source R_a into the address in scalar register rs, offset by a 9-bit constant (j&lt;&lt;7 | k)
     If the instruction is repeated, the value in scalar register rt is added to the destination address on each repetition.
-</pre>
-The width of memory operations *<W>* is encoded as follows:
-<pre>
-  W:2 is 00 to read/write vector elements as bytes.
-  W:2 is 01 to read/write vector elements as 16 bits.
-  W:2 is 10 to read/write vector elements as 32 bits.
-  W:2 is 11 acts as 00, but is probably reserved for future use.
 </pre>
 
 Vector data operations:
