@@ -890,7 +890,7 @@ Where:
   ifxx:3 encodes lane predication.
 </pre>
 
-Repetition is encoded:
+Repetition r:3 is encoded:
 <pre>
 000                 Do not repeat
 001      REP2       Repeat 2x
@@ -914,6 +914,53 @@ Each argument, in addition to the 10 bits described above, has an additional 6 b
 Ra_X, provides additional bits for the position of the Ra vector, allowing it to be fully specified.
 <pre>
 3:0      Low order bits for xa in Ra(ya, xa).
+</pre>
+
+So, the complete register encoding takes the form:
+<pre>
+Vector destination D is defined by d:10, f_d:6
+Vector source      A is defined by a:10, f_a:6 Ra_x:4
+Vector source      B is defined by b:10, f_b:6
+ 
+Generally d, a, b are of the form:
+ 
+Horizontal:
+  0000 y5 y4 y3 y2 y1 y0     H(y, 0)
+  0010 y5 y4 y3 y2 y1 y0     H(y, 16)
+  0100 y5 y4 y3 y2 y1 y0     H(y, 32)
+  0110 y5 y4 y3 y2 y1 y0     H(y, 48)
+  1000 y5 y4 y3 y2 y1 y0     HX(y, 0)
+  1010 y5 y4 y3 y2 y1 y0     HX(y, 32)
+  1100 y5 y4 y3 y2 y1 y0     HY(y, 0)
+ 
+Vertical:
+  0001 y5 y4 x3 x2 x1 x0     V(y, 0+x)
+  0011 y5 y4 x3 x2 x1 x0     V(y, 16+x)
+  0101 y5 y4 x3 x2 x1 x0     V(y, 32+x)
+  0111 y5 y4 x3 x2 x1 x0     V(y, 48+x)
+  1001 y5 y4 x3 x2 x1 x0     VX(y, 0+x)
+  1011 y5 y4 x3 x2 x1 x0     VX(y, 32+x)
+  1101 y5 y4 x3 x2 x1 x0     VY(y, 0+x)
+ 
+However for 'a', V() vectors take all their y bits from a:10, and their x bits from Ra_x, so this becomes:
+ 
+Horizontal:
+  0000 y5 y4 y3 y2 y1 y0     H(y, 0+Ra_x)
+  0010 y5 y4 y3 y2 y1 y0     H(y, 16+Ra_x)
+  0100 y5 y4 y3 y2 y1 y0     H(y, 32+Ra_x)
+  0110 y5 y4 y3 y2 y1 y0     H(y, 48+Ra_x)
+  1000 y5 y4 y3 y2 y1 y0     HX(y, 0+Ra_x)
+  1010 y5 y4 y3 y2 y1 y0     HX(y, 32+Ra_x)
+  1100 y5 y4 y3 y2 y1 y0     HY(y, 0+Ra_x)
+ 
+Vertical:
+  0001 y5 y4 y3 y2 y1 y0     V(y, 0+Ra_x)
+  0011 y5 y4 y3 y2 y1 y0     V(y, 16+Ra_x)
+  0101 y5 y4 y3 y2 y1 y0     V(y, 32+Ra_x)
+  0111 y5 y4 y3 y2 y1 y0     V(y, 48+Ra_x)
+  1001 y5 y4 y3 y2 y1 y0     VX(y, 0+Ra_x)
+  1011 y5 y4 y3 y2 y1 y0     VX(y, 32+Ra_x)
+  1101 y5 y4 y3 y2 y1 y0     VY(y, 0+Ra_x)
 </pre>
 
 ifxx, controls which vector lanes/elements are active.
