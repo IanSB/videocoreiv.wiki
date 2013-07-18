@@ -697,19 +697,19 @@ Operations supported: vld (vector load), vst (vector store), vlookup (vector gat
 
 Memory Instructions variants (48 bit) are:
 <pre>
-v&lt;width&gt;&lt;mop&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
-v&lt;width&gt;&lt;mop&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb) [SETF]
-v&lt;width&gt;&lt;mop&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
-v&lt;width&gt;&lt;mop&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
-v&lt;width&gt;&lt;mop&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
-v&lt;width&gt;&lt;mop&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+v&lt;mop&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
+v&lt;mop&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb) [SETF]
+v&lt;mop&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
+v&lt;mop&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
+v&lt;mop&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+v&lt;mop&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 </pre>
 
 Encoded as:
 <pre>
-1111 00 mop:5 width:2 rs:3 d:10 a:10 z0 111 F:1 rb:6   v&lt;width&gt;&lt;mop&gt; Rd[+rs], Ra[+rs], (rb) [SETF]
-1111 00 mop:5 width:2 rs:3 d:10 a:10 z0 b:10           v&lt;width&gt;&lt;mop&gt; Rd[+rs], Ra[+rs], Rb[+rs]
-1111 00 mop:5 width:2 rs:3 d:10 a:10 z1 P:3 F:1 i:6    v&lt;width&gt;&lt;mop&gt; Rd[+rs], Ra[+rs], #i [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+1111 00 mop:5 width:2 rs:3 d:10 a:10 z0 111 F:1 rb:6   v&lt;mop&gt;&lt;width&gt; Rd[+rs], Ra[+rs], (rb) [SETF]
+1111 00 mop:5 width:2 rs:3 d:10 a:10 z0 b:10           v&lt;mop&gt;&lt;width&gt; Rd[+rs], Ra[+rs], Rb[+rs]
+1111 00 mop:5 width:2 rs:3 d:10 a:10 z1 P:3 F:1 i:6    v&lt;mop&gt;&lt;width&gt; Rd[+rs], Ra[+rs], #i [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 </pre>
 
 Where &lt;width&gt; is B (8), H (16), or L (32), and determines the size of transfers to memory.
@@ -762,12 +762,12 @@ Note that load/store, like all vector operations, always operate on 16 values. S
 #### Vector data operations
 Data Instructions (48 bit) have a 6-bit opcode, and have the following variants:
 <pre>
-v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
-v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb) [SETF]
-v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
-v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
-v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
-v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+v&lt;op&gt;&lt;X&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
+v&lt;op&gt;&lt;X&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb) [SETF]
+v&lt;op&gt;&lt;X&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
+v&lt;op&gt;&lt;X&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
+v&lt;op&gt;&lt;X&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+v&lt;op&gt;&lt;X&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 </pre>
 
 Encoded as:
@@ -932,7 +932,8 @@ Horizontal:
   1000 y5 y4 y3 y2 y1 y0     HX(y, 0)
   1010 y5 y4 y3 y2 y1 y0     HX(y, 32)
   1100 y5 y4 y3 y2 y1 y0     HY(y, 0)
- 
+  111                        -
+
 Vertical:
   0001 y5 y4 x3 x2 x1 x0     V(y, 0+x)
   0011 y5 y4 x3 x2 x1 x0     V(y, 16+x)
@@ -941,8 +942,9 @@ Vertical:
   1001 y5 y4 x3 x2 x1 x0     VX(y, 0+x)
   1011 y5 y4 x3 x2 x1 x0     VX(y, 32+x)
   1101 y5 y4 x3 x2 x1 x0     VY(y, 0+x)
+  111                        -
  
-However for 'a', V() vectors take all their y bits from a:10, and their x bits from Ra_x, so this becomes:
+Vector source A vectors take all their y bits from a:10, and their x bits from Ra_x, so this becomes:
  
 Horizontal:
   0000 y5 y4 y3 y2 y1 y0     H(y, 0+Ra_x)
@@ -952,6 +954,7 @@ Horizontal:
   1000 y5 y4 y3 y2 y1 y0     HX(y, 0+Ra_x)
   1010 y5 y4 y3 y2 y1 y0     HX(y, 32+Ra_x)
   1100 y5 y4 y3 y2 y1 y0     HY(y, 0+Ra_x)
+  111                        -
  
 Vertical:
   0001 y5 y4 y3 y2 y1 y0     V(y, 0+Ra_x)
@@ -961,6 +964,7 @@ Vertical:
   1001 y5 y4 y3 y2 y1 y0     VX(y, 0+Ra_x)
   1011 y5 y4 y3 y2 y1 y0     VX(y, 32+Ra_x)
   1101 y5 y4 y3 y2 y1 y0     VY(y, 0+Ra_x)
+  111                        -
 </pre>
 
 ifxx, controls which vector lanes/elements are active.
