@@ -678,36 +678,33 @@ Other:
 
 ### Vector 48 Bit Instruction Word
 
+The compact instructions have the following changes and restrictions:
 - In a 48 bit instruction vector references are either all horizontal or all vertical.  The direction of the A and B vectors matches the destination D.
 - What would in an 80 bit instruction be the direction bits of A and B are used to choose if a single scalar register <rs> should be added to the location ie vadd H(0,0), H(1,0)+rs, H(2,0)+rs;
 - For D, bit 11 of the instruction decides if <rs> should be added.  eg.  vadd H(0,0)+rs, H(1,0), H(2,0)
 - When B is an immediate value, bits P:3 are used to select a lanes via flag predication.
 - When B is an address from a scalar register value, or an immediate value, bit F:1 is used to update ALU flags.
 
-Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above.
-
-The mnemonic 'u' denotes an unknown value.
-
 #### Memory access
 
+Memory Instructions variants (48 bit) are:
 <pre>
-1111 00 u:2 0 u:7 d:10 u:19 s:3    Vld R_d, (r[s])
-    Load 16 values from address in scalar register rs into the VRF destination R_d
-
-1111 00 u:2 1 u:17 a:10 u:9 s:3    Vst R_a, (r[s])
-    Store 16 values from VRF source R_a into the address in scalar register rs
+v&lt;width&gt;&lt;mop&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
+v&lt;width&gt;&lt;mop&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb) [SETF]
+v&lt;width&gt;&lt;mop&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
+v&lt;width&gt;&lt;mop&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
+v&lt;width&gt;&lt;mop&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+v&lt;width&gt;&lt;mop&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 </pre>
 
-Memory Instructions (48 bit) are:
+Encoded as:
 <pre>
-  v&lt;mop&gt;&lt;memsize&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
-  v&lt;mop&gt;&lt;memsize&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb) [SETF]
-  v&lt;mop&gt;&lt;memsize&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
-  v&lt;mop&gt;&lt;memsize&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
-  v&lt;mop&gt;&lt;memsize&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
-  v&lt;mop&gt;&lt;memsize&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+1111 00 mop:5 width:2 rs:3 d:10 a:10 z0 111 F:1 rb:6   v&lt;width&gt;&lt;mop&gt; Rd[+rs], Ra[+rs], (rb) [SETF]
+1111 00 mop:5 width:2 rs:3 d:10 a:10 z0 b:10           v&lt;width&gt;&lt;mop&gt; Rd[+rs], Ra[+rs], Rb[+rs]
+1111 00 mop:5 width:2 rs:3 d:10 a:10 z1 P:3 F:1 i:6    v&lt;width&gt;&lt;mop&gt; Rd[+rs], Ra[+rs], #i [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 </pre>
-Where &lt;memsize&gt; is B (8), H (16), or L (32), and determines the size of transfers to memory.
+
+Where &lt;width&gt; is B (8), H (16), or L (32), and determines the size of transfers to memory.
 
 Seven types of memory operation &lt;mop&gt; have been determined:
 <pre>
