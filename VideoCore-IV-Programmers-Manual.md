@@ -855,10 +855,10 @@ Format of the first 48 bits is very similar to 48-bit (above). The main differen
 
 #### Vector Memory operations
 <pre>
-v<mop><width> -, A(ya,xa)[+ra], imm16(rb+=rd) [REP] [IFxx] [SETF] 
-v<mop><width> D(yd,xd)[+rd], -, imm16(rb+=ra) [REP] [IFxx] [SETF] 
-v<mop><width> D(yd,xd)[+rd], A(ya,xa)[+ra], B(yb,xb)[+rb] [REP] [IFxx] [SETF]
-v<mop><width> D(yd,xd)[+rd], A(ya,xa)[+ra], #immediate [REP] [IFxx] [SETF]
+v&lt;mop&gt;&lt;width&gt; -, A(ya,xa)[+ra], imm16(rs+=rd) [REP] [IFxx] [SETF] 
+v&lt;mop&gt;&lt;width&gt; D(yd,xd)[+rd], -, imm16(rs+=ra) [REP] [IFxx] [SETF] 
+v&lt;mop&gt;&lt;width&gt; D(yd,xd)[+rd], A(ya,xa)[+ra], B(yb,xb)[+rb] [REP] [IFxx] [SETF]
+v&lt;mop&gt;&lt;width&gt; D(yd,xd)[+rd], A(ya,xa)[+ra], #immediate [REP] [IFxx] [SETF]
 
 In the first two forms, rd or ra is added to the memory address at each repetition.
 (But the instruction doesn't update the original register value).
@@ -866,10 +866,14 @@ In the first two forms, rd or ra is added to the memory address at each repetiti
 
 Encoded as:
 <pre>
-1111 10 mop:5 width:2 r:3 1110 rd:6 a:10 F011 1 rb:6 f_d:6 f_a:6 Ra_x:4 ifxx:3 i:7 ss ss i:2
-1111 10 mop:5 width:2 r:3 d:10 1110 ra:6 F011 1 rb:6 f_d:6 f_a:6 Ra_x:4 ifxx:3 i:7 ss ss i:2
+1111 10 mop:5 width:2 r:3 1110 rd:6 a:10 F011 1 l:7 f_d:6 f_a:6 Ra_x:4 ifxx:3 i:7 rs:4 i:2
+1111 10 mop:5 width:2 r:3 d:10 1110 ra:6 F011 1 l:7 f_d:6 f_a:6 Ra_x:4 ifxx:3 i:7 rs:4 i:2
 1111 10 mop:5 width:2 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 ifxx:3 f_i:7 f_b:6
 1111 10 mop:5 width:2 r:3 d:10 a:10 F 1 l:10 f_d:6 f_a:6 Ra_x:4 ifxx:3 f_i:7 j:6
+
+Where:
+  imm = (i&lt;&lt;7) | l, or (j&lt;&lt;10) | l
+  r:3    encodes the repetition modifier
 </pre>
 
 #### Vector data operations
