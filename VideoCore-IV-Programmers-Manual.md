@@ -677,12 +677,31 @@ Other:
 </pre>
 
 ### Vector 48 Bit Instruction Word
+
+- In a 48 bit instruction vector references are either all horizontal or all vertical.  The direction of the A and B vectors matches the destination D.
+- What would in an 80 bit instruction be the direction bits of A and B are used to choose if a single scalar register <rs> should be added to the location ie vadd H(0,0), H(1,0)+rs, H(2,0)+rs;
+- For D, bit 11 of the instruction decides if <rs> should be added.  eg.  vadd H(0,0)+rs, H(1,0), H(2,0)
+- When B is an immediate value, bits P:3 are used to select a lanes via flag predication.
+- When B is an address from a scalar register value, or an immediate value, bit F:1 is used to update ALU flags.
+
 Note: The mnemonics (a, b, d) denote arguments, and the generic R_(a|b|d) describe their usage. See the description above.
 
 The mnemonic 'u' denotes an unknown value.
 
 #### Memory access
-Seven types of memory access have been detected:
+
+Memory Instructions (48 bit) are:
+<pre>
+  v&lt;mop&gt;&lt;memsize&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
+  v&lt;mop&gt;&lt;memsize&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb) [SETF]
+  v&lt;mop&gt;&lt;memsize&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
+  v&lt;mop&gt;&lt;memsize&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
+  v&lt;mop&gt;&lt;memsize&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+  v&lt;mop&gt;&lt;memsize&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+</pre>
+Where &lt;memsize&gt; is B (8), H (16), or L (32), and determines the size of transfers to memory.
+
+Seven types of memory operation &lt;mop&gt; have been determined:
 <pre>
 Load/Store/Scatter/Gather:
 
@@ -713,6 +732,8 @@ For readacc, the width field behaves differently.
   10  no-op
   11  reads acc saturating to 16 bits
 </pre>
+
+
 <pre>
 1111 00 u:2 0 u:7 d:10 u:19 s:3    Vld R_d, (r[s])
     Load 16 values from address in scalar register rs into the VRF destination R_d
@@ -734,7 +755,19 @@ Note that load/store, like all vector operations, always operate on 16 values. S
     2nd operand is 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 </pre>
 
-The operations are encoded as follows:
+This gives for ALU operations:
+<pre>
+  v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
+  v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb)  [SETF]
+  v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
+  v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
+  v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+  v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+</pre>
+
+Where &lt;width&gt; is H (16) or L (32), and determines the sign extension behaviour of source operands.  ie.  H (16), will sign extend the 16th bit when widening source operands.
+
+The operations &lt;op&gt; are encoded as follows:
 <pre>
 000000    vmov     Move.
 000001    vmask    Make mask.  Rd[i] = (Rb[i]&(1&lt;&lt;i)) ? -1 : 0.
