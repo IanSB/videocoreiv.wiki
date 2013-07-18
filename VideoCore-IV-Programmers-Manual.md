@@ -138,7 +138,7 @@ As the 16 and 32 bit values come from multiple cells, there are limitations on t
 
 The array can be imagined as wrapping, so that P(y, x) should be seen as referring to P(y & 63, x & 63).  This is important when it comes to considering vectors extending beyond the edge of the array (such as H(63,0)).
 
-Another point to note for PX() is that whilst we talk about cell PX(y, 32), strictly speaking it is encoded with x=16, but we write PX(y, 32) for simplifying visualizing the arrangement. 
+Another consideration for PX() is that whilst we talk about cell PX(y, 32), strictly speaking it is encoded with x=16, but we write PX(y, 32) for simplifying visualizing the arrangement. 
 
 #### Vector Registers
 Register addressing modes exist to reference horizontal, or vertical slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities. Note that the vector unit operates on 16 input values, the only difference being the bit width of each value.
