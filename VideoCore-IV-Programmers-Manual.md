@@ -98,6 +98,9 @@ Special purpose 32-bit registers:
   - U user flag.
 - pc or r31 the program counter holding the current execution address.
 
+
+**Note:  In contrast to many processors, only a small subset of instructions update the Condition Code flags.  In particular cmp, cmn, btest, and fcmp set the flags.  In contrast, addcmpb<cc>, ror, lsl, lsr, asr do *not* set the flags.**
+
 The program counter isn't typically accessed directly, due to pipeline restrictions. Direct access using the standard instruction forms will typically raise an illegal instruction exception.  Instead alternate ld/st/lea encodings exist to reference addresses relative to the pc.
 
 Special instruction encodings for ld/st are availible for relative r0, r24, sp and pc addressing.
@@ -155,22 +158,22 @@ VY(y, x)      32-bit Vertical column if int32   [PY(y, x), PY(y+1, x), ..., PY(y
 
 Possible alternate names for registers are:
 <pre>
-  H(y,x),  as HB(y,x), or H8(y,x)
-  HX(y,x), as HH(y,x), or H16(y,x)
-  HY(y,x), as HL(y,x), or H32(y,x)
-  V(y,x),  as VB(y,x), or V8(y,x)
-  VX(y,x), as VH(y,x), or V16(y,x)
-  VY(y,x), as VL(y,x), or V32(y,x)
+H(y,x),  as HB(y,x), or H8(y,x)
+HX(y,x), as HH(y,x), or H16(y,x)
+HY(y,x), as HL(y,x), or H32(y,x)
+V(y,x),  as VB(y,x), or V8(y,x)
+VX(y,x), as VH(y,x), or V16(y,x)
+VY(y,x), as VL(y,x), or V32(y,x)
 </pre>
 Here B means byte (8 bits), H means halfword (16 bits), and L means longword (32 bits).
 
 ##### Vector Register Notation
 When referring to vector registers in instructions we may use the convenience notation D, A, B or Rd, Ra, Rb, or R(yd, xd) etc to refer to a vector register in the Destination, Source A, or Source B position.  eg:
 <pre>
-   vadd D, A, B
-   vadd Rd, Ra, Rb
-   vadd R(yd,xd), R(ya, xa), R(yb, xb)
-   vadd V(yd, xd), H(ya, xa), H(yb, xb)
+vadd D, A, B
+vadd Rd, Ra, Rb
+vadd R(yd,xd), R(ya, xa), R(yb, xb)
+vadd V(yd, xd), H(ya, xa), H(yb, xb)
 </pre>
 #### Replicating Alias
 <pre>
@@ -182,8 +185,8 @@ Likewise H(y,x)+0x1000, the vector is read as:
 </pre>
 This replicating alias applies to 16 and 32 bit quantities as well.  It provides and efficient mechanism for loading all active lanes with the same value.  The lower order 12 bits of of the vector position still contribute a valid offset, eg:
 <pre>
-  mov r0, ( (1&lt;&lt;12) | (2&lt;&lt;6) | (1&lt;&lt;0) )
-  vmov HX(0,0), HX(0, 16)+r0
+mov r0, ( (1&lt;&lt;12) | (2&lt;&lt;6) | (1&lt;&lt;0) )
+vmov HX(0,0), HX(0, 16)+r0
 </pre>
 results in HX(0,0) = [ PX(2,17), PX(2,17), ..., PX(2,17) ]
 
@@ -213,7 +216,7 @@ The exception is the scalar48 instructions which can be thought of as a little e
 
     scalar48  1 0,  5 4 3 2
 
-### Common Instruction Encodings
+### Instruction Encodings
 #### Condition Codes
 Condition codes _&lt;cc&gt;_ for conditional instruction execution are encoded as a 4-bit field:
 <pre>
@@ -236,6 +239,7 @@ Bits    Comment     Meaning        Name
 1110    Simple      Always 
 1111    Simple      Never          f
 </pre>
+
 #### Arithmetic and Logical Operations
 Arithmetic and logical operations _&lt;op&gt;_ are encoded as a 4 or 5 bit field.  When encoded as a 4 bit field substitute the least significant bit with zero - this will give access to half the instructions: mov, add, mul, and so forth.
 
@@ -369,66 +373,67 @@ Arithmetic and Logical Operations:
 ### Scalar 32 Bit Instruction Word
 Branch conditionally on the comparison of two registers or a register and immediate:
 <pre>
-1000 cccc 0000 dddd 01ss ssoo oooo oooo    b&lt;cc&gt; rd, rs, $+o*2                if (rd &lt;cc&gt; rs) branch
-1000 cccc 0000 dddd 11uu uuuu oooo oooo    b&lt;cc&gt; rd, #u, $+o*2                if (rd &lt;cc&gt; i) branch
+1000 cccc 0000 dddd 01ss ssoo oooo oooo    b&lt;cc&gt; rd, rs, $+o*2             if (rd &lt;cc&gt; rs) branch
+1000 cccc 0000 dddd 11uu uuuu oooo oooo    b&lt;cc&gt; rd, #u, $+o*2             if (rd &lt;cc&gt; i) branch
 </pre>
 
 Add a increment then branch conditionally based on a comparison:
 <pre>
-1000 cccc aaaa dddd 00ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, ra, rs, $+o*2      rd += ra; if (rd &lt;cc&gt; rs) branch
-1000 cccc iiii dddd 01ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, #i, rs, $+o*2      rd += i;  if (rd &lt;cc&gt; rs) branch
-1000 cccc aaaa dddd 10uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, ra, #u, $+o*2      rd += ra; if (rd &lt;cc&gt; u) branch
-1000 cccc iiii dddd 11uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, #i, #u, $+o*2      rd += i;  if (rd &lt;cc&gt; u) branch
+1000 cccc aaaa dddd 00ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, ra, rs, $+o*2   rd += ra; if (rd &lt;cc&gt; rs) branch
+1000 cccc iiii dddd 01ss ssoo oooo oooo    addcmpb&lt;cc&gt; rd, #i, rs, $+o*2   rd += i;  if (rd &lt;cc&gt; rs) branch
+1000 cccc aaaa dddd 10uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, ra, #u, $+o*2   rd += ra; if (rd &lt;cc&gt; u) branch
+1000 cccc iiii dddd 11uu uuuu oooo oooo    addcmpb&lt;cc&gt; rd, #i, #u, $+o*2   rd += i;  if (rd &lt;cc&gt; u) branch
 </pre>
 
 Long conditional branch and branch and link:
 <pre>
-1001 cccc 0ooo oooo oooo oooo oooo oooo    b&lt;cc&gt; $+o*2                        if (&lt;cc&gt;) branch to target.
-1001 oooo 1ooo oooo oooo oooo oooo oooo    bl $+o*2                           Save pc to lr and branch to target.
+1001 cccc 0ooo oooo oooo oooo oooo oooo    b&lt;cc&gt; $+o*2                     if (&lt;cc&gt;) branch to target.
+1001 oooo 1ooo oooo oooo oooo oooo oooo    bl $+o*2                        Save pc to lr and branch to target.
 </pre>
 
 Memory access:
 <pre>
 # Conditional with indexed
-1010 0000 ww0 d:5 a:5 c:4 00 b:5           ld&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) rd = *(ra+rb*width)
-1010 0000 ww1 d:5 a:5 c:4 00 b:5           st&lt;w&gt;&lt;cc&gt; rd, (ra, rb)       if (&lt;cc&gt;) *(ra+rb*width) = d
+1010 0000 ww0 d:5 a:5 c:4 00 b:5           ld&lt;w&gt;&lt;cc&gt; rd, (ra, rb)          if (&lt;cc&gt;) rd = *(ra+rb*width)
+1010 0000 ww1 d:5 a:5 c:4 00 b:5           st&lt;w&gt;&lt;cc&gt; rd, (ra, rb)          if (&lt;cc&gt;) *(ra+rb*width) = d
 
 # Conditional with 5 bit displacement
-1010 0000 ww0 d:5 a:5 c:4 10 u:5           ld&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc&gt;) rd = *(ra+u)
-1010 0000 ww1 d:5 a:5 c:4 10 u:5           st&lt;w&gt;&lt;cc&gt; rd, u(ra)          if (&lt;cc&gt;) *(ra+u) = d
+1010 0000 ww0 d:5 a:5 c:4 10 u:5           ld&lt;w&gt;&lt;cc&gt; rd, u(ra)             if (&lt;cc&gt;) rd = *(ra+u)
+1010 0000 ww1 d:5 a:5 c:4 10 u:5           st&lt;w&gt;&lt;cc&gt; rd, u(ra)             if (&lt;cc&gt;) *(ra+u) = d
 
 # Conditional with pre decrement
-1010 0100 ww0 d:5 a:5 c:4 00 0 0000        ld&lt;w&gt;&lt;cc&gt; rd, --(ra)         if (&lt;cc&gt;) rd = *--ra
-1010 0100 ww1 d:5 a:5 c:4 00 0 0000        st&lt;w&gt;&lt;cc&gt; rd, --(ra)         if (&lt;cc&gt;) *--ra = rd
+1010 0100 ww0 d:5 a:5 c:4 00 0 0000        ld&lt;w&gt;&lt;cc&gt; rd, --(ra)            if (&lt;cc&gt;) rd = *--ra
+1010 0100 ww1 d:5 a:5 c:4 00 0 0000        st&lt;w&gt;&lt;cc&gt; rd, --(ra)            if (&lt;cc&gt;) *--ra = rd
 
 # Conditional with post increment
-1010 0101 ww0 d:5 a:5 c:4 00 0 0000        ld&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc&gt;) rd = *ra++
-1010 0101 ww1 d:5 a:5 c:4 00 0 0000        st&lt;w&gt;&lt;cc&gt; rd, (ra)++         if (&lt;cc&gt;) *ra++ = rd
+1010 0101 ww0 d:5 a:5 c:4 00 0 0000        ld&lt;w&gt;&lt;cc&gt; rd, (ra)++            if (&lt;cc&gt;) rd = *ra++
+1010 0101 ww1 d:5 a:5 c:4 00 0 0000        st&lt;w&gt;&lt;cc&gt; rd, (ra)++            if (&lt;cc&gt;) *ra++ = rd
 
 # 12 bit displacement
-1010 001o ww0 d:5 a:5 o:11                 ld&lt;w&gt; rd, o(ra)              rd = *(ra+o)
-1010 001o ww1 d:5 a:5 o:11                 st&lt;w&gt; rd, o(ra)              *(ra+o) = rd
+1010 001o ww0 d:5 a:5 o:11                 ld&lt;w&gt; rd, o(ra)                 rd = *(ra+o)
+1010 001o ww1 d:5 a:5 o:11                 st&lt;w&gt; rd, o(ra)                 *(ra+o) = rd
 
 # 16 bit displacement
-1010 1000 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(r24)             rd = *(r24+o)
-1010 1000 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(r24)             *(r24+o) = rd
-1010 1001 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(sp)              rd = *(sp+o)
-1010 1001 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(sp)              *(sp+o) = rd
-1010 1010 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(pc)              rd = *(pc+o)
-1010 1010 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(pc)              *(pc+o) = rd
-1010 1011 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(r0)              rd = *(r0+o)
-1010 1011 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(r0)              *(r0+o) = rd
+1010 1000 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(r24)                rd = *(r24+o)
+1010 1000 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(r24)                *(r24+o) = rd
+1010 1001 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(sp)                 rd = *(sp+o)
+1010 1001 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(sp)                 *(sp+o) = rd
+1010 1010 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(pc)                 rd = *(pc+o)
+1010 1010 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(pc)                 *(pc+o) = rd
+1010 1011 ww 0 d:5 o:16                    ld&lt;w&gt; rd, o(r0)                 rd = *(r0+o)
+1010 1011 ww 1 d:5 o:16                    st&lt;w&gt; rd, o(r0)                 *(r0+o) = rd
 </pre>
 
 Conditional Arithmetic and Logical Operations:
 <pre>
-1100 00 op:5 d:5 a:5 c:4 00 b:5            &lt;op&gt;&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) rd = rd op ra
-1100 00 op:5 d:5 a:5 c:4 10 u:5            &lt;op&gt;&lt;cc&gt; rd, ra, #u                  if (&lt;cc&gt;) rd = ra op u
+1100 00 op:5 d:5 a:5 c:4 00 b:5            &lt;op&gt;&lt;cc&gt; rd, ra, rb             if (&lt;cc&gt;) rd = rd op ra
+1100 00 op:5 d:5 a:5 c:4 10 u:5            &lt;op&gt;&lt;cc&gt; rd, ra, #u             if (&lt;cc&gt;) rd = ra op u
 
 Where:
   op is an operation is according to 5 bit operation table (see 16 bit instructions):
     mov, cmn, add, bic, mul, eor, sub, and, not, ror, cmp, rsub, btst, or, bmask, max,
-    bset, min, bclr, addscale2, bchg, addscale4, addscale8, addscale16, signext, neg, lsr, count, shl, bitrev, asr, abs
+    bset, min, bclr, addscale2, bchg, addscale4, addscale8, addscale16, 
+    signext, neg, lsr, count, shl, bitrev, asr, abs
 
   unary operations ignore ra, ie '&lt;op&gt;&lt;cc&gt; rd, ra, rb' behaves as 'if (&lt;cc&gt;) rd = &lt;op&gt;(rb)'
 
@@ -438,46 +443,46 @@ Where:
 
 Conditional Multiply Instructions:
 <pre>
-1100 0100 000 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.ss rd, ra, rb               if (&lt;cc&gt;) rd = (ra * rb) >> 32
-1100 0100 000 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.ss rd, ra, #i               if (&lt;cc&gt;) rd = (ra * i) >> 32
-1100 0100 001 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.su rd, ra, rb               if (&lt;cc&gt;) rd = (ra * rb) >> 32
-1100 0100 001 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.su rd, ra, #i               if (&lt;cc&gt;) rd = (ra * i) >> 32
-1100 0100 010 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.us rd, ra, rb               if (&lt;cc&gt;) rd = (ra * rb) >> 32
-1100 0100 010 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.us rd, ra, #i               if (&lt;cc&gt;) rd = (ra * i) >> 32
-1100 0100 011 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.uu rd, ra, rb               if (&lt;cc&gt;) rd = (ra * rb) >> 32
-1100 0100 011 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.uu rd, ra, #i               if (&lt;cc&gt;) rd = (ra * i) >> 32
+1100 0100 000 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.ss rd, ra, rb            if (&lt;cc&gt;) rd = (ra * rb) >> 32
+1100 0100 000 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.ss rd, ra, #i            if (&lt;cc&gt;) rd = (ra * i) >> 32
+1100 0100 001 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.su rd, ra, rb            if (&lt;cc&gt;) rd = (ra * rb) >> 32
+1100 0100 001 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.su rd, ra, #i            if (&lt;cc&gt;) rd = (ra * i) >> 32
+1100 0100 010 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.us rd, ra, rb            if (&lt;cc&gt;) rd = (ra * rb) >> 32
+1100 0100 010 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.us rd, ra, #i            if (&lt;cc&gt;) rd = (ra * i) >> 32
+1100 0100 011 d:5 a:5 c:4 00 b:5           mulhd&lt;cc&gt;.uu rd, ra, rb            if (&lt;cc&gt;) rd = (ra * rb) >> 32
+1100 0100 011 d:5 a:5 c:4 1 i:6            mulhd&lt;cc&gt;.uu rd, ra, #i            if (&lt;cc&gt;) rd = (ra * i) >> 32
 </pre>
 
 Conditional Division Instructions:
 <pre>
-1100 0100 100 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.ss rd, ra, rb                 if (&lt;cc&gt;) rd = ra / rb
-1100 0100 100 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.ss rd, ra, #i                 if (&lt;cc&gt;) rd = ra / i
-1100 0100 101 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.su rd, ra, rb                 if (&lt;cc&gt;) rd = ra / rb
-1100 0100 101 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.su rd, ra, #i                 if (&lt;cc&gt;) rd = ra / i
-1100 0100 110 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.us rd, ra, rb                 if (&lt;cc&gt;) rd = ra / rb
-1100 0100 110 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.us rd, ra, #i                 if (&lt;cc&gt;) rd = ra / i
-1100 0100 111 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.uu rd, ra, rb                 if (&lt;cc&gt;) rd = ra / rb
-1100 0100 111 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.uu rd, ra, #i                 if (&lt;cc&gt;) rd = ra / i
+1100 0100 100 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.ss rd, ra, rb              if (&lt;cc&gt;) rd = ra / rb
+1100 0100 100 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.ss rd, ra, #i              if (&lt;cc&gt;) rd = ra / i
+1100 0100 101 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.su rd, ra, rb              if (&lt;cc&gt;) rd = ra / rb
+1100 0100 101 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.su rd, ra, #i              if (&lt;cc&gt;) rd = ra / i
+1100 0100 110 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.us rd, ra, rb              if (&lt;cc&gt;) rd = ra / rb
+1100 0100 110 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.us rd, ra, #i              if (&lt;cc&gt;) rd = ra / i
+1100 0100 111 d:5 a:5 c:4 00 b:5           div&lt;cc&gt;.uu rd, ra, rb              if (&lt;cc&gt;) rd = ra / rb
+1100 0100 111 d:5 a:5 c:4 1 i:6            div&lt;cc&gt;.uu rd, ra, #i              if (&lt;cc&gt;) rd = ra / i
 </pre>
 
 Additional Conditional Arithmetic and Logical Operations
 <pre>
-1100 0101 000 d:5 a:5 c:4 00 b:5           adds&lt;cc&gt; rd, ra, rb                   if (&lt;cc&gt;) rd = saturate32(ra+rb)
-1100 0101 000 d:5 a:5 c:4 1 i:6            adds&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) rd = saturate32(ra+i)
-1100 0101 001 d:5 a:5 c:4 00 b:5           subs&lt;cc&gt; rd, ra, rb                   if (&lt;cc&gt;) rd = saturate32(ra-rb)
-1100 0101 001 d:5 a:5 c:4 1 i:6            subs&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) rd = saturate32(ra-i)
-1100 0101 010 d:5 a:5 c:4 00 b:5           shls&lt;cc&gt; rd, ra, rb                   if (&lt;cc&gt;) rd = saturate32(ra &lt;&lt; rb)
-1100 0101 010 d:5 a:5 c:4 1 i:6            shls&lt;cc&gt; rd, ra, #i                   if (&lt;cc&gt;) rd = saturate32(ra &lt;&lt; i)
-1100 0101 011 d:5 a:5 c:4 00 b:5           clamp16&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) rd = saturate16(rb)
-1100 0101 011 d:5 a:5 c:4 1 i:6            clamp16&lt;cc&gt; rd, ra, #i                if (&lt;cc&gt;) rd = saturate16(i)
-1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale&lt;cc&gt; rd, ra, rb shl x+5       if (&lt;cc&gt;) rd = ra + (rb &lt;&lt; (x+5))
-1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale&lt;cc&gt; rd, ra, #i shl x+5       if (&lt;cc&gt;) rd = ra + (i &lt;&lt; (x+5))
-1100 0110 000 d:5 a:5 c:4 00 b:5           count&lt;cc&gt; rd, ra, rb                  if (&lt;cc&gt;) rd = count(rb)
-1100 0110 000 d:5 a:5 c:4 1 i:6            count&lt;cc&gt; rd, ra, #i                  if (&lt;cc&gt;) rd = count(i)
-1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb shl x         if (&lt;cc&gt;) rd = ra - (rb &lt;&lt; x))
-1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i shl x         if (&lt;cc&gt;) rd = ra - (i &lt;&lt; x))
-1100 0111 000 d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb shl 8         if (&lt;cc&gt;) rd = ra - (rb &lt;&lt; 8)
-1100 0111 000 d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i shl 8         if (&lt;cc&gt;) rd = ra - (i &lt;&lt; 8)
+1100 0101 000 d:5 a:5 c:4 00 b:5           adds&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) rd = saturate32(ra+rb)
+1100 0101 000 d:5 a:5 c:4 1 i:6            adds&lt;cc&gt; rd, ra, #i                if (&lt;cc&gt;) rd = saturate32(ra+i)
+1100 0101 001 d:5 a:5 c:4 00 b:5           subs&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) rd = saturate32(ra-rb)
+1100 0101 001 d:5 a:5 c:4 1 i:6            subs&lt;cc&gt; rd, ra, #i                if (&lt;cc&gt;) rd = saturate32(ra-i)
+1100 0101 010 d:5 a:5 c:4 00 b:5           shls&lt;cc&gt; rd, ra, rb                if (&lt;cc&gt;) rd = saturate32(ra &lt;&lt; rb)
+1100 0101 010 d:5 a:5 c:4 1 i:6            shls&lt;cc&gt; rd, ra, #i                if (&lt;cc&gt;) rd = saturate32(ra &lt;&lt; i)
+1100 0101 011 d:5 a:5 c:4 00 b:5           clamp16&lt;cc&gt; rd, ra, rb             if (&lt;cc&gt;) rd = saturate16(rb)
+1100 0101 011 d:5 a:5 c:4 1 i:6            clamp16&lt;cc&gt; rd, ra, #i             if (&lt;cc&gt;) rd = saturate16(i)
+1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale&lt;cc&gt; rd, ra, rb shl x+5    if (&lt;cc&gt;) rd = ra + (rb &lt;&lt; (x+5))
+1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale&lt;cc&gt; rd, ra, #i shl x+5    if (&lt;cc&gt;) rd = ra + (i &lt;&lt; (x+5))
+1100 0110 000 d:5 a:5 c:4 00 b:5           count&lt;cc&gt; rd, ra, rb               if (&lt;cc&gt;) rd = count(rb)
+1100 0110 000 d:5 a:5 c:4 1 i:6            count&lt;cc&gt; rd, ra, #i               if (&lt;cc&gt;) rd = count(i)
+1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb shl x      if (&lt;cc&gt;) rd = ra - (rb &lt;&lt; x))
+1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i shl x      if (&lt;cc&gt;) rd = ra - (i &lt;&lt; x))
+1100 0111 000 d:5 a:5 c:4 00 b:5           subscale&lt;cc&gt; rd, ra, rb shl 8      if (&lt;cc&gt;) rd = ra - (rb &lt;&lt; 8)
+1100 0111 000 d:5 a:5 c:4 1 i:6            subscale&lt;cc&gt; rd, ra, #i shl 8      if (&lt;cc&gt;) rd = ra - (i &lt;&lt; 8)
 
 Where:
   saturate16(x) = min(0x7fff, max(-0x8000, x))
@@ -533,11 +538,11 @@ Memory access:
 <pre>
 1110 0101 000 d:5 o:32                     lea rd, o(pc)                      rd = pc + o
 
-1110 0110 ww 0 d:5 s:5 o:27                ld&lt;w&gt;  rd, o(rs)                  Load from address rs+o to rd+o
-1110 0110 ww 1 d:5 s:5 o:27                st&lt;w&gt;  rd, o(rs)                  Store from rd to address rs+o
+1110 0110 ww 0 d:5 s:5 o:27                ld&lt;w&gt;  rd, o(rs)                   Load from address rs+o to rd+o
+1110 0110 ww 1 d:5 s:5 o:27                st&lt;w&gt;  rd, o(rs)                   Store from rd to address rs+o
 
-1110 0111 ww 0 d:5 11111 o:27              ld&lt;w&gt;  rd, o(pc)                  Load pc relative.
-1110 0111 ww 1 d:5 11111 o:27              st&lt;w&gt;  rd, o(pc)                  Store pc relative.
+1110 0111 ww 0 d:5 11111 o:27              ld&lt;w&gt;  rd, o(pc)                   Load pc relative.
+1110 0111 ww 1 d:5 11111 o:27              st&lt;w&gt;  rd, o(pc)                   Store pc relative.
 
 </pre>
 Arithmetic and Logical operations with 32 bit immediate:
@@ -866,10 +871,10 @@ In the first two forms, rd or ra is added to the memory address at each repetiti
 
 Encoded as:
 <pre>
-1111 10 mop:5 width:2 r:3 1110 rd:6 a:10 F011 1 l:7 f_d:6 f_a:6 Ra_x:4 ifxx:3 i:7 rs:4 i:2
-1111 10 mop:5 width:2 r:3 d:10 1110 ra:6 F011 1 l:7 f_d:6 f_a:6 Ra_x:4 ifxx:3 i:7 rs:4 i:2
-1111 10 mop:5 width:2 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 ifxx:3 f_i:7 f_b:6
-1111 10 mop:5 width:2 r:3 d:10 a:10 F 1 l:10 f_d:6 f_a:6 Ra_x:4 ifxx:3 f_i:7 j:6
+1111 10 mop:5 width:2 r:3 1110 rd:6 a:10 F011 1 l:7 f_d:6 f_a:6 Ra_x:4 P:3 i:7 rs:4 i:2
+1111 10 mop:5 width:2 r:3 d:10 1110 ra:6 F011 1 l:7 f_d:6 f_a:6 Ra_x:4 P:3 i:7 rs:4 i:2
+1111 10 mop:5 width:2 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 P:3 f_i:7 f_b:6
+1111 10 mop:5 width:2 r:3 d:10 a:10 F 1 l:10 f_d:6 f_a:6 Ra_x:4 P:3 f_i:7 j:6
 
 Where:
   imm = (i&lt;&lt;7) | l, or (j&lt;&lt;10) | l
@@ -890,15 +895,15 @@ v&lt;op&gt;&lt;X&gt; D, A, #imm [REP] [SETF] [IFxx] [SRU|ACC]
 </pre>
 Encoded as:
 <pre>
-1111 11 X v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 ifxx:3 f_i:7 f_b:6
-1111 11 X v:6 r:3 d:10 a:10 F 1 k:10 f_d:6 f_a:6 Ra_x:4 ifxx:3 f_i:7 j:6
+1111 11 X v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 P:3 f_i:7 f_b:6
+1111 11 X v:6 r:3 d:10 a:10 F 1 k:10 f_d:6 f_a:6 Ra_x:4 P:3 f_i:7 j:6
 
 Where:
   imm = (j&lt;&lt;10) | k
   r:3    encodes the repetition modifier
   X:1    encodes between 16 and 32 bit 
   f_i:7  encodes the SRU or ACC settings.
-  ifxx:3 encodes lane predication.
+  P:3    encodes lane predication.
 </pre>
 
 Repetition r:3 is encoded:
@@ -978,7 +983,7 @@ Vertical:
   111                        -
 </pre>
 
-ifxx, controls which vector lanes/elements are active.
+P:3, controls which vector lanes/elements are active.
 <pre>
 2:0      Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 </pre>
