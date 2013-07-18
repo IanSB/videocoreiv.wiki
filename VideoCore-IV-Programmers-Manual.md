@@ -110,29 +110,52 @@ Special instruction encodings for ld/st are availible for relative r0, r24, sp a
 
 ### Vector Register Configuration
 
-The vector register file P(y,x) is a 2d array of 64x64 8 bit values.  Register addressing modes exist to reference horizontal, or vertical slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities - where 16 and 32 bit quantities are formed by combining multiple 8 bit values of the underlying 64x64 byte array.
+The vector register file P(y,x) is a 2d array of 64x64 8 bit integer cells or elements.  Register addressing modes exist to reference horizontal, or vertical slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities - where 16 and 32 bit quantities are formed by combining multiple 8 bit values of the underlying 64x64 byte array.  Note that the vector unit always operates on exactly 16 input values, the only difference being the bit width of each value.
+
+The name P(y, x) denotes a single 8-bit cell at coordinates (y, x).  Sometimes we write this as *VRF[x+y*64]*
+
 <pre>
-Vector Register File:
+Vector Register File (as byte cells):
     P(0,0)  P(0,1) ... P(0,63)
     P(1,0)  P(1,1) ... P(1,63)
     ...     ...        ...
     P(63,0) P(63,1)... P(63,63)
 </pre>
-#### Vector Registers
-* H(y,x),  a horizontal register of 16x  8 bit quantities [P(y,x),  P(y,x+1),  ..., P(y,x+15)].
-* HX(y,x), a horizontal register of 16x 16 bit quantities [PX(y,x), PX(y,x+1), ..., PX(y,x+15)].
-* HY(y,x), a horizontal register of 16x 32 bit quantities [PY(y,x), PY(y,x+1), ..., PY(y,x+15)].
-* V(y,x),  a vertical register of 16x 8 bit quantities    [P(y,x),  P(y+1,x),  ..., P(y+15,x)].
-* VX(y,x), a vertical register of 16x 16 bit quantities   [PX(y,x), PX(y+1,x), ..., PX(y+15,x)].
-* VY(y,x), a vertical register of 16x 32 bit quantities   [PY(y,x), PY(y+1,x), ..., PY(y+15,x)].
 
+Cells / Elements:
+<pre>
+P(y, x)       8-bit cell                P(y, x)
+PX(y, x)      16-bit cell               P(y, x) | (P(y, x+16)&lt;&lt;8)
+PY(y, x)      32-bit cell               P(y, x) | (P(y, x+16)&lt;&lt;8) | (P(y, x+32)&lt;&lt;16) | (P(y, x+48)&lt;&lt;24)
+</pre>
+
+#### Vector Registers
+<pre>
+H(y, x)       Horizontal row of int8            [P(y, x), P(y, x+1), ..., P(y, x+15)]
+V(y, x)       Vertical column int8              [P(y, x), P(y+1, x), ..., P(y+15, x)]
+
+HX(y, x)      16-bit Horizontal row of int16    [PX(y, x), PX(y, x+1), ..., PX(y, x+15)]
+VX(y, x)      16-bit Vertical column of int16   [PX(y, x), PX(y+1, x), ..., PX(y+15, x)]
+
+HY(y, x)      32-bit Horizontal row of int32    [PY(y, x), PY(y, x+1), ..., PY(y, x+15)]
+VY(y, x)      32-bit Vertical column if int32   [PY(y, x), PY(y+1, x), ..., PY(y+15, x)]
+</pre>
+Notes:
+- Byte order is little-endian, meaning that for PX(y, x), P(y, x) holds the least-significant byte and P(y, x+16) holds the most-significant.
+- For bit values &gt; 8, the bytes of the word/halfword are always separated by 16 horizontal cells, regardless of if the access is horizontal or vertical. For instance:
+<pre>
+PY(1, 0)  =  P(1, 0) | (P(1, 16)&lt;&lt;8) | (P(1, 32)&lt;&lt;16) | (P(y, 48)&lt;&lt;24)
+PY(1, 1)  =  P(1, 1) | (P(1, 17)&lt;&lt;8) | (P(1, 33)&lt;&lt;16) | (P(y, 49)&lt;&lt;24)
+The first bytes of HY(1, 0) and VY(1, 0) are the same.
+</pre>
 #### Replicating Alias
+<pre>
 When performing a read access to V(y,x)+0x1000, the vector to be read as:
     [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y+1,x), ..., P(y+15,x)];
 
 Likewise H(y,x)+0x1000, the vector is read as:
     [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y,x+1), ..., P(y, x+15)].
-
+</pre>
 This replicating alias applies to 16 and 32 bit quantities as well.  It provides and efficient mechanism for loading all active lanes with the same value.  The lower order 12 bits of of the vector position still contribute a valid offset, eg:
 <pre>
   mov r0, ( (1&lt;&lt;12) | (2&lt;&lt;6) | (1&lt;&lt;0) )
@@ -500,42 +523,6 @@ Arithmetic and Logical operations with 32 bit immediate:
 A note about endian order: The VideoCore's vector unit, like the scalar unit, is little-endian; however, it organizes instructions in 16-bit halfword chunks. This applies to both 48-bit and 80-bit instructions. i.e., for vector instructions, the byte order is:
 <pre>
 I[1], I[0], I[3], I[2], I[5], I[4] {, I[7], I[6], I[9], I[8]}
-</pre>
-
-### Vector Register File (VRF)
-As stated above, the Vector Register File (VRF) is a 64x64 matrix of 8-bit integer "cells". These cells can be accessed in a variety of different ways:
-- Horizontal rows or vertical columns
-- 8, 16, or 32-bit values
-- Note that the vector unit always operates on exactly 16 input values, the only difference being the bit width of each value.
-
-The mnemonic "P(y, x)" denotes a single 8-bit cell at coordinates (y, x).  Sometimes we write this as *VRF[x+y*64]*
-
-Cells / Elements:
-<pre>
-P(y, x)       8-bit cell                P(y, x)
-PX(y, x)      16-bit cell               [P(y, x)]+[P(y, x+16)&lt;&lt;8]
-PY(y, x)      32-bit cell               [P(y, x)]+[P(y, x+16)&lt;&lt;8]+[P(y, x+32)&lt;&lt;16]+[P(y, x+48)&lt;&lt;24]
-</pre>
-
-Vectors:
-<pre>
-H(y, x)       Horizontal row            P(y, x); P(y, x+1); ...; P(y, x+15)
-V(y, x)       Vertical column           P(y, x); P(y+1, x); ...; P(y+15, x)
-
-HX(y, x)      16-bit Horizontal row     PX(y, x); PX(y, x+1); ...; PX(y, x+15)
-VX(y, x)      16-bit Vertical column    PX(y, x); PX(y+1, x); ...; PX(y+15, x)
-
-HY(y, x)      32-bit Horizontal row     PY(y, x); PY(y, x+1); ...; PY(y, x+15)
-VY(y, x)      32-bit Vertical column    PY(y, x); PY(y+1, x); ...; PY(y+15, x)
-</pre>
-
-Notes:
-- Byte order is little-endian, meaning that for PX(y, x), P(y, x) stores the least-significant byte and P(y, x+16) stores the most-significant.
-- For bit values &gt; 8, the bytes of the word/halfword are always separated by 16 horizontal cells, regardless of if the access is horizontal or vertical. For instance:
-<pre>
-PY(1, 0)      [P(1, 0)]+[P(1, 16)&lt;&lt;8]+[P(1, 32)&lt;&lt;16]+[P(y, 48)&lt;&lt;24]
-PY(1, 1)      [P(1, 1)]+[P(1, 17)&lt;&lt;8]+[P(1, 33)&lt;&lt;16]+[P(y, 49)&lt;&lt;24]
-The first bytes of HY(1, 0) and VY(1, 0) are the same.
 </pre>
 
 ### Argument format
