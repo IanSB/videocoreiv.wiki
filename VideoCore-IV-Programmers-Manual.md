@@ -826,14 +826,14 @@ Vector data operations:
 
 The mnemonic 'r' describes a 3-bit argument indicating the number of times to repeat the instruction; the flags for each argument describe how the x/y coordinates are incremented each iteration.
 <pre>
-000      Do not repeat
-001      Repeat 2x
-010      Repeat 4x
-011      Repeat 8x
-100      Repeat 16x
-101      Repeat 32x
-110      Repeat 64x
-111      Repeat count comes from scalar register r0 ("REP r0").
+000                 Do not repeat
+001      REP2       Repeat 2x
+010      REP4       Repeat 4x
+011      REP8       Repeat 8x
+100      REP16      Repeat 16x
+101      REP32      Repeat 32x
+110      REP64      Repeat 64x
+111      REP r0     Repeat count comes from scalar register r0.
 </pre>
 
 Each argument, in addition to the 10 bits described above, has an additional 6 bits which are flags describing additional options for the argument (repeat/increment, scalar, offset, etc.) The mnemonics (f_d, f_a, f_b) denote the flags for each argument. The usage of each bit is as follows:
@@ -877,14 +877,14 @@ Clearing accumulator (can be combined with other operations)
    CLRA                                Clear accumulator on initially entering instruction.
  
 Accumulation/Decumulation:
-   UACC    (ENA|WBA)                   Accumulate with unsigned value. 
-   UDEC    (ENA|WBA|SUB)               Decumulate with unsigned value.
-   SACC    (ENA|SIGN|WBA)              Accumulate with signed value.
-   SDEC    (ENA|SIGN|WBA|SUB)          Decumulate with unsigned value.
-   UACCH   (ENA|HIGH|WBA)              Accumulate with unsigned value to high word of accumulator.
-   UDECH   (ENA|HIGH|WBA|SUB)          Decumulate with unsigned value to high word of accumulator.
-   SACCH   (ENA|HIGH|SIGN|WBA)         Accumulate with signed value to high word of accumulator.
-   SDECH   (ENA|HIGH|SIGN|WBA|SUB)     Decumulate with signed value to high word of accumulator.
+   UACC    (ENA|WBA)                  Accumulate with unsigned value. 
+   UDEC    (ENA|WBA|SUB)              Decumulate with unsigned value.
+   SACC    (ENA|SIGN|WBA)             Accumulate with signed value.
+   SDEC    (ENA|SIGN|WBA|SUB)         Decumulate with unsigned value.
+   UACCH   (ENA|HIGH|WBA)             Accumulate with unsigned value to high word of accumulator.
+   UDECH   (ENA|HIGH|WBA|SUB)         Decumulate with unsigned value to high word of accumulator.
+   SACCH   (ENA|HIGH|SIGN|WBA)        Accumulate with signed value to high word of accumulator.
+   SDECH   (ENA|HIGH|SIGN|WBA|SUB)    Decumulate with signed value to high word of accumulator.
  
 Add/Sub Accumulator to result value (without accumulator update):
    UADD    (ENA)                     D'[i] = ACC[i]+unsigned(D[i]).
@@ -898,10 +898,10 @@ Add/Sub Accumulator to result value (without accumulator update):
 
 The parts of the names are:
   U, S  Unsigned, Signed value
-  ACC   Accumulate:       ie ACC[i] += unsigned(D[i]), or ACC[i] += signed(D[i])), D'[i] = ACC[i]
-  DEC   Decumulate:       ie ACC[i] -= unsigned(D[i]), or ACC[i] -= signed(D[i])), D'[i] = ACC[i]
-  ADD   Add accumulator:  ie D'[i] = ACC[i] + un/signed(D[i]), ACC[i] unchanged
-  SUB   Sub accumulator:  ie D'[i] = ACC[i] - un/signed(D[i]), ACC[i] unchanged
+  ACC   Accumulate:                  ACC[i] += unsigned(D[i]), or ACC[i] += signed(D[i])), D'[i] = ACC[i]
+  DEC   Decumulate:                  ACC[i] -= unsigned(D[i]), or ACC[i] -= signed(D[i])), D'[i] = ACC[i]
+  ADD   Add accumulator:             D'[i] = ACC[i] + un/signed(D[i]), ACC[i] unchanged
+  SUB   Sub accumulator:             D'[i] = ACC[i] - un/signed(D[i]), ACC[i] unchanged
   H     Use high 32 bits of accumulator.
 </pre>
 
@@ -927,8 +927,8 @@ All calculations occur on signed quantities except SUMU.  The functions (max) ap
 
 examples:
 <pre>
-  vmov -, H(0,0) IMIN r0       ; r0 = i, 0&lt;=i&lt;=15, where H(0+i, 0) &lt;= H(0+j, 0) forall 0&lt;=j&lt;=15
-  vmov H(1,0), H(0,0), SUMS r1 ; r1 = H(0,0)+H(1,0)+...+H(15,0)
+  vmov -, H(0,0) IMIN r0       ; r0 = i, 0&lt;=i&lt;=15, where P(0, 0+i) &lt;= P(0, 0+j) forall 0&lt;=j&lt;=15
+  vmov H(1,0), H(0,0), SUMS r1 ; r1 = P(0,0)+P(1,0)+...+P(15,0)
 </pre>
 
 ## Interrupts
