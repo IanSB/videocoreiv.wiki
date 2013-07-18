@@ -164,8 +164,14 @@ Possible alternate names for registers are:
 </pre>
 Here B means byte (8 bits), H means halfword (16 bits), and L means longword (32 bits).
 
-When referring to vector registers in instructions we generally use the convenience notation D, A, B or Rd, Ra, Rb to refer to a vector register in the Destination, Source A, or Source B position.
-
+##### Vector Register Notation
+When referring to vector registers in instructions we may use the convenience notation D, A, B or Rd, Ra, Rb, or R(yd, xd) etc to refer to a vector register in the Destination, Source A, or Source B position.  eg:
+<pre>
+   vadd D, A, B
+   vadd Rd, Ra, Rb
+   vadd R(yd,xd), R(ya, xa), R(yb, xb)
+   vadd V(yd, xd), H(ya, xa), H(yb, xb)
+</pre>
 #### Replicating Alias
 <pre>
 When performing a read access to V(y,x)+0x1000, the vector to be read as:
