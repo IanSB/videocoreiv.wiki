@@ -111,9 +111,6 @@ Special instruction encodings for ld/st are availible for relative r0, r24, sp a
 ### Vector Register Configuration
 
 The vector register file P(y,x) is a 2d array of 64x64 8 bit integer cells or elements.  Register addressing modes exist to reference horizontal, or vertical slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities - where 16 and 32 bit quantities are formed by combining multiple 8 bit values of the underlying 64x64 byte array.  Note that the vector unit always operates on exactly 16 input values, the only difference being the bit width of each value.
-
-The name P(y, x) denotes a single 8-bit cell at coordinates (y, x).  Sometimes we write this as *VRF[x+y*64]*
-
 <pre>
 Vector Register File (as byte cells):
     P(0,0)  P(0,1) ... P(0,63)
@@ -123,10 +120,13 @@ Vector Register File (as byte cells):
 </pre>
 
 Cells / Elements:
+The name P(y, x) denotes a single 8-bit cell at coordinates (y, x). Sometimes we write this as VRF[x+y*64]
+The name PX(y, x) denotes a 16-bit value at coordinates (y, x).  It is composed of two 8-bit cells.
+The name PY(y, x) denotes a 32-bit value at coordinates (y, x).  It is composed of four 8-bit cells.
 <pre>
-P(y, x)       8-bit cell                P(y, x)
-PX(y, x)      16-bit cell               P(y, x) | (P(y, x+16)&lt;&lt;8)
-PY(y, x)      32-bit cell               P(y, x) | (P(y, x+16)&lt;&lt;8) | (P(y, x+32)&lt;&lt;16) | (P(y, x+48)&lt;&lt;24)
+P(y, x)       8-bit cell                value = P(y, x)
+PX(y, x)      16-bit cell               value = P(y, x) | (P(y, x+16)&lt;&lt;8)
+PY(y, x)      32-bit cell               value = P(y, x) | (P(y, x+16)&lt;&lt;8) | (P(y, x+32)&lt;&lt;16) | (P(y, x+48)&lt;&lt;24)
 </pre>
 
 #### Vector Registers
