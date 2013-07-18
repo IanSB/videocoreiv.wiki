@@ -772,12 +772,12 @@ v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate  [SETF] [IFZ|I
 
 Encoded as:
 <pre>
-1111 01 X vop:6 rs:3 d:10 a:10 z0 111 F rb:6   v&lt;width&gt;&lt;op&gt; Rd[+rs], Ra[+rs], (rb) [SETF]
-1111 01 X vop:6 rs:3 d:10 a:10 z0 b:10         v&lt;width&gt;&lt;op&gt; Rd[+rs], Ra[+rs], Rb[+rs]
-1111 01 X vop:6 rs:3 d:10 a:10 z1 P:3 F:1 i:6  v&lt;width&gt;&lt;op&gt; Rd[+rs], Ra[+rs], #i [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+1111 01 X vop:6 rs:3 d:10 a:10 z0 111 F rb:6   v&lt;op&gt;&lt;X&gt; Rd[+rs], Ra[+rs], (rb) [SETF]
+1111 01 X vop:6 rs:3 d:10 a:10 z0 b:10         v&lt;op&gt;&lt;X&gt; Rd[+rs], Ra[+rs], Rb[+rs]
+1111 01 X vop:6 rs:3 d:10 a:10 z1 P:3 F:1 i:6  v&lt;op&gt;&lt;X&gt; Rd[+rs], Ra[+rs], #i [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 </pre>
 
-Where &lt;width&gt; is H (16) or L (32), and determines the sign extension behaviour of source operands.  ie.  H (16), will sign extend the 16th bit when widening source operands.
+Where &lt;X&gt; is H (16) or L (32), and determines the sign extension behaviour of source operands.  ie.  H (16), will sign extend the 16th bit when widening source operands.
 
 i as a 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 
@@ -879,10 +879,18 @@ v&lt;op&gt;&lt;X&gt; D, A, #imm [REP] [SETF] [IFxx] [SRU|ACC]
 </pre>
 Encoded as:
 <pre>
-1111 11 X v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 Cond:3 f_i:7 f_b:6
-1111 11 X v:6 r:3 d:10 a:10 F 1 k:10 f_d:6 f_a:6 Ra_x:4 Cond:3 f_i:7 j:6
+1111 11 X v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 ifxx:3 f_i:7 f_b:6
+1111 11 X v:6 r:3 d:10 a:10 F 1 k:10 f_d:6 f_a:6 Ra_x:4 ifxx:3 f_i:7 j:6
+
+Where:
+  imm = (j&lt;&lt;10) | k
+  r:3    encodes the repetition modifier
+  X:1    encodes between 16 and 32 bit 
+  f_i:7  encodes the SRU or ACC settings.
+  ifxx:3 encodes lane predication.
 </pre>
-The mnemonic 'r' describes a 3-bit argument indicating the number of times to repeat the instruction; the flags for each argument describe how the x/y coordinates are incremented each iteration.
+
+Repetition is encoded:
 <pre>
 000                 Do not repeat
 001      REP2       Repeat 2x
@@ -908,7 +916,7 @@ Ra_X, provides additional bits for the position of the Ra vector, allowing it to
 3:0      Low order bits for xa in Ra(ya, xa).
 </pre>
 
-Cond, controls which vector lanes/elements are active.
+ifxx, controls which vector lanes/elements are active.
 <pre>
 2:0      Conditionally enable vector elements: ALL, NONE, IFZ, IFNZ, IFN, IFNN, IFC, IFNC
 </pre>
