@@ -537,12 +537,9 @@ Arithmetic and Logical operations with 32 bit immediate:
 1110 10 p:5 d:5 u:32                       &lt;op&gt; rd, #u                        rd = rd op u
 1110 11 s:5 d:5 u:32                       add rd, rs, #u                     rd = rs + u
 </pre>
+Reminder: the scalar48 instructions are best thought of as a little endian 16 bit word, followed by a little endian 32 bit word.  This is in contrast to all other instruction encodings which are best thought of as a series of little endian 16 bit words.
 
 ## Vector Instructions
-A note about endian order: The VideoCore's vector unit, like the scalar unit, is little-endian; however, it organizes instructions in 16-bit halfword chunks. This applies to both 48-bit and 80-bit instructions. i.e., for vector instructions, the byte order is:
-<pre>
-I[1], I[0], I[3], I[2], I[5], I[4] {, I[7], I[6], I[9], I[8]}
-</pre>
 
 ### Argument format
 Vector instruction arguments are normally 10 bits long. The first 4 bits describe the nature of the argument as well as the 2 high order bits of X coordinate; the last 6 bits give the exact Y coordinate (row) in the case of horizontal vectors, or the 2 bits of high order Y coordinate and 4 bits of low order X coordinate (column) in the case of vertical vectors:
