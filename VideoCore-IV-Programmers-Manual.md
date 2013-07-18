@@ -692,7 +692,7 @@ The limitations on the 48 bit instructions are:
 - Scalar Register Update (SRU) is not possible,
 - Vector coordinates are limited.
 
-#### Memory access
+#### Vector Memory operations
 Operations supported: vld (vector load), vst (vector store), vlookup (vector gather), vindexwrite (vector gather), vreadlut, vwritelut.
 
 Memory Instructions variants (48 bit) are:
@@ -763,7 +763,7 @@ Note that load/store, like all vector operations, always operate on 16 values. S
 Data Instructions (48 bit) have a 6-bit opcode, and have the following variants:
 <pre>
 v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
-v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb)  [SETF]
+v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb) [SETF]
 v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
 v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
 v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
@@ -852,7 +852,7 @@ The operations &lt;op&gt; are encoded as follows:
 ### Vector 80 Bit Instruction Word
 Format of the first 48 bits is very similar to 48-bit (above). The main difference is that there are flags for repeating an instruction a specified number of times, and additional vector addressing modes.
 
-Memory access:
+#### Vector Memory operations
 <pre>
 1111 10 u:2 0 u:2 W:2 r:3 d:10 u:15 k:7 f_d:6 u t:3 u:17 s:3 j:2
     Vld R_d, (r[s] {+ #(j&lt;&lt;7 | k) {+= r[t]}}) {REP r}
@@ -865,18 +865,23 @@ Memory access:
     If the instruction is repeated, the value in scalar register rt is added to the destination address on each repetition.
 </pre>
 
-Vector data operations:
+#### Vector data operations
 6-bit opcode is denoted by 'v'. Same opcodes as 48-bit (see above).
 <pre>
-1111 11 u v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 Cond:3 f_i:7 f_b:6
-    V&lt;op&gt; R_d, R_a, R_b {REP r}
-    2nd operand is vector register
+v&lt;op&gt;&lt;X&gt; D, A, B    [REP] [SETF] [IFxx] [SRU|ACC]
+v&lt;op&gt;&lt;X&gt; D, A, #imm [REP] [SETF] [IFxx] [SRU|ACC]
 
-1111 11 u v:6 r:3 d:10 a:10 F 1 k:10 f_d:6 f_a:6 f_i:14 j:6
-    V&lt;op&gt; R_d, R_a, #(j&lt;&lt;10 | k) {REP r}
-    2nd operand is 16-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
+  REP  = ( REP2 | REP4 | REP8 | REP16 | REP32 | REP64 | REP r0)
+  IFxx = ( IFZ | IFNZ | IFN | IFNN | IFC | IFNC )
+  SRU  = ( SUMU | SUMS | IMIN | IMAX | MAX) ( r0 | r1 | ... | r7 )
+  ACC  = [CLRA] ( UACC | UDEC | SACC | SDEC | UACCH | UDECH | SACCH | SDECH 
+                | UADD | USUB | SADD | SSUB | UADDH | USUBH | SADDH | SSUBH )
 </pre>
-
+Encoded as:
+<pre>
+1111 11 X v:6 r:3 d:10 a:10 F 0 b:10 f_d:6 f_a:6 Ra_x:4 Cond:3 f_i:7 f_b:6
+1111 11 X v:6 r:3 d:10 a:10 F 1 k:10 f_d:6 f_a:6 Ra_x:4 Cond:3 f_i:7 j:6
+</pre>
 The mnemonic 'r' describes a 3-bit argument indicating the number of times to repeat the instruction; the flags for each argument describe how the x/y coordinates are incremented each iteration.
 <pre>
 000                 Do not repeat
