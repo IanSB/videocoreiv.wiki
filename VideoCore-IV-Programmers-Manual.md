@@ -164,6 +164,8 @@ Possible alternate names for registers are:
 </pre>
 Here B means byte (8 bits), H means halfword (16 bits), and L means longword (32 bits).
 
+When referring to vector registers in instructions we generally use the convenience notation D, A, B or Rd, Ra, Rb to refer to a vector register in the Destination, Source A, or Source B position.
+
 #### Replicating Alias
 <pre>
 When performing a read access to V(y,x)+0x1000, the vector to be read as:
@@ -678,14 +680,14 @@ Other:
 
 ### Vector 48 Bit Instruction Word
 
-The compact instructions have the following changes and restrictions:
-- In a 48 bit instruction vector references are either all horizontal or all vertical.  The direction of the A and B vectors matches the destination D.
-- What would in an 80 bit instruction be the direction bits of A and B are used to choose if a single scalar register <rs> should be added to the location ie vadd H(0,0), H(1,0)+rs, H(2,0)+rs;
-- For D, bit 11 of the instruction decides if <rs> should be added.  eg.  vadd H(0,0)+rs, H(1,0), H(2,0)
-- When B is an immediate value, bits P:3 are used to select a lanes via flag predication.
-- When B is an address from a scalar register value, or an immediate value, bit F:1 is used to update ALU flags.
+The limitations on the 48 bit instructions are:
+- vector references are either all horizontal or all vertical, ie the direction of the A and B vectors matches the destination D.
+- Accumulation (ACC) is not possible, 
+- Scalar Register Update (SRU) is not possible,
+- Vector coordinates are limited.
 
 #### Memory access
+Operations supported: vld (vector load), vst (vector store), vlookup (vector gather), vindexwrite (vector gather), vreadlut, vwritelut.
 
 Memory Instructions variants (48 bit) are:
 <pre>
@@ -705,6 +707,10 @@ Encoded as:
 </pre>
 
 Where &lt;width&gt; is B (8), H (16), or L (32), and determines the size of transfers to memory.
+- What would in an 80 bit instruction be the direction bits of A and B are used to choose if a single scalar register <rs> should be added to the location ie vadd H(0,0), H(1,0)+rs, H(2,0)+rs;
+- For D, bit 11 of the instruction decides if <rs> should be added.  eg.  vadd H(0,0)+rs, H(1,0), H(2,0)
+- When B is an immediate value, bits P:3 are used to select a lanes via flag predication.
+- When B is an address from a scalar register value, or an immediate value, bit F:1 is used to update ALU flags.
 
 Seven types of memory operation &lt;mop&gt; have been determined:
 <pre>
@@ -741,28 +747,26 @@ For readacc, the width field behaves differently.
 Note that load/store, like all vector operations, always operate on 16 values. So loading 32-bit values will load 64 bytes from memory at once.
 
 #### Vector data operations
-6-bit opcode is denoted by 'v'. See operations list below.
+Data Instructions (48 bit) have a 6-bit opcode, and have the following variants:
 <pre>
-1111 01 u v:6 u:3 d:10 a:10 F 0 b:10
-    V&lt;op&gt; R_d, R_a, R_b
-    2nd operand is vector register
-
-1111 01 u v:6 u:3 d:10 a:10 F 1 u:4 i:6
-    V&lt;op&gt; R_d, R_a, #i
-    2nd operand is 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
+v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
+v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb)  [SETF]
+v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
+v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
+v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 </pre>
 
-This gives for ALU operations:
+Encoded as:
 <pre>
-  v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
-  v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], (rb)  [SETF]
-  v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], H(yb,xb)[+rs] 
-  v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], H(yb,xb)[+rs]
-  v&lt;op&gt;&lt;width&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
-  v&lt;op&gt;&lt;width&gt; V(yd,xd)[+rs], V(ya,xa)[+rs], #immediate  [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
+1111 01 X vop:6 rs:3 d:10 a:10 z0 111 F rb:6   v&lt;width&gt;&lt;op&gt; Rd[+rs], Ra[+rs], (rb) [SETF]
+1111 01 X vop:6 rs:3 d:10 a:10 z0 b:10         v&lt;width&gt;&lt;op&gt; Rd[+rs], Ra[+rs], Rb[+rs]
+1111 01 X vop:6 rs:3 d:10 a:10 z1 P:3 F:1 i:6  v&lt;width&gt;&lt;op&gt; Rd[+rs], Ra[+rs], #i [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 </pre>
 
 Where &lt;width&gt; is H (16) or L (32), and determines the sign extension behaviour of source operands.  ie.  H (16), will sign extend the 16th bit when widening source operands.
+
+i as a 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 
 The operations &lt;op&gt; are encoded as follows:
 <pre>
