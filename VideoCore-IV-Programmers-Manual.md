@@ -110,7 +110,7 @@ Special instruction encodings for ld/st are availible for relative r0, r24, sp a
 
 ### Vector Register Configuration
 
-The vector register file P(y,x) is a 2d array of 64x64 8 bit values.  Register addressing modes exist to reference horizontal, vertical, (and neighbourhood?) slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities - where 16 and 32 bit quantities are formed by combining multiple 8 bit values of the underlying 64x64 byte array.
+The vector register file P(y,x) is a 2d array of 64x64 8 bit values.  Register addressing modes exist to reference horizontal, or vertical slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities - where 16 and 32 bit quantities are formed by combining multiple 8 bit values of the underlying 64x64 byte array.
 <pre>
 Vector Register File:
     P(0,0)  P(0,1) ... P(0,63)
@@ -119,17 +119,19 @@ Vector Register File:
     P(63,0) P(63,1)... P(63,63)
 </pre>
 #### Vector Registers
-* H(y,x), a horizontal register of 16x 8 bit quantities located at (y,x) in the Vector Register File.
-* HX(y,x), a horizontal register of 16x 16 bit quantities located at (y,x) in the Vector Register File.
-* HY(y,x), a horizontal register of 16x 32 bit quantities located at (y,x) in the Vector Register File.
-* V(y,x), a vertical register of 16x 8 bit quantities located at (y,x) in the Vector Register File.
-* VX(y,x), a vertical register of 16x 16 bit quantities located at (y,x) in the Vector Register File.
-* VY(y,x), a vertical register of 16x 32 bit quantities located at (y,x) in the Vector Register File.
+* H(y,x),  a horizontal register of 16x  8 bit quantities [P(y,x),  P(y,x+1),  ..., P(y,x+15)].
+* HX(y,x), a horizontal register of 16x 16 bit quantities [PX(y,x), PX(y,x+1), ..., PX(y,x+15)].
+* HY(y,x), a horizontal register of 16x 32 bit quantities [PY(y,x), PY(y,x+1), ..., PY(y,x+15)].
+* V(y,x),  a vertical register of 16x 8 bit quantities    [P(y,x),  P(y+1,x),  ..., P(y+15,x)].
+* VX(y,x), a vertical register of 16x 16 bit quantities   [PX(y,x), PX(y+1,x), ..., PX(y+15,x)].
+* VY(y,x), a vertical register of 16x 32 bit quantities   [PY(y,x), PY(y+1,x), ..., PY(y+15,x)].
 
 #### Replicating Alias
-When performing a read access to V(y,x)+0x1000, the vector to be read as [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y+1,x), ..., P(y+15,x)];
+When performing a read access to V(y,x)+0x1000, the vector to be read as:
+    [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y+1,x), ..., P(y+15,x)];
 
-Likewise H(y,x)+0x1000, the vector is read as [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y,x+1), ..., P(y, x+15)].
+Likewise H(y,x)+0x1000, the vector is read as:
+    [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y,x+1), ..., P(y, x+15)].
 
 This replicating alias applies to 16 and 32 bit quantities as well.  It provides and efficient mechanism for loading all active lanes with the same value.  The lower order 12 bits of of the vector position still contribute a valid offset, eg:
 <pre>
