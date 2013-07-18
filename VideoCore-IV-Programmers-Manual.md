@@ -690,6 +690,14 @@ The mnemonic 'u' denotes an unknown value.
 
 #### Memory access
 
+<pre>
+1111 00 u:2 0 u:7 d:10 u:19 s:3    Vld R_d, (r[s])
+    Load 16 values from address in scalar register rs into the VRF destination R_d
+
+1111 00 u:2 1 u:17 a:10 u:9 s:3    Vst R_a, (r[s])
+    Store 16 values from VRF source R_a into the address in scalar register rs
+</pre>
+
 Memory Instructions (48 bit) are:
 <pre>
   v&lt;mop&gt;&lt;memsize&gt; H(yd,xd)[+rs], H(ya,xa)[+rs], (rb) [SETF] 
@@ -733,14 +741,6 @@ For readacc, the width field behaves differently.
   11  reads acc saturating to 16 bits
 </pre>
 
-
-<pre>
-1111 00 u:2 0 u:7 d:10 u:19 s:3    Vld R_d, (r[s])
-    Load 16 values from address in scalar register rs into the VRF destination R_d
-
-1111 00 u:2 1 u:17 a:10 u:9 s:3    Vst R_a, (r[s])
-    Store 16 values from VRF source R_a into the address in scalar register rs
-</pre>
 Note that load/store, like all vector operations, always operate on 16 values. So loading 32-bit values will load 64 bytes from memory at once.
 
 #### Vector data operations
