@@ -125,7 +125,7 @@ To support 16 and 32 bit quantities, the underlying 8-bit cells can be combined:
 - The name P(y, x) denotes a single 8-bit cell at coordinates (y, x).
 - The name PX(y, x) denotes a 16-bit value at coordinates (y, x).  It is composed of two 8-bit cells.
 - The name PY(y, x) denotes a 32-bit value at coordinates (y, x).  It is composed of four 8-bit cells.
-These values are mapped (in a strided little endian manner) as follows:
+These values are mapped (in a 16-byte strided little endian manner) as follows:
 <pre>
 P(y, x)  is an 8-bit cell with value: P(y, x)
 PX(y, x) is a 16-bit cell with value: P(y, x) | (P(y, x+16)&lt;&lt;8)
@@ -151,15 +151,6 @@ VX(y, x)      16-bit Vertical column of int16   [PX(y, x), PX(y+1, x), ..., PX(y
 
 HY(y, x)      32-bit Horizontal row of int32    [PY(y, x), PY(y, x+1), ..., PY(y, x+15)]
 VY(y, x)      32-bit Vertical column if int32   [PY(y, x), PY(y+1, x), ..., PY(y+15, x)]
-</pre>
-Notes:
-- Byte order is little-endian, meaning that for PX(y, x), P(y, x) holds the least-significant byte and P(y, x+16) holds the most-significant.
-- For bit values &gt; 8, the bytes of the word/halfword are always separated by 16 horizontal cells, regardless of if the access is horizontal or vertical. For instance:
-
-<pre>
-PY(1, 0)  =  P(1, 0) | (P(1, 16)&lt;&lt;8) | (P(1, 32)&lt;&lt;16) | (P(y, 48)&lt;&lt;24)
-PY(1, 1)  =  P(1, 1) | (P(1, 17)&lt;&lt;8) | (P(1, 33)&lt;&lt;16) | (P(y, 49)&lt;&lt;24)
-The first bytes of HY(1, 0) and VY(1, 0) are the same.
 </pre>
 
 Possible alternate names for registers are:
