@@ -34,6 +34,7 @@ Contributors:
 3. Not all instructions have been tested at this stage.
 4. Mnemonics have been aligned vaguely with ARM, AVR given the expected audience (Raspberry Pi users).  They are subject to change.
 5. Vector instructions are a work in progress, and all information is very preliminary (even moreso than the rest of this document).
+6. A good cross reference of instructions semantics is Mathias's emulation work at https://github.com/mgottschlag/vctools/blob/master/vcdb/_instructions.yaml and related files.
 
 ## Programmer's Model
 
