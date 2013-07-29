@@ -308,15 +308,15 @@ The width of memory operations _&lt;w&gt;_ is encoded as follows:
 
 ### Scalar 16 Bit Instruction Word
 <pre>
-0000 0000 0000 0000    halt                Halt/Breakpoint
+0000 0000 0000 0000    bkpt                Halt/Breakpoint
 
 0000 0000 0000 0001    nop                 No operation
 
-0000 0000 0000 0010    wait                (provisional)
+0000 0000 0000 0010    sleep               (provisional)
 0000 0000 0000 0011    user                (provisional) Enter user mode.
 
-0000 0000 0000 0100    enable              Enable interrupts
-0000 0000 0000 0101    disable             Disable interrupts
+0000 0000 0000 0100    ei                  Enable interrupts
+0000 0000 0000 0101    di                  Disable interrupts
 
 0000 0000 0000 0110    cbclr               Clear vector column base ie SR[5:4] = 0
 0000 0000 0000 0111    cbinc               Increment vector column base ie SR[5:4]++
