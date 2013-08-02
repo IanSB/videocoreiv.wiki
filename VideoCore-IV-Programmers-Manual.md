@@ -202,7 +202,7 @@ Instructions are encoded in 16, 32, 48 or 80 bits.  The basic pattern is:
 1111 1xxx xxxx xxxx y:32 z:32    vector80   
 1111 0xxx xxxx xxxx y:32         vector48
 1110 xxxx xxxx xxxx y:32         scalar48
-10xx xxxx xxxx xxxx y:16         scalar32
+1x0x xxxx xxxx xxxx y:16         scalar32
 0xxx xxxx xxxx xxxx              scalar16
 </pre>
 
