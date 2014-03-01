@@ -140,14 +140,14 @@ This gives us an OTP storage of 128 words[32 bit] or 512 bytes.
 ### Registers:
 <table>
   <tr><th>Register</th><th>Name</th><th>Comments</th></tr>
-    <tr><td>0x0</td><td></td><td></td></tr>
-    <tr><td>0x4</td><td></td><td></td></tr>
-    <tr><td>0x8</td><td></td><td></td></tr>
-    <tr><td>0xc</td><td></td><td></td></tr>
-    <tr><td>0x10</td><td></td><td></td></tr>
-    <tr><td>0x14</td><td></td><td></td></tr>
-    <tr><td>0x18</td><td></td><td></td></tr>
-    <tr><td>0x1c</td><td></td><td></td></tr>
-    <tr><td>0x20</td><td></td><td></td></tr>
-    <tr><td>0x24</td><td></td><td></td></tr>
+    <tr><td>0x0</td><td>OTP_BOOTMODE_REG</td><td></td></tr>
+    <tr><td>0x4</td><td>OTP_CONFIG_REG</td><td></td></tr>
+    <tr><td>0x8</td><td>OTP_CTRL_LO_REG</td><td></td></tr>
+    <tr><td>0xc</td><td>OTP_CTRL_HI_REG</td><td></td></tr>
+    <tr><td>0x10</td><td>OTP_STATUS_REG</td><td></td></tr>
+    <tr><td>0x14</td><td>OTP_BITSEL_REG</td><td></td></tr>
+    <tr><td>0x18</td><td>OTP_DATA_REG</td><td></td></tr>
+    <tr><td>0x1c</td><td>OTP_ADDR_REG</td><td></td></tr>
+    <tr><td>0x20</td><td>OTP_WRITE_DATA_READ_REG</td><td></td></tr>
+    <tr><td>0x24</td><td>OTP_INIT_STATUS_REG</td><td></td></tr>
 </table>
