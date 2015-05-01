@@ -50,6 +50,7 @@ register database, git commit c4f8bc6ce1f96314887ea1686e2c6f4f79ec59bb. *Do not 
 <tr><td>0x7e804000</td><td>0x1000</td><td><a href="#wiki-region_38">BSC1</a></td><td>BSC1</td></tr>
 <tr><td>0x7e805000</td><td>0x1000</td><td><a href="#wiki-region_39">BSC2</a></td><td>BSC2</td></tr>
 <tr><td>0x7e980000</td><td>0x1000</td><td><a href="#wiki-region_40">USB</a></td><td>USB</td></tr>
+<tr><td>0x7ec00000</td><td>0x1000</td><td>V3D</td><td>V3D</td></tr>
 <tr><td>0x7ee00000</td><td>0x1000</td><td><a href="#wiki-region_41">SDCO</a></td><td>SDRAM Controller</td></tr>
 <tr><td>0x7ee01000</td><td>0x1000</td><td><a href="#wiki-region_42">L2CC</a></td><td>Level 2 Cache Controller</td></tr>
 <tr><td>0x7ee02000</td><td>0x1000</td><td><a href="#wiki-region_43">L1CC</a></td><td>Level 1 Cache Controller</td></tr>
