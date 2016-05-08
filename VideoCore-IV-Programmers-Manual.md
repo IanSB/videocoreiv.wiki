@@ -1073,10 +1073,24 @@ The interrupt vector table contains 128 4-byte entries which contain the address
 Interrupt numbers:
 <pre>
 0-31: processor internal exceptions
-    1: unaligned memory access or non-existent memory
-    2: division through zero
-	3: illegal instruction
-	4: privilege violation
+    0: zero
+    1: misaligned memory access
+    2: division by zero
+    3: undefined instruction
+    4: forbidden instruction
+    5: illegal memory
+    6: bus error
+    7: floating point
+    8: isp
+    9: dummy
+    10: icache
+    11: vec core
+    12: bad l2 alias
+    13: breakpoint
+    14: unknown
+    ....
+    31: unknown
+
 32-63: software triggered interrupts (swi instruction)
 64-127: external hardware interrupts
     0x4c-0x4d: multicore sync
