@@ -80,7 +80,7 @@ General purpose 32-bit registers:
 
 Extended 32-bit registers:
 - r16, r17, ..., r24 are available for integer, logical and floating point operations in a range of instructions.
-- r24 is typically used to refer to the base of the data section.
+- gp or r24 the global pointer is typically used to refer to the base of the data section.
 
 Special purpose 32-bit registers:
 - sp or r25 the stack pointer.
