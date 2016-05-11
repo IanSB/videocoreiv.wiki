@@ -303,8 +303,9 @@ The width of memory operations _&lt;w&gt;_ is encoded as follows:
   ww is 00 for ld/st for u32 operations.
   ww as 01 for ldh/sth for u16 operations.
   ww as 10 for ldb/stb for u8 operations.
-  ww as 11 for ldhs for s16 load operation.
+  ww as 11 for ldsh/ldsb for s16/s8 load operation.
 </pre>
+**NOTE:** What would apparently decode as the nonsensical ```stsh``` is infact ```ldsb``` (load 8 bit signed).
 
 ### Scalar 16 Bit Instruction Word
 <pre>
