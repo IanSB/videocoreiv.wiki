@@ -538,6 +538,11 @@ Where:
 ### Scalar 48 Bit Instruction Word
 Memory access:
 <pre>
+1110 0000 0000 0000 u:32                   j u                                Jump to target.
+1110 0001 0000 0000 o:32                   b $+o                              Branch to target.
+1110 0010 0000 0000 u:32                   jl u                               Save pc to lr and jump to target.
+1110 0011 0000 0000 o:32                   bl $+o                             Save pc to lr and branch to target.
+
 1110 0101 000 d:5 o:32                     lea rd, o(pc)                      rd = pc + o
 
 1110 0110 ww 0 d:5 s:5 o:27                ld&lt;w&gt;  rd, o(rs)                   Load from address rs+o to rd+o
