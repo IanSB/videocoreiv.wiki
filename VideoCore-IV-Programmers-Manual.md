@@ -2,20 +2,26 @@
 ```
 Disclaimer:
 
-This is a independent documentation project based on a combination of static analysis and trial and error on
-real hardware.  This work is 100% independent from and not sanctioned by or connected with Broadcom or its agents.
+This is a independent documentation project based on a combination of static
+analysis and trial and error on real hardware.  This work is 100% independent
+from and not sanctioned by or connected with Broadcom or its agents.
 No Broadcom documents or materials were used beyond those publically available.
 
-This work was undertaken and the information provided for non commercial use on the expectation that hobbyists of
-all ages will find the details useful for understanding and working with their Raspberry Pi hardware.
+This work was undertaken and the information provided for non commercial use on
+the expectation that hobbyists of all ages will find the details useful for
+understanding and working with their Raspberry Pi hardware.
 
-The hope is that Broadcom will be flattered by the interest in the device and understand the benefits of opening up
-understanding to a larger audience of potential customers and developers.
+The hope is that Broadcom will be flattered by the interest in the device and
+understand the benefits of opening up understanding to a larger audience of
+potential customers and developers.
 
-Broadcom should be commended with making their SoC available for a project as exciting as the Raspberry Pi.
+Broadcom should be commended with making their SoC available for a project as
+exciting as the Raspberry Pi.
 
-No copyrighted materials are contained in this repository.  Diagrams from patents have been included here
-but they are believed to not be covered by copyright - see:
+No copyrighted materials are contained in this repository.  Diagrams from patents
+have been included here but they are believed to not be covered by copyright.
+
+See:
 http://en.wikipedia.org/wiki/Copyright_on_the_content_of_patents_and_in_the_context_of_patent_prosecution).
 ```
 Contributors:
@@ -141,19 +147,18 @@ Vector Register File (as byte cells):
 ```
 
 To support 16 and 32 bit quantities, the underlying 8-bit cells can be combined:
-- The name P(y, x) denotes a single 8-bit cell at coordinates (y, x).
-- The name PX(y, x) denotes a 16-bit value at coordinates (y, x).  It is composed of two 8-bit cells.
-- The name PY(y, x) denotes a 32-bit value at coordinates (y, x).  It is composed of four 8-bit cells.
+- The name `P(y,x)` denotes a single 8-bit cell at coordinates (y,x).
+- The name `PX(y,x)` denotes a 16-bit value at coordinates (y,x).  It is composed of two 8-bit cells.
+- The name `PY(y,x)` denotes a 32-bit value at coordinates (y,x).  It is composed of four 8-bit cells.
 These values are mapped (in a 16-byte strided little endian manner) as follows:
-```
-P(y, x)  is an 8-bit cell with value: P(y, x)
-PX(y, x) is a 16-bit cell with value: P(y, x) | (P(y, x+16)<<8)
-PY(y, x) is a 32-bit cell with value: P(y, x) | (P(y, x+16)<<8) | (P(y, x+32)<<16) | (P(y, x+48)<<24)
-```
+
+`P(y,x)` is an 8-bit cell with value: `P(y,x)`
+`PX(y,x)` is a 16-bit cell with value: `P(y,x) | (P(y,x+16)<<8)`
+`PY(y,x)` is a 32-bit cell with value: `P(y,x) | (P(y,x+16)<<8) | (P(y,x+32)<<16) | (P(y,x+48)<<24)`
 
 As the 16 and 32 bit values come from multiple cells, there are limitations on their horizontal positions: 
-- PX(y,x) is limited to 0 <= x <= 15, or 32 <= x <= 63 
-- PY(y,x) is limited to 0 <= x <= 15
+- `PX(y,x)` is limited to 0 <= x <= 15, or 32 <= x <= 63 
+- `PY(y,x)` is limited to 0 <= x <= 15
 
 The array can be imagined as wrapping, so that P(y, x) should be seen as referring to P(y & 63, x & 63).  This is important when it comes to considering vectors extending beyond the edge of the array (such as H(63,0)).
 
@@ -162,14 +167,14 @@ Another consideration for PX() is that whilst we talk about cell PX(y, 32), stri
 #### Vector Registers
 Register addressing modes exist to reference horizontal, or vertical slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities. Note that the vector unit operates on 16 input values, the only difference being the bit width of each value.
 ```
-H(y, x)       Horizontal row of int8            [P(y, x), P(y, x+1), ..., P(y, x+15)]
-V(y, x)       Vertical column int8              [P(y, x), P(y+1, x), ..., P(y+15, x)]
+H(y,x)   Horizontal row of int8           [P(y,x), P(y,x+1), ..., P(y,x+15)]
+V(y,x)   Vertical column int8             [P(y,x), P(y+1,x), ..., P(y+15,x)]
 
-HX(y, x)      16-bit Horizontal row of int16    [PX(y, x), PX(y, x+1), ..., PX(y, x+15)]
-VX(y, x)      16-bit Vertical column of int16   [PX(y, x), PX(y+1, x), ..., PX(y+15, x)]
+HX(y,x)  16-bit Horizontal row of int16   [PX(y,x), PX(y,x+1), ..., PX(y,x+15)]
+VX(y,x)  16-bit Vertical column of int16  [PX(y,x), PX(y+1,x), ..., PX(y+15,x)]
 
-HY(y, x)      32-bit Horizontal row of int32    [PY(y, x), PY(y, x+1), ..., PY(y, x+15)]
-VY(y, x)      32-bit Vertical column if int32   [PY(y, x), PY(y+1, x), ..., PY(y+15, x)]
+HY(y,x)  32-bit Horizontal row of int32   [PY(y,x), PY(y,x+1), ..., PY(y, x+15)]
+VY(y,x)  32-bit Vertical column if int32  [PY(y,x), PY(y+1,x), ..., PY(y+15,x)]
 ```
 
 Possible alternate names for registers are:
@@ -194,10 +199,10 @@ vadd V(yd, xd), H(ya, xa), H(yb, xb)
 #### Replicating Alias
 ```
 When performing a read access to V(y,x)+0x1000, the vector to be read as:
-    [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y+1,x), ..., P(y+15,x)];
+ [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y+1,x), ..., P(y+15,x)]
 
 Likewise H(y,x)+0x1000, the vector is read as:
-    [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y,x+1), ..., P(y, x+15)].
+ [P(y,x), P(y,x), ..., P(y,x)], rather than [P(y,x), P(y,x+1), ..., P(y, x+15)]
 ```
 This replicating alias applies to 16 and 32 bit quantities as well.  It provides and efficient mechanism for loading all active lanes with the same value.  The lower order 12 bits of of the vector position still contribute a valid offset, eg:
 ```
