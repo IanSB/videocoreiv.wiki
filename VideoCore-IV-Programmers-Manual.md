@@ -89,10 +89,10 @@ Special purpose 32-bit registers:
 - r28 the stack pointer for exception handlers.  During an exception handler r25 refers to r28 and the original r25 is not accessible. In user mode r28 is not accessible and is mapped to r27.
 - r29
 - sr or r30 the processor status register (UIS- ---- ---- ---- ---- ---- --cb ZNCV).
-  - V overflow flag,
-  - C carry flag,
-  - N negative flag,
-  - Z zero flag,
+  - V overflow flag (set by  cmp, cmn, btest, and fcmp).
+  - C carry flag (set by cmp, cmn, btest, and fcmp).
+  - N negative flag (set by  cmp, cmn, btest, and fcmp).
+  - Z zero flag (set by  cmp, cmn, btest, and fcmp).
   - CB Vector Register file column base/offset.
   - S supervisor flag,
   - I interrupt flag,
