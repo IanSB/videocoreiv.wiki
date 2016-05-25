@@ -150,17 +150,18 @@ To support 16 and 32 bit quantities, the underlying 8-bit cells can be combined:
 - The name `P(y,x)` denotes a single 8-bit cell at coordinates (y,x).
 - The name `PX(y,x)` denotes a 16-bit value at coordinates (y,x).  It is composed of two 8-bit cells.
 - The name `PY(y,x)` denotes a 32-bit value at coordinates (y,x).  It is composed of four 8-bit cells.
+
 These values are mapped (in a 16-byte strided little endian manner) as follows:
 
-`P(y,x)` is an 8-bit cell with value: `P(y,x)`
-`PX(y,x)` is a 16-bit cell with value: `P(y,x) | (P(y,x+16)<<8)`
-`PY(y,x)` is a 32-bit cell with value: `P(y,x) | (P(y,x+16)<<8) | (P(y,x+32)<<16) | (P(y,x+48)<<24)`
+- `P(y,x)` is an 8-bit cell with value: `P(y,x)`
+- `PX(y,x)` is a 16-bit cell with value: `P(y,x) | (P(y,x+16)<<8)`
+- `PY(y,x)` is a 32-bit cell with value: `P(y,x) | (P(y,x+16)<<8) | (P(y,x+32)<<16) | (P(y,x+48)<<24)`
 
 As the 16 and 32 bit values come from multiple cells, there are limitations on their horizontal positions: 
 - `PX(y,x)` is limited to 0 <= x <= 15, or 32 <= x <= 63 
 - `PY(y,x)` is limited to 0 <= x <= 15
 
-The array can be imagined as wrapping, so that P(y, x) should be seen as referring to P(y & 63, x & 63).  This is important when it comes to considering vectors extending beyond the edge of the array (such as H(63,0)).
+The array can be imagined as wrapping, so that `P(y,x)` should be seen as referring to `P(y&63,x&63)`.  This is important when it comes to considering vectors extending beyond the edge of the array (such as H(63,0)).
 
 Another consideration for PX() is that whilst we talk about cell PX(y, 32), strictly speaking it is encoded with x=16, but we write PX(y, 32) for simplifying visualizing the arrangement. 
 
