@@ -56,16 +56,16 @@ The processor has at least 3 states configured by bits 31 and 29 of the processo
 ### Memory Map
 According to the BCM2835 ARM Peripherals manual, address ranges are:
 <pre>
-  00000000 - 3fffffff  ; L1 and L2 cached
-  40000000 - 7fffffff  ; L2 cache coherent (non allocating)
-  80000000 - bfffffff  ; L2 cached only
-  c0000000 - ffffffff  ; Direct uncached
+  0x00000000 - 0x3fffffff  ; L1 and L2 cached
+  0x40000000 - 0x7fffffff  ; L2 cache coherent (non allocating)
+  0x80000000 - 0xbfffffff  ; L2 cached only
+  0xc0000000 - 0xffffffff  ; Direct uncached
 </pre>
 Responders are:
 <pre>
-  0x00000000 - 0x1FFFFFFF, SDRAM
-  0x20000000 - 0x20007FFF, Boot (OTP or) ROM.
-  0x7E000000 - 0x7EFFFFFF, IO
+  0x00000000 - 0x1fffffff  ; SDRAM
+  0x20000000 - 0x20007fff  ; Boot (OTP or) ROM.
+  0x7e000000 - 0x7effffff  ; IO
 </pre>
 #### L1 Instruction Cache
 Looks like a 16Kb direct mapped icache.
@@ -99,6 +99,21 @@ Special purpose 32-bit registers:
   - U user flag.
 - pc or r31 the program counter holding the current execution address.
 
+Processor Control Registers (according to hardware_vc4.h in BRCM driver release):
+- p0 to p31, access via the `mov p<d>, r<a>` or `mov r<d>, p<a>` instructions.
+- p0 is PRFPXCS for scalar floating point exception control.
+- p1 is PRCANARY for stack canary (when enabled).
+- p2 to p9 are unassigned.
+- p10 [B0] is PRPOWCTL.
+- p11 [B0] is PRTIMCTL for Closely Coupled Timer Control (core and sleep timers).
+- p12 [B0] is PRCORTIM for Core Timer Result.
+- p13 PRSLPTIM is Sleep Timer Result.
+- p14 PROWCNT is Count of outstanding writes.
+- p15 PRORCNT is Count of outstanding reads.
+- p16-p31 are single-bit mutexes, shared between the two VPUs.
+- p16 is PRSPINL used by spinlock, a lightweight mutex.
+- p17 is Used by vcos_quickslow_mutex on ThreadX in existing start.elf's.
+- p18 - p31 are unassigned.
 
 **Note:  In contrast to many processors, only a small subset of instructions update the Condition Code flags.  In particular cmp, cmn, btest, and fcmp set the flags.  In contrast, addcmpb<cc>, ror, lsl, lsr, asr do *not* set the flags.**
 
