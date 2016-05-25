@@ -113,9 +113,9 @@ Processor Control Registers (according to hardware_vc4.h in BRCM driver release)
 - p10 [B0] is PRPOWCTL.
 - p11 [B0] is PRTIMCTL for Closely Coupled Timer Control (core and sleep timers).
 - p12 [B0] is PRCORTIM for Core Timer Result.
-- p13 PRSLPTIM is Sleep Timer Result.
-- p14 PROWCNT is Count of outstanding writes.
-- p15 PRORCNT is Count of outstanding reads.
+- p13 is PRSLPTIM for Sleep Timer Result.
+- p14 is PROWCNT for Count of outstanding writes.
+- p15 is PRORCNT for Count of outstanding reads.
 - p16-p31 are single-bit mutexes, shared between the two VPUs.
 - p16 is PRSPINL used by spinlock, a lightweight mutex.
 - p17 is Used by vcos_quickslow_mutex on ThreadX in existing start.elf's.
@@ -153,9 +153,9 @@ To support 16 and 32 bit quantities, the underlying 8-bit cells can be combined:
 
 These values are mapped (in a 16-byte strided little endian manner) as follows:
 
-- `P(y,x)` is an 8-bit cell with value: `P(y,x)`
-- `PX(y,x)` is a 16-bit cell with value: `P(y,x) | (P(y,x+16)<<8)`
-- `PY(y,x)` is a 32-bit cell with value: `P(y,x) | (P(y,x+16)<<8) | (P(y,x+32)<<16) | (P(y,x+48)<<24)`
+- `P(y,x)` an 8-bit cell, value: `P(y,x)`
+- `PX(y,x)` a 16-bit cell, value: `P(y,x) | (P(y,x+16)<<8)`
+- `PY(y,x)` a 32-bit cell, value: `P(y,x) | (P(y,x+16)<<8) | (P(y,x+32)<<16) | (P(y,x+48)<<24)`
 
 As the 16 and 32 bit values come from multiple cells, there are limitations on their horizontal positions: 
 - `PX(y,x)` is limited to 0 <= x <= 15, or 32 <= x <= 63 
@@ -163,7 +163,7 @@ As the 16 and 32 bit values come from multiple cells, there are limitations on t
 
 The array can be imagined as wrapping, so that `P(y,x)` should be seen as referring to `P(y&63,x&63)`.  This is important when it comes to considering vectors extending beyond the edge of the array (such as H(63,0)).
 
-Another consideration for PX() is that whilst we talk about cell PX(y, 32), strictly speaking it is encoded with x=16, but we write PX(y, 32) for simplifying visualizing the arrangement. 
+Another consideration for `PX()` is that whilst we talk about cell `PX(y,32)`, strictly speaking it is encoded with x=16, but we write `PX(y, 32)` for simplifying visualizing the arrangement. 
 
 #### Vector Registers
 Register addressing modes exist to reference horizontal, or vertical slices of 16 values to be operated on in parallel in a SIMD manner. The 16 values may be accessed as either 8, 16, or 32 quantities. Note that the vector unit operates on 16 input values, the only difference being the bit width of each value.
@@ -210,7 +210,7 @@ This replicating alias applies to 16 and 32 bit quantities as well.  It provides
 mov r0, ( (1<<12) | (2<<6) | (1<<0) )
 vmov HX(0,0), HX(0, 16)+r0
 ```
-results in HX(0,0) = [ PX(2,17), PX(2,17), ..., PX(2,17) ]
+results in `HX(0,0)` = `[ PX(2,17), PX(2,17), ..., PX(2,17) ]`
 
 #### 1Kb Lookup Table
 For efficient implementation of palettized pixel formats or gamma conversions etc, the vector unit supports a 1024 byte lookup table.  This allows a 16 element vector to lookup values in parallel.  It has sufficient size for 4x 256 byte lookup tables for mapping 8 bit values to 8 bit, or 2x 512 byte tables for mapping 8 bit values to 16 bits, or 1x 1024 byte table for mapping 8 bit values to 32 bits.
