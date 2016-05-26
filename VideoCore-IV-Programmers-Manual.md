@@ -5,7 +5,7 @@ Disclaimer:
 This is a independent documentation project based on a combination of static
 analysis and trial and error on real hardware.  This work is 100% independent
 from and not sanctioned by or connected with Broadcom or its agents.
-No Broadcom documents or materials were used beyond those publically available.
+No Broadcom documents or materials were used beyond those publicly available.
 
 This work was undertaken and the information provided for non commercial use on
 the expectation that hobbyists of all ages will find the details useful for
@@ -121,7 +121,7 @@ Processor Control Registers (according to hardware_vc4.h in BRCM driver release)
 - p17 is Used by vcos_quickslow_mutex on ThreadX in existing start.elf's.
 - p18 - p31 are unassigned.
 
-**Note:  In contrast to many processors, only a small subset of instructions update the Condition Code flags.  In particular cmp, cmn, btest, and fcmp set the flags.  In contrast, addcmpb<cc>, ror, lsl, lsr, asr do *not* set the flags.**
+**Note:  In contrast to many processors, only a small subset of instructions update the Condition Code flags.  In particular cmp, cmn, btest, and fcmp set the flags.  In contrast, addcmpb<cc>, ror, shl, lsr, asr do *not* set the flags.**
 
 The program counter isn't typically accessed directly, due to pipeline restrictions. Direct access using the standard instruction forms will typically raise an illegal instruction exception.  Instead alternate ld/st/lea encodings exist to reference addresses relative to the pc.
 
@@ -279,24 +279,24 @@ The operations are encoded as follows:
 01001    ror      rd, ra        rd = rotate_right(rd, ra)       Rotate right.
 01010    cmp      rd, ra        ZNCV = cc(rd - ra)              Compare values.
 01011    rsub     rd, ra        rd = ra - rd                    Reverse subtract.
-01100    btst     rd, ra        Z = rd & bit(ra) == 0           Bit test.
+01100    btest    rd, ra        Z = rd & bit(ra) == 0           Bit test.
 01101    or       rd, ra        rd = rd or ra                   Logical or.
 01110    bmask    rd, ra        rd = rd & mask(ra)              Mask left most bits.
 01111    max      rd, ra        rd = max(ra, rd)                Maximum.
-10000    bset     rd, ra        rd = rd | bit(ra)               Bit set.
+10000    bitset   rd, ra        rd = rd | bit(ra)               Bit set.
 10001    min      rd, ra        rd = min(ra, rd)                Minimum.
-10010    bclr     rd, ra        rd = rd & ~bit(ra)              Bit clear.
-10011    addscale rd, ra shl 1  rd = rd + ra * 2                Add scaled by 2.
-10100    bchg     rd, ra        rd = rd ^ bit(ra)               Bit change.
-10101    addscale rd, ra shl 2  rd = rd + ra * 4                Add scaled by 4.
-10110    addscale rd, ra shl 3  rd = rd + ra * 8                Add scaled by 8.
-10111    addscale rd, ra shl 4  rd = rd + ra * 16               Add scaled by 16.
+10010    bitclear rd, ra        rd = rd & ~bit(ra)              Bit clear.
+10011    addscale rd, ra << 1   rd = rd + ra * 2                Add scaled by 2.
+10100    bitflip  rd, ra        rd = rd ^ bit(ra)               Bit flip.
+10101    addscale rd, ra << 2   rd = rd + ra * 4                Add scaled by 4.
+10110    addscale rd, ra << 3   rd = rd + ra * 8                Add scaled by 8.
+10111    addscale rd, ra << 4   rd = rd + ra * 16               Add scaled by 16.
 11000    signext  rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
 11001    neg      rd, ra        rd = -ra                        Negate.
 11010    lsr      rd, ra        rd = rd >>> ra                  Logical shift right.
 11011    msb      rd, ra        rd = msb(ra)                    Position of most significant 1 bit, (msb(0)==-1)
 11100    shl      rd, ra        rd = rd << ra                   Logical shift left.
-11101    bitrev   rd, ra        rd = reverse(rd) >> (32-ra)     Reverse bits and shift right.
+11101    brev     rd, ra        rd = reverse(rd) >> (32-ra)     Reverse bits and shift right.
 11110    asr      rd, ra        rd = rd >> ra                   Arithmetic shift right.
 11111    abs      rd, ra        rd = abs(ra)                    Absolute value.
 
@@ -304,18 +304,6 @@ Where:
   All bit shifts counts are modulo 32 (ie. masked with &31).
   bit(x) =  1 << x
   mask(x) = bit(x)-1
-```
-##### Synonyms
-Reviewing the patents again, gives the following instruction mnemonics:
-```
-  not for mvn.
-  rsub for rsb.
-  btest for btst.
-  bmask for extu.
-  signext for exts.
-  addscale rd, [, ra], rb [shl|<<] [2 | 4 | 8 | 16] for adds2, adds4, adds8, adds16.
-  count was previously incorrectly called clz.
-  shl for lsl.
 ```
 
 #### Load/Store Operation Width
@@ -341,9 +329,9 @@ The width of memory operations _<w>_ is encoded as follows:
 0000 0000 0000 0101    di                  Disable interrupts
 
 0000 0000 0000 0110    cbclr               Clear vector column base ie SR[5:4] = 0
-0000 0000 0000 0111    cbinc               Increment vector column base ie SR[5:4]++
-0000 0000 0000 1000    cbchg               Toggle vector column base ie SR[5] = ~SR[5]
-0000 0000 0000 1001    cbdec               Decrement vector column base ie SR[5:4]--
+0000 0000 0000 0111    cbadd1              Add 1 to vector column base ie SR[5:4]+=1
+0000 0000 0000 1000    cbadd2              Add 2 to vector column base ie SR[5:4]+=2
+0000 0000 0000 1001    cbadd3              Add 3 to vector column base ie SR[5:4]+=3
 
 0000 0000 0000 1010    rti                 Return from interrupt, ie. sr = *sp++; pc = *sp++;
 
@@ -352,27 +340,27 @@ The width of memory operations _<w>_ is encoded as follows:
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
 0000 0000 011d dddd    bl rd               Save pc to lr and branch to target, ie. pc = rd.
 
-0000 0000 1000 dddd    tbb rd              Table branch byte.  pc = pc + 2*(*(s8 *)(pc+rd))
-0000 0000 1010 dddd    tbs rd              Table branch short. pc = pc + 2*(*(s16 *)(pc+rd))    
+0000 0000 1000 dddd    switch.b rd         Table branch byte.  pc = pc + 2*(*(s8 *)(pc+rd))
+0000 0000 1010 dddd    switch rd           Table branch short. pc = pc + 2*(*(s16 *)(pc+rd))    
 
 0000 0001 11uu uuuu    swi u               Software Interrupt.  Raise interrupt 0x20+u&0x1f
 ```
 
 Memory Operations:
 ```
-0000 0010 0bbm mmmm    pop    rb-rm        Pop registers from stack (highest first).
-0000 0010 1bbm mmmm    push   rb-rm        Push registers to stack (lowest first).
-0000 0011 0bbm mmmm    pop    rb-rm, pc    Pop registers from stack and final value into pc.
-0000 0011 1bbm mmmm    push   rb-rm, lr    Push lr followed by registers onto stack.
+0000 0010 0bbm mmmm    ldm rb-rm,(sp++)    Load registers from stack (highest first).
+0000 0010 1bbm mmmm    stm rb-rm,(--sp)    Store registers to stack (lowest first).
+0000 0011 0bbm mmmm    ldm rb-rm,pc,(sp++) Load registers from stack and final value into pc.
+0000 0011 1bbm mmmm    stm rb-rm,lr,(--sp) Store lr followed by registers onto stack.
 
                                            where: 
                                            - rb is r0, r6, r16, or r24 for bb == 00, 01, 10, 11.
                                            - rm = (rb+m)&31
 
-                                           If sp is pushed, then the value after the push is pushed.
-                                           If mmmmm is 31 and pc/lr are pushed/popped, then no register
-                                           but pc/lr is pushed/popped ("push lr/pop pc"). The same
-                                           applies at least to "push r24-r7, lr".
+                                           If sp is stored, then the value after the store is stored.
+                                           If mmmmm is 31 and pc/lr are stored/loaded, then no register
+                                           but pc/lr is stored/loaded ("stm lr/ldm pc"). The same
+                                           applies at least to "stm r24-r7, lr, (--sp)".
 
 0000 010o oooo dddd    ld   rd, o*4(sp)    Load from memory relative to stack pointer.
 0000 011o oooo dddd    st   rd, o*4(sp)    Store to memory relative to stack pointer.
@@ -390,22 +378,17 @@ Memory Operations:
 Arithmetic and Logical Operations:
 ```
 010 op:5 s:4 d:4     Rd = Rd op Ra         Register with Register logical and arithmetic operations.
-011 op:4 u:5 d:4     Rd = Rd op #u         Register with Immediate logical and arithmetic operations.
+011 op:4 u:5 d:4     Rd = Rd op u          Register with Immediate logical and arithmetic operations.
 ```
   
 ### Scalar 32 Bit Instruction Word
-Branch conditionally on the comparison of two registers or a register and immediate:
-```
-1000 cccc 0000 dddd 01ss ssoo oooo oooo    b<cc> rd, rs, $+o*2             if (rd <cc> rs) branch
-1000 cccc 0000 dddd 11uu uuuu oooo oooo    b<cc> rd, #u, $+o*2             if (rd <cc> i) branch
-```
 
-Add a increment then branch conditionally based on a comparison:
+Add an increment then branch conditionally based on a comparison:
 ```
 1000 cccc aaaa dddd 00ss ssoo oooo oooo    addcmpb<cc> rd, ra, rs, $+o*2   rd += ra; if (rd <cc> rs) branch
-1000 cccc iiii dddd 01ss ssoo oooo oooo    addcmpb<cc> rd, #i, rs, $+o*2   rd += i;  if (rd <cc> rs) branch
-1000 cccc aaaa dddd 10uu uuuu oooo oooo    addcmpb<cc> rd, ra, #u, $+o*2   rd += ra; if (rd <cc> u) branch
-1000 cccc iiii dddd 11uu uuuu oooo oooo    addcmpb<cc> rd, #i, #u, $+o*2   rd += i;  if (rd <cc> u) branch
+1000 cccc iiii dddd 01ss ssoo oooo oooo    addcmpb<cc> rd, i, rs, $+o*2    rd += i;  if (rd <cc> rs) branch
+1000 cccc aaaa dddd 10uu uuuu oooo oooo    addcmpb<cc> rd, ra, u, $+o*2    rd += ra; if (rd <cc> u) branch
+1000 cccc iiii dddd 11uu uuuu oooo oooo    addcmpb<cc> rd, i, u, $+o*2     rd += i;  if (rd <cc> u) branch
 ```
 
 Long conditional branch and branch and link:
@@ -450,13 +433,13 @@ Memory access:
 Conditional Arithmetic and Logical Operations:
 ```
 1100 00 op:5 d:5 a:5 c:4 00 b:5            <op><cc> rd, ra, rb             if (<cc>) rd = rd op ra
-1100 00 op:5 d:5 a:5 c:4 10 u:5            <op><cc> rd, ra, #u             if (<cc>) rd = ra op u
+1100 00 op:5 d:5 a:5 c:4 10 u:5            <op><cc> rd, ra, u              if (<cc>) rd = ra op u
 
 Where:
   op is an operation is according to 5 bit operation table (see 16 bit instructions):
-    mov, cmn, add, bic, mul, eor, sub, and, not, ror, cmp, rsub, btst, or, bmask, max,
-    bset, min, bclr, addscale2, bchg, addscale4, addscale8, addscale16, 
-    signext, neg, lsr, count, shl, bitrev, asr, abs
+    mov, cmn, add, bic, mul, eor, sub, and, not, ror, cmp, rsub, btest, or, bmask, max,
+    bitset, min, bitclear, addscale2, bitflip, addscale4, addscale8, addscale16, 
+    signext, neg, lsr, count, shl, brev, asr, abs
 
   unary operations ignore ra, ie '<op><cc> rd, ra, rb' behaves as 'if (<cc>) rd = <op>(rb)'
 
@@ -467,45 +450,45 @@ Where:
 Conditional Multiply Instructions:
 ```
 1100 0100 000 d:5 a:5 c:4 00 b:5           mulhd<cc>.ss rd, ra, rb            if (<cc>) rd = (ra * rb) >> 32
-1100 0100 000 d:5 a:5 c:4 1 i:6            mulhd<cc>.ss rd, ra, #i            if (<cc>) rd = (ra * i) >> 32
+1100 0100 000 d:5 a:5 c:4 1 i:6            mulhd<cc>.ss rd, ra, i             if (<cc>) rd = (ra * i) >> 32
 1100 0100 001 d:5 a:5 c:4 00 b:5           mulhd<cc>.su rd, ra, rb            if (<cc>) rd = (ra * rb) >> 32
-1100 0100 001 d:5 a:5 c:4 1 i:6            mulhd<cc>.su rd, ra, #i            if (<cc>) rd = (ra * i) >> 32
+1100 0100 001 d:5 a:5 c:4 1 i:6            mulhd<cc>.su rd, ra, i             if (<cc>) rd = (ra * i) >> 32
 1100 0100 010 d:5 a:5 c:4 00 b:5           mulhd<cc>.us rd, ra, rb            if (<cc>) rd = (ra * rb) >> 32
-1100 0100 010 d:5 a:5 c:4 1 i:6            mulhd<cc>.us rd, ra, #i            if (<cc>) rd = (ra * i) >> 32
+1100 0100 010 d:5 a:5 c:4 1 i:6            mulhd<cc>.us rd, ra, i             if (<cc>) rd = (ra * i) >> 32
 1100 0100 011 d:5 a:5 c:4 00 b:5           mulhd<cc>.uu rd, ra, rb            if (<cc>) rd = (ra * rb) >> 32
-1100 0100 011 d:5 a:5 c:4 1 i:6            mulhd<cc>.uu rd, ra, #i            if (<cc>) rd = (ra * i) >> 32
+1100 0100 011 d:5 a:5 c:4 1 i:6            mulhd<cc>.uu rd, ra, i             if (<cc>) rd = (ra * i) >> 32
 ```
 
 Conditional Division Instructions:
 ```
 1100 0100 100 d:5 a:5 c:4 00 b:5           div<cc>.ss rd, ra, rb              if (<cc>) rd = ra / rb
-1100 0100 100 d:5 a:5 c:4 1 i:6            div<cc>.ss rd, ra, #i              if (<cc>) rd = ra / i
+1100 0100 100 d:5 a:5 c:4 1 i:6            div<cc>.ss rd, ra, i               if (<cc>) rd = ra / i
 1100 0100 101 d:5 a:5 c:4 00 b:5           div<cc>.su rd, ra, rb              if (<cc>) rd = ra / rb
-1100 0100 101 d:5 a:5 c:4 1 i:6            div<cc>.su rd, ra, #i              if (<cc>) rd = ra / i
+1100 0100 101 d:5 a:5 c:4 1 i:6            div<cc>.su rd, ra, i               if (<cc>) rd = ra / i
 1100 0100 110 d:5 a:5 c:4 00 b:5           div<cc>.us rd, ra, rb              if (<cc>) rd = ra / rb
-1100 0100 110 d:5 a:5 c:4 1 i:6            div<cc>.us rd, ra, #i              if (<cc>) rd = ra / i
+1100 0100 110 d:5 a:5 c:4 1 i:6            div<cc>.us rd, ra, i               if (<cc>) rd = ra / i
 1100 0100 111 d:5 a:5 c:4 00 b:5           div<cc>.uu rd, ra, rb              if (<cc>) rd = ra / rb
-1100 0100 111 d:5 a:5 c:4 1 i:6            div<cc>.uu rd, ra, #i              if (<cc>) rd = ra / i
+1100 0100 111 d:5 a:5 c:4 1 i:6            div<cc>.uu rd, ra, i               if (<cc>) rd = ra / i
 ```
 
 Additional Conditional Arithmetic and Logical Operations
 ```
 1100 0101 000 d:5 a:5 c:4 00 b:5           adds<cc> rd, ra, rb                if (<cc>) rd = saturate32(ra+rb)
-1100 0101 000 d:5 a:5 c:4 1 i:6            adds<cc> rd, ra, #i                if (<cc>) rd = saturate32(ra+i)
+1100 0101 000 d:5 a:5 c:4 1 i:6            adds<cc> rd, ra, i                 if (<cc>) rd = saturate32(ra+i)
 1100 0101 001 d:5 a:5 c:4 00 b:5           subs<cc> rd, ra, rb                if (<cc>) rd = saturate32(ra-rb)
-1100 0101 001 d:5 a:5 c:4 1 i:6            subs<cc> rd, ra, #i                if (<cc>) rd = saturate32(ra-i)
+1100 0101 001 d:5 a:5 c:4 1 i:6            subs<cc> rd, ra, i                 if (<cc>) rd = saturate32(ra-i)
 1100 0101 010 d:5 a:5 c:4 00 b:5           shls<cc> rd, ra, rb                if (<cc>) rd = saturate32(ra << rb)
-1100 0101 010 d:5 a:5 c:4 1 i:6            shls<cc> rd, ra, #i                if (<cc>) rd = saturate32(ra << i)
-1100 0101 011 d:5 a:5 c:4 00 b:5           clamp16<cc> rd, ra, rb             if (<cc>) rd = saturate16(rb)
-1100 0101 011 d:5 a:5 c:4 1 i:6            clamp16<cc> rd, ra, #i             if (<cc>) rd = saturate16(i)
-1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale<cc> rd, ra, rb shl x+5    if (<cc>) rd = ra + (rb << (x+5))
-1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale<cc> rd, ra, #i shl x+5    if (<cc>) rd = ra + (i << (x+5))
+1100 0101 010 d:5 a:5 c:4 1 i:6            shls<cc> rd, ra, i                 if (<cc>) rd = saturate32(ra << i)
+1100 0101 011 d:5 a:5 c:4 00 b:5           clipsh<cc> rd, ra, rb              if (<cc>) rd = saturate16(rb)
+1100 0101 011 d:5 a:5 c:4 1 i:6            clipsh<cc> rd, ra, i               if (<cc>) rd = saturate16(i)
+1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale<cc> rd, ra, rb << x+5     if (<cc>) rd = ra + (rb << (x+5))
+1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale<cc> rd, ra, i << x+5      if (<cc>) rd = ra + (i << (x+5))
 1100 0110 000 d:5 a:5 c:4 00 b:5           count<cc> rd, ra, rb               if (<cc>) rd = count(rb)
-1100 0110 000 d:5 a:5 c:4 1 i:6            count<cc> rd, ra, #i               if (<cc>) rd = count(i)
-1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale<cc> rd, ra, rb shl x      if (<cc>) rd = ra - (rb << x))
-1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale<cc> rd, ra, #i shl x      if (<cc>) rd = ra - (i << x))
-1100 0111 000 d:5 a:5 c:4 00 b:5           subscale<cc> rd, ra, rb shl 8      if (<cc>) rd = ra - (rb << 8)
-1100 0111 000 d:5 a:5 c:4 1 i:6            subscale<cc> rd, ra, #i shl 8      if (<cc>) rd = ra - (i << 8)
+1100 0110 000 d:5 a:5 c:4 1 i:6            count<cc> rd, ra, i                if (<cc>) rd = count(i)
+1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale<cc> rd, ra, rb << x       if (<cc>) rd = ra - (rb << x))
+1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale<cc> rd, ra, i << x        if (<cc>) rd = ra - (i << x))
+1100 0111 000 d:5 a:5 c:4 00 b:5           subscale<cc> rd, ra, rb << 8       if (<cc>) rd = ra - (rb << 8)
+1100 0111 000 d:5 a:5 c:4 1 i:6            subscale<cc> rd, ra, i << 8        if (<cc>) rd = ra - (i << 8)
 
 Where:
   saturate16(x) = min(0x7fff, max(-0x8000, x))
@@ -516,10 +499,11 @@ Where:
 Floating Point Operations:
 ```
 1100 100 fop:4 d:5 a:5 c:4 00 b:5          <fop><cc> rd, ra, rb                if (<cc>) rd = ra fop rb
-1100 100 fop:4 d:5 a:5 c:4 1 i:6           <fop><cc> rd, ra, #i                if (<cc>) rd = ra fop float6(i)
+1100 100 fop:4 d:5 a:5 c:4 1 i:6           <fop><cc> rd, ra, i                 if (<cc>) rd = ra fop float6(i)
 Where:
   fop is an operation according to the 4 bit floating point operation table:
-    fadd, fsub, fmul, fdiv, fcmp, fabs, frsb, fmax, frcp, frsqrt, fnmul, fmin, fceil, ffloor, flog2, fexp2
+    fadd, fsub, fmul, fdiv, fcmp, fabs, frsub, fmax, 
+    frcp, frsqrt, fnmul, fmin, fceil, ffloor, flog2, fexp2
 
   cc is a condition code test (see condition code table);
     eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
@@ -543,13 +527,13 @@ Where:
 Floating Point Integer Conversion:
 ```
 1100 101 0 000 d:5 a:5 c:4 00 b:5          ftrunc<cc> rd, ra, sasl rb         if (<cc>) rd = (int)(ra*pow(2,rb))
-1100 101 0 000 d:5 a:5 c:4 1 i:6           ftrunc<cc> rd, ra, sasl #i         if (<cc>) rd = (int)(ra*pow(2,i))
+1100 101 0 000 d:5 a:5 c:4 1 i:6           ftrunc<cc> rd, ra, sasl i          if (<cc>) rd = (int)(ra*pow(2,i))
 1100 101 0 001 d:5 a:5 c:4 00 b:5          floor<cc> rd, ra, sasl rb          if (<cc>) rd = (int)floor(ra*pow(2,rb))
-1100 101 0 001 d:5 a:5 c:4 1 i:6           floor<cc> rd, ra, sasl #i          if (<cc>) rd = (int)floor(ra*pow(2,i))
+1100 101 0 001 d:5 a:5 c:4 1 i:6           floor<cc> rd, ra, sasl i           if (<cc>) rd = (int)floor(ra*pow(2,i))
 1100 101 0 010 d:5 a:5 c:4 00 b:5          flts<cc> rd, ra, sasr rb           if (<cc>) rd = ((float)(int)ra)/pow(2,rb)
-1100 101 0 010 d:5 a:5 c:4 1 i:6           flts<cc> rd, ra, sasr #i           if (<cc>) rd = ((float)(int)ra)/pow(2,i)
+1100 101 0 010 d:5 a:5 c:4 1 i:6           flts<cc> rd, ra, sasr i            if (<cc>) rd = ((float)(int)ra)/pow(2,i)
 1100 101 0 011 d:5 a:5 c:4 00 b:5          fltu<cc> rd, ra, sasr rb           if (<cc>) rd = ((float)(uint)ra)/pow(2,rb)
-1100 101 0 011 d:5 a:5 c:4 1 i:6           fltu<cc> rd, ra, sasr #i           if (<cc>) rd = ((float)(uint)ra)/pow(2,i)
+1100 101 0 011 d:5 a:5 c:4 1 i:6           fltu<cc> rd, ra, sasr i            if (<cc>) rd = ((float)(uint)ra)/pow(2,i)
 
 Where:
   sasl is an arithmetic shift left by a signed amount (ie negative shifts, shift to the right).
@@ -575,8 +559,8 @@ Memory access:
 ```
 Arithmetic and Logical operations with 32 bit immediate:
 ```
-1110 10 p:5 d:5 u:32                       <op> rd, #u                        rd = rd op u
-1110 11 s:5 d:5 u:32                       add rd, rs, #u                     rd = rs + u
+1110 10 p:5 d:5 u:32                       <op> rd, u                         rd = rd op u
+1110 11 s:5 d:5 u:32                       add rd, rs, u                      rd = rs + u
 ```
 Reminder: the scalar48 instructions are best thought of as a little endian 16 bit word, followed by a little endian 32 bit word.  This is in contrast to all other instruction encodings which are best thought of as a series of little endian 16 bit words.
 
@@ -619,23 +603,20 @@ Quoting from US Patent Application 20030159023 ( http://www.google.com/patents/U
 
 > ###### EXAMPLE 1 ######
 > 
-> ```vadd H(0,0), H(0,0), #1
-> ```
+> `vadd H(0,0), H(0,0), #1`
 > 
 > 16 horizontally contiguous 8-bit pixels (“H”) are read from the top left (0,0) of the VRF. The PPUs add the immediate value 1 to each and the results are written back to the same location (only the least significant 8 bits are returned because the destination register is an 8-bit register). No flags are changed, and no accumulation occurs.
 >
 > ###### EXAMPLE 2 ######
 > 
-> ```vadd −, H(0,0), #0 SETF
-> vadd H(0,0), H(0,0), #1 IFN
-> ```
+> `vadd −, H(0,0), #0 SETF`
+> `vadd H(0,0), H(0,0), #1 IFN`
 > 
 > These instructions process sixteen horizontally contiguous 8-bit values (“H”) located at (0,0) in the VRF. The first instruction sets the PPU flags according to the values there (but does not need to write the values back anywhere—hence “−” as the destination); the second instruction adds one only to the negative values (“IFN”), leaving the others alone.
 > 
 > ###### EXAMPLE 3 ######
 > 
-> ```vadd H(0++, 16), H(0++, 0), #0 REP 16
-> ```
+> `vadd H(0++, 16), H(0++, 0), #0 REP 16`
 > 
 > The 16×16 block of 8-bit pixels at (0,0) in the VRF is copied to (0,16) (adding zero is being used here just to copy registers). The H indicates that we read and write 16 horizontally contiguous pixels from the VRF. Upon each of the 16 repetitions (“REP 16”), the x-component of the source and destination are each incremented by 1 (“++”), that is 1 byte.
 
@@ -644,8 +625,7 @@ Quoting from US Patent Application 20030159023 ( http://www.google.com/patents/U
 > 
 > ###### EXAMPLE 4 ######
 > 
-> ```vdist −, H(0++,0), H(0++,16) REP 16 CLRA ACC SUM r0
-> ```
+> `vdist −, H(0++,0), H(0++,16) REP 16 CLRA ACC SUM r0`
 > 
 > Computes the distance (absolute difference) between two 16×16 pixel blocks. Each repetition computes the 16 distances between two sets of 16 values and each PPU adds the answer to its own accumulator (“ACC”), which also means these accumulated values become the PPU outputs. Finally we sum these 16 values and write the result, now the total distance between the two blocks, into scalar register r0 (“SUM r0”). The CLRA modifier clears the accumulators on the initial repetition, and is the only modifier to behave differently on subsequent repetitions (on which it does nothing).
 
@@ -653,8 +633,8 @@ Quoting from US Patent Application 20030159023 ( http://www.google.com/patents/U
  
 > ###### EXAMPLE 5 ######
 > 
-> ```vsub −, H(0++,0)+r0, r1 REP 16
-> ```
+> `vsub −, H(0++,0)+r0, r1 REP 16`
+>
 > A constant value taken from register r1 (in the SRF) is subtracted from every pixel in an arbitrary 16×16 block. The scalar register r0 (in the SRF) supplies the address of the top left corner of the block to be processed. When used in this way, the 6 least significant bits of r0 indicate the x-offset of the block, and the next 6 bits indicate the y-offset.
 
 ***
