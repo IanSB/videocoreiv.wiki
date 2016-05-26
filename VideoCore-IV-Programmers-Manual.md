@@ -86,15 +86,15 @@ General purpose 32-bit registers:
 
 Extended 32-bit registers:
 - r16, r17, ..., r24 are available for integer, logical and floating point operations in a range of instructions.
-- gp or r24 the global pointer is typically used to refer to the base of the data section.
+- r24 (gp) the global pointer is typically used to refer to the base of the data section.
 
 Special purpose 32-bit registers:
-- sp or r25 the stack pointer.
-- lr or r26 the link register for saving return address on execution of branch-and-link instructions.
+- r25 (sp) the stack pointer.
+- r26 (lr) the link register for saving return address on execution of branch-and-link instructions.
 - r27
 - r28 the stack pointer for exception handlers.  During an exception handler r25 refers to r28 and the original r25 is not accessible. In user mode r28 is not accessible and is mapped to r27.
 - r29
-- sr or r30 the processor status register (UIS- ---- ---- ---- ---- ---- --cb ZNCV).
+- r30 (sr) the processor status register (UIS- ---- ---- ---- ---- ---- --cb ZNCV).
   - V overflow flag (set by  cmp, cmn, btest, and fcmp).
   - C carry flag (set by cmp, cmn, btest, and fcmp).
   - N negative flag (set by  cmp, cmn, btest, and fcmp).
@@ -103,7 +103,7 @@ Special purpose 32-bit registers:
   - S supervisor flag,
   - I interrupt flag,
   - U user flag.
-- pc or r31 the program counter holding the current execution address.
+- r31 (pc) the program counter holding the current execution address.
 
 Processor Control Registers (according to hardware_vc4.h in BRCM driver release):
 - p0 to p31, access via the `mov p<d>, r<a>` or `mov r<d>, p<a>` instructions.
@@ -342,6 +342,8 @@ The width of memory operations _<w>_ is encoded as follows:
 
 0000 0000 1000 dddd    switch.b rd         Table branch byte.  pc = pc + 2*(*(s8 *)(pc+rd))
 0000 0000 1010 dddd    switch rd           Table branch short. pc = pc + 2*(*(s16 *)(pc+rd))    
+
+0000 0000 111d dddd    version rd          Get cpu version and core number.
 
 0000 0001 11uu uuuu    swi u               Software Interrupt.  Raise interrupt 0x20+u&0x1f
 ```
