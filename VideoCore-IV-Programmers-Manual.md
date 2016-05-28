@@ -800,26 +800,26 @@ i as a 6-bit immediate value; zero-extended and supplied to each of the 16 paral
 The operations <op> are encoded as follows:
 ```
 000000    vmov     Move.
-000001    vmask    Make mask.  Rd[i] = (Rb[i]&(1<<i)) ? -1 : 0.
+000001    vbitplanes Make mask.  Rd[i] = (Rb[i]&(1<<i)) ? -1 : 0.
 000010    veven    Pluck elements at even index. Rd[i] = (i<8) ? Ra[i*2] : Rb[(i-8)*2].
 000011    vodd     Pluck elements at odd index.  Rd[i] = (i<8) ? Ra[1+i*2] : Rb[1+(i-8)*2].
-000100    valtl    intersperse (alternate) lower 8 cells from Va & Vb. (Va[0], Vb[0], Va[1], Vb[1], ...)
-000101    valtu    intersperse (alternate) upper 8 cells from Va & Vb. (Va[8], Vb[8], Va[9], Vb[9], ...)
+000100    vinterl  Interleave (alternate) lower 8 cells from Va & Vb. (Va[0], Vb[0], Va[1], Vb[1], ...)
+000101    vinterh  Interleave (alternate) upper 8 cells from Va & Vb. (Va[8], Vb[8], Va[9], Vb[9], ...)
 000110    vbrev    Reverse bits and shift right. Rd[i] = reverse(Ra[i]) >> ((32-Rb[i])&31)     
 000111    vror     Rotate right. Rd[i] = rotate_right(Ra[i], Rb[i]).
 001000    vshl     Logical shift left.  Rd[i] = Ra[i] << (Rb[i]&31)
-001001    vasls    Saturating Arithmetic shift left.  Rd[i] = shift_left_saturate(Ra[i], Rb[i]&31).
+001001    vshls    Saturating shift left.  Rd[i] = shift_left_saturate(Ra[i], Rb[i]&31).
 001010    vlsr     Logical shift right. Rd[i] = Ra[i] >>> (R_b[i]&31)
 001011    vasr     Arithmetic shift right. Rd[i] = Ra[i] >> (Rb[i]&31) 
 001100    vsshl    Logical shift left by signed amount (ie logical shift right if Rb negative).  
 001101    vop13    Unused.       R_d[i] = 0
-001110    vsasl    Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
-001111    vsasls   Saturating Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
+001110    vsignasl Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
+001111    vsignasls Saturating Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
 010000    vand     Bitwise AND   R_d[i] = R_a[i] &amp; R_b[i]
 010001    vor      Bitwise OR    R_d[i] = R_a[i] | R_b[i]
 010010    veor     Bitwise XOR   R_d[i] = R_a[i] ^ R_b[i]
 010011    vbic     Bitwise Clear R_d[i] = R_a[i] &amp; ~(R_b[i])
-010100    vpopcnt  Population count   R_d[i] = (# of nonzero bits in R_a[i]) + (# of nonzero bits in R_b[i])
+010100    vcount   Population count   R_d[i] = (# of nonzero bits in R_a[i]) + (# of nonzero bits in R_b[i])
 010101    vmsb     Most significant bit position in Rd[i] = msb(Ra[i]|Rb[i])
 010110    vop22    Unused.       R_d[i] = 0
 010111    vop23    Unused.       R_d[i] = 0
@@ -827,10 +827,10 @@ The operations <op> are encoded as follows:
 011001    vmax     Maximum       R_d[i] = MAX(R_a[i], R_b[i])
 011010    vdist    Distance      R_d[i] = ABS(R_a[i] - R_b[i])
 011011    vdists   Distance      R_d[i] = MIN(MAX_INT<WIDTH>, ABS(R_a[i] - R_b[i]))
-011100    vclamp   Bounds Clamp  R_d[i] = MAX(0, MIN(R_a[i], R_b[i])) ; eg R_d[i] = clamp(R_a[i], 0, R_b[i])
-011101    vsgn     Sign.         Rd[i] = sgn(Ra[i]) + Rb[i].
+011100    vclip    Bounds Clamp  R_d[i] = MAX(0, MIN(R_a[i], R_b[i])) ; eg R_d[i] = clamp(R_a[i], 0, R_b[i])
+011101    vsign    Sign.         Rd[i] = sgn(Ra[i]) + Rb[i].
 011110    vop30    Unused.       R_d[i] = 0
-011111    vcmpge   Compare GE    R_d[i] = (R_a[i] >= R_b[i]); 
+011111    vtestmag Compare GE    R_d[i] = (R_a[i] >= R_b[i]); 
 100000    vadd     Add           R_d[i] = R_a[i] + R_b[i]
 100001    vadds    Add with saturation  R_d[i] = saturate(R_a[i] + R_b[i]) ; saturate to max/min int.
 100010    vaddc    Add with carry R_d[i] = R_a[i] + R_b[i] + C[i]
