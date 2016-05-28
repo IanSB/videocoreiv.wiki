@@ -805,13 +805,13 @@ The operations <op> are encoded as follows:
 000011    vodd     Pluck elements at odd index.  Rd[i] = (i<8) ? Ra[1+i*2] : Rb[1+(i-8)*2].
 000100    vinterl  Interleave (alternate) lower 8 cells from Va & Vb. (Va[0], Vb[0], Va[1], Vb[1], ...)
 000101    vinterh  Interleave (alternate) upper 8 cells from Va & Vb. (Va[8], Vb[8], Va[9], Vb[9], ...)
-000110    vbrev    Reverse bits and shift right. Rd[i] = reverse(Ra[i]) >> ((32-Rb[i])&31)     
+000110    vbitrev  Reverse bits and shift right. Rd[i] = reverse(Ra[i]) >> ((32-Rb[i])&31)     
 000111    vror     Rotate right. Rd[i] = rotate_right(Ra[i], Rb[i]).
 001000    vshl     Logical shift left.  Rd[i] = Ra[i] << (Rb[i]&31)
 001001    vshls    Saturating shift left.  Rd[i] = shift_left_saturate(Ra[i], Rb[i]&31).
 001010    vlsr     Logical shift right. Rd[i] = Ra[i] >>> (R_b[i]&31)
 001011    vasr     Arithmetic shift right. Rd[i] = Ra[i] >> (Rb[i]&31) 
-001100    vsshl    Logical shift left by signed amount (ie logical shift right if Rb negative).  
+001100    vsignshl Logical shift left by signed amount (ie logical shift right if Rb negative).  
 001101    vop13    Unused.       R_d[i] = 0
 001110    vsignasl Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
 001111    vsignasls Saturating Arithmetic shift left by signed amount (ie arithmetic shift right if Rb negative).
