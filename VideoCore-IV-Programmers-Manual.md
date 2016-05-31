@@ -267,9 +267,9 @@ Bits    Comment     Meaning        Name
 Arithmetic and logical operations _<op>_ are encoded as a 4, 5, or 6 bit field depending on the instruction. The table below gives the full 6-bit operation codes; to map an instruction to an operation code, use the following:
 
 ```
-4-bit 'oooo'   -> 0oooo0, ie. <op> -> <op>*2
-5-bit 'ooooo'  -> 0ooooo, ie. <op> -> <op>
-6-bit 'oooooo' -> oooooo, ie. <op> -> <op>
+4-bit  oooo  -> 0oooo0, ie. only 16 operations are available (mov, add, mul, and so forth)
+5-bit ooooo  -> 0ooooo, ie. only the first 32 operations are available
+6-bit oooooo -> oooooo, ie. all operations are available
 ```
 
 The operations are encoded as follows:
@@ -286,24 +286,24 @@ The operations are encoded as follows:
 001001    ror      rd, ra              rd = rotate_right(rd, ra)             Rotate right.
 001010    cmp      rd, ra              ZNCV = cc(rd - ra)                    Compare values.
 001011    rsub     rd, ra              rd = ra - rd                          Reverse subtract.
-001100    btst     rd, ra              Z = rd & bit(ra) == 0                 Bit test.
+001100    btest    rd, ra              Z = rd & bit(ra) == 0                 Bit test.
 001101    or       rd, ra              rd = rd or ra                         Logical or.
 001110    bmask    rd, ra              rd = rd & mask(ra)                    Mask left most bits.
 001111    max      rd, ra              rd = max(ra, rd)                      Maximum.
-010000    bset     rd, ra              rd = rd | bit(ra)                     Bit set.
+010000    bitset   rd, ra              rd = rd | bit(ra)                     Bit set.
 010001    min      rd, ra              rd = min(ra, rd)                      Minimum.
-010010    bclr     rd, ra              rd = rd & ~bit(ra)                    Bit clear.
-010011    addscale rd, ra shl 1        rd = rd + (ra << 1)                   Add scaled by 2.
-010100    bchg     rd, ra              rd = rd ^ bit(ra)                     Bit change.
-010101    addscale rd, ra shl 2        rd = rd + (ra << 2)                   Add scaled by 4.
-010110    addscale rd, ra shl 3        rd = rd + (ra << 3)                   Add scaled by 8.
-010111    addscale rd, ra shl 4        rd = rd + (ra << 4)                   Add scaled by 16.
+010010    bitclear rd, ra              rd = rd & ~bit(ra)                    Bit clear.
+010011    addscale rd, ra << 1         rd = rd + (ra << 1)                   Add scaled by 2.
+010100    bitflip  rd, ra              rd = rd ^ bit(ra)                     Bit flip.
+010101    addscale rd, ra << 2         rd = rd + (ra << 2)                   Add scaled by 4.
+010110    addscale rd, ra << 3         rd = rd + (ra << 3)                   Add scaled by 8.
+010111    addscale rd, ra << 4         rd = rd + (ra << 4)                   Add scaled by 16.
 011000    signext  rd, ra              rd = sign_extend(rd & mask(ra))       Mask left most bits and sign extend.
 011001    neg      rd, ra              rd = -ra                              Negate.
 011010    lsr      rd, ra              rd = rd >> ra                         Logical shift right.
 011011    msb      rd, ra              rd = msb(ra)                          Position of most significant 1 bit, (msb(0)==-1)
 011100    shl      rd, ra              rd = rd << ra                         Logical shift left.
-011101    bitrev   rd, ra              rd = reverse(rd) >> (32-ra)           Reverse bits and shift right.
+011101    brev     rd, ra              rd = reverse(rd) >> (32-ra)           Reverse bits and shift right.
 011110    asr      rd, ra              rd = rd >> ra                         Arithmetic shift right.
 011111    abs      rd, ra              rd = abs(ra)                          Absolute value.
 100000    mulhd.ss rd, ra, rb          rd = (ra * rb) >> 32                  High half of 32x32 -> 64 bit product; ra, rb are both signed
@@ -315,31 +315,26 @@ The operations are encoded as follows:
 100110    div.us   rd, ra, rb          rd = (ra / rb)                        Divide; rb is signed, ra is unsigned
 100111    div.uu   rd, ra, rb          rd = (ra / rb)                        Divide; ra, rb are both unsigned
 101000    adds     rd, ra, rb          rd = saturate32(ra + rb)
-101001    subss    rd, ra, rb          rd = saturate32(ra - rb)
+101001    subs     rd, ra, rb          rd = saturate32(ra - rb)
 101010    shls     rd, ra, rb          rd = saturate32(ra << rb)
-101011    clamp16  rd, rb              rd = saturate16(rb)
-101100    addscale rd, ra, rb shl 5    rd = ra + (rb << 5)
-101101    addscale rd, ra, rb shl 6    rd = ra + (rb << 6)
-101110    addscale rd, ra, rb shl 7    rd = ra + (rb << 7)
-101111    addscale rd, ra, rb shl 8    rd = ra + (rb << 8)
+101011    clipsh   rd, rb              rd = saturate16(rb)
+101100    addscale rd, ra, rb << 5     rd = ra + (rb << 5)
+101101    addscale rd, ra, rb << 6     rd = ra + (rb << 6)
+101110    addscale rd, ra, rb << 7     rd = ra + (rb << 7)
+101111    addscale rd, ra, rb << 8     rd = ra + (rb << 8)
 110000    count    rd, rb              rd = count(rb)
-110001    subscale rd, ra, rb shl 1    rd = ra - (rb << 1)
-110010    subscale rd, ra, rb shl 2    rd = ra - (rb << 2)
-110011    subscale rd, ra, rb shl 3    rd = ra - (rb << 3)
-110100    subscale rd, ra, rb shl 4    rd = ra - (rb << 4)
-110101    subscale rd, ra, rb shl 5    rd = ra - (rb << 5)
-110110    subscale rd, ra, rb shl 6    rd = ra - (rb << 6)
-110111    subscale rd, ra, rb shl 7    rd = ra - (rb << 7)
-111000    subscale rd, ra, rb shl 8    rd = ra - (rb << 8)
-111001    op57     rd, rb, ra          Unknown
-111010    op58     rd, rb, ra          Unknown
-111011    op59     rd, rb, ra          Unknown
-111100    op60     rd, rb, ra          Unknown
-111101    op61     rd, rb, ra          Unknown
-111110    op62     rd, rb, ra          Unknown
-111111    op63     rd, rb, ra          Unknown
+110001    subscale rd, ra, rb << 1     rd = ra - (rb << 1)
+110010    subscale rd, ra, rb << 2     rd = ra - (rb << 2)
+110011    subscale rd, ra, rb << 3     rd = ra - (rb << 3)
+110100    subscale rd, ra, rb << 4     rd = ra - (rb << 4)
+110101    subscale rd, ra, rb << 5     rd = ra - (rb << 5)
+110110    subscale rd, ra, rb << 6     rd = ra - (rb << 6)
+110111    subscale rd, ra, rb << 7     rd = ra - (rb << 7)
+111000    subscale rd, ra, rb << 8     rd = ra - (rb << 8)
 
 Where:
+  Unary operations ignore ra, ie '<op> rd, ra, rb' behaves as 'rd = <op> rb'
+  Operations 57 (111001) to 63 (111111) are undefined and raise a 0x03 exception.
   All bit shifts counts are modulo 32 (ie. masked with &31).
   bit(x) =  1 << x
   mask(x) = bit(x)-1
@@ -380,7 +375,6 @@ The width of memory operations _<w>_ is encoded as follows:
 0000 0000 001d dddd    swi rd              Software Interrupt.  Raise interrupt 0x20+(rd&0x1f)
 
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
-0000 0000 0101 1010    rts                 Return from function (equivalent to 'b lr')
 0000 0000 011d dddd    bl rd               Save pc to lr and branch to target, ie. pc = rd.
 
 0000 0000 1000 dddd    switch.b rd         Table branch byte.  pc = pc + 2*(*(s8 *)(pc+rd))
@@ -774,7 +768,7 @@ Encoded as:
 1111 01 X vop:6 rs:3 d:10 a:10 z1 P:3 F:1 i:6  v<op><X> Rd[+rs], Ra[+rs], #i [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 ```
 
-where i is a 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
+Where i is a 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 
 The 1-bit field 'X' serves one of two purposes depending on the value of vop:
 
