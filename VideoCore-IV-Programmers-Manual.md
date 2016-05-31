@@ -517,7 +517,7 @@ Floating Point Integer Conversion:
 1100 101 0 010 d:5 a:5 c:4 00 b:5          flts.<cc> rd, ra, sasr rb      if (<cc>) rd = ((float)(int)ra)/pow(2,rb)
 1100 101 0 010 d:5 a:5 c:4 1 i:6           flts.<cc> rd, ra, sasr i       if (<cc>) rd = ((float)(int)ra)/pow(2,i)
 1100 101 0 011 d:5 a:5 c:4 00 b:5          fltu.<cc> rd, ra, sasr rb      if (<cc>) rd = ((float)(uint)ra)/pow(2,rb)
-1100 101 0 011 d:5 a:5 c:4 1 i:6           fltu<cc> rd, ra, sasr i        if (<cc>) rd = ((float)(uint)ra)/pow(2,i)
+1100 101 0 011 d:5 a:5 c:4 1 i:6           fltu.<cc> rd, ra, sasr i       if (<cc>) rd = ((float)(uint)ra)/pow(2,i)
 
 Where:
   sasl is an arithmetic shift left by a signed amount (ie negative shifts, shift to the right).
