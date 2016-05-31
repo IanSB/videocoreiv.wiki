@@ -33,6 +33,7 @@ Contributors:
 * thubble
 * mgottschlag
 * eizo-san
+* psi-squared
 
 ## Notes
 1. NOTE: This is in a very early state and is of limited accuracy.  This is an early release by request.
@@ -263,47 +264,88 @@ Bits    Comment     Meaning        Name
 ```
 
 #### Arithmetic and Logical Operations
-Arithmetic and logical operations _<op>_ are encoded as a 4 or 5 bit field.  When encoded as a 4 bit field substitute the least significant bit with zero - this will give access to half the instructions: mov, add, mul, and so forth.
+Arithmetic and logical operations _<op>_ are encoded as a 4, 5, or 6 bit field depending on the instruction. The table below gives the full 6-bit operation codes; to map an instruction to an operation code, use the following:
+
+```
+4-bit 'oooo'   -> 0oooo0, ie. <op> -> <op>*2
+5-bit 'ooooo'  -> 0ooooo, ie. <op> -> <op>
+6-bit 'oooooo' -> oooooo, ie. <op> -> <op>
+```
 
 The operations are encoded as follows:
 ```
-00000    mov      rd, ra        rd = ra                         Move.
-00001    cmn      rd, ra        ZNCV = cc(rd + ra)              Compare values by addition.
-00010    add      rd, ra        rd = rd + ra                    Add
-00011    bic      rd, ra        rd = rd & ~ra                   Logical bit clear.
-00100    mul      rd, ra        rd = rd * ra                    Multiply.
-00101    eor      rd, ra        rd = rd ^ ra                    Logical Exclusive Or.
-00110    sub      rd, ra        rd = rd - ra                    Subtract.
-00111    and      rd, ra        rd = rd & ra                    Logical And.
-01000    not      rd, ra        rd = ~ra                        Not / 1s Complement.
-01001    ror      rd, ra        rd = rotate_right(rd, ra)       Rotate right.
-01010    cmp      rd, ra        ZNCV = cc(rd - ra)              Compare values.
-01011    rsub     rd, ra        rd = ra - rd                    Reverse subtract.
-01100    btest    rd, ra        Z = rd & bit(ra) == 0           Bit test.
-01101    or       rd, ra        rd = rd or ra                   Logical or.
-01110    bmask    rd, ra        rd = rd & mask(ra)              Mask left most bits.
-01111    max      rd, ra        rd = max(ra, rd)                Maximum.
-10000    bitset   rd, ra        rd = rd | bit(ra)               Bit set.
-10001    min      rd, ra        rd = min(ra, rd)                Minimum.
-10010    bitclear rd, ra        rd = rd & ~bit(ra)              Bit clear.
-10011    addscale rd, ra << 1   rd = rd + ra * 2                Add scaled by 2.
-10100    bitflip  rd, ra        rd = rd ^ bit(ra)               Bit flip.
-10101    addscale rd, ra << 2   rd = rd + ra * 4                Add scaled by 4.
-10110    addscale rd, ra << 3   rd = rd + ra * 8                Add scaled by 8.
-10111    addscale rd, ra << 4   rd = rd + ra * 16               Add scaled by 16.
-11000    signext  rd, ra        rd = sign_extend(rd & mask(ra)) Mask left most bits and sign extend.
-11001    neg      rd, ra        rd = -ra                        Negate.
-11010    lsr      rd, ra        rd = rd >>> ra                  Logical shift right.
-11011    msb      rd, ra        rd = msb(ra)                    Position of most significant 1 bit, (msb(0)==-1)
-11100    shl      rd, ra        rd = rd << ra                   Logical shift left.
-11101    brev     rd, ra        rd = reverse(rd) >> (32-ra)     Reverse bits and shift right.
-11110    asr      rd, ra        rd = rd >> ra                   Arithmetic shift right.
-11111    abs      rd, ra        rd = abs(ra)                    Absolute value.
+000000    mov      rd, ra              rd = ra                               Move.
+000001    cmn      rd, ra              ZNCV = cc(rd + ra)                    Compare values by addition.
+000010    add      rd, ra              rd = rd + ra                          Add
+000011    bic      rd, ra              rd = rd & ~ra                         Logical bit clear.
+000100    mul      rd, ra              rd = rd * ra                          Multiply.
+000101    eor      rd, ra              rd = rd ^ ra                          Logical Exclusive Or.
+000110    sub      rd, ra              rd = rd - ra                          Subtract.
+000111    and      rd, ra              rd = rd & ra                          Logical And.
+001000    not      rd, ra              rd = ~ra                              Not / 1s Complement.
+001001    ror      rd, ra              rd = rotate_right(rd, ra)             Rotate right.
+001010    cmp      rd, ra              ZNCV = cc(rd - ra)                    Compare values.
+001011    rsub     rd, ra              rd = ra - rd                          Reverse subtract.
+001100    btst     rd, ra              Z = rd & bit(ra) == 0                 Bit test.
+001101    or       rd, ra              rd = rd or ra                         Logical or.
+001110    bmask    rd, ra              rd = rd & mask(ra)                    Mask left most bits.
+001111    max      rd, ra              rd = max(ra, rd)                      Maximum.
+010000    bset     rd, ra              rd = rd | bit(ra)                     Bit set.
+010001    min      rd, ra              rd = min(ra, rd)                      Minimum.
+010010    bclr     rd, ra              rd = rd & ~bit(ra)                    Bit clear.
+010011    addscale rd, ra shl 1        rd = rd + (ra << 1)                   Add scaled by 2.
+010100    bchg     rd, ra              rd = rd ^ bit(ra)                     Bit change.
+010101    addscale rd, ra shl 2        rd = rd + (ra << 2)                   Add scaled by 4.
+010110    addscale rd, ra shl 3        rd = rd + (ra << 3)                   Add scaled by 8.
+010111    addscale rd, ra shl 4        rd = rd + (ra << 4)                   Add scaled by 16.
+011000    signext  rd, ra              rd = sign_extend(rd & mask(ra))       Mask left most bits and sign extend.
+011001    neg      rd, ra              rd = -ra                              Negate.
+011010    lsr      rd, ra              rd = rd >> ra                         Logical shift right.
+011011    msb      rd, ra              rd = msb(ra)                          Position of most significant 1 bit, (msb(0)==-1)
+011100    shl      rd, ra              rd = rd << ra                         Logical shift left.
+011101    bitrev   rd, ra              rd = reverse(rd) >> (32-ra)           Reverse bits and shift right.
+011110    asr      rd, ra              rd = rd >> ra                         Arithmetic shift right.
+011111    abs      rd, ra              rd = abs(ra)                          Absolute value.
+100000    mulhd.ss rd, ra, rb          rd = (ra * rb) >> 32                  High half of 32x32 -> 64 bit product; ra, rb are both signed
+100001    mulhd.su rd, ra, rb          rd = (ra * rb) >> 32                  High half of 32x32 -> 64 bit product; ra is signed, rb is unsigned
+100010    mulhd.us rd, ra, rb          rd = (ra * rb) >> 32                  High half of 32x32 -> 64 bit product; rb is signed, ra is unsigned
+100011    mulhd.uu rd, ra, rb          rd = (ra * rb) >> 32                  High half of 32x32 -> 64 bit product; ra, rb are both unsigned
+100100    div.ss   rd, ra, rb          rd = (ra / rb)                        Divide; ra, rb are both signed
+100101    div.su   rd, ra, rb          rd = (ra / rb)                        Divide; ra is signed, rb is unsigned
+100110    div.us   rd, ra, rb          rd = (ra / rb)                        Divide; rb is signed, ra is unsigned
+100111    div.uu   rd, ra, rb          rd = (ra / rb)                        Divide; ra, rb are both unsigned
+101000    adds     rd, ra, rb          rd = saturate32(ra + rb)
+101001    subss    rd, ra, rb          rd = saturate32(ra - rb)
+101010    shls     rd, ra, rb          rd = saturate32(ra << rb)
+101011    clamp16  rd, rb              rd = saturate16(rb)
+101100    addscale rd, ra, rb shl 5    rd = ra + (rb << 5)
+101101    addscale rd, ra, rb shl 6    rd = ra + (rb << 6)
+101110    addscale rd, ra, rb shl 7    rd = ra + (rb << 7)
+101111    addscale rd, ra, rb shl 8    rd = ra + (rb << 8)
+110000    count    rd, rb              rd = count(rb)
+110001    subscale rd, ra, rb shl 1    rd = ra - (rb << 1)
+110010    subscale rd, ra, rb shl 2    rd = ra - (rb << 2)
+110011    subscale rd, ra, rb shl 3    rd = ra - (rb << 3)
+110100    subscale rd, ra, rb shl 4    rd = ra - (rb << 4)
+110101    subscale rd, ra, rb shl 5    rd = ra - (rb << 5)
+110110    subscale rd, ra, rb shl 6    rd = ra - (rb << 6)
+110111    subscale rd, ra, rb shl 7    rd = ra - (rb << 7)
+111000    subscale rd, ra, rb shl 8    rd = ra - (rb << 8)
+111001    op57     rd, rb, ra          Unknown
+111010    op58     rd, rb, ra          Unknown
+111011    op59     rd, rb, ra          Unknown
+111100    op60     rd, rb, ra          Unknown
+111101    op61     rd, rb, ra          Unknown
+111110    op62     rd, rb, ra          Unknown
+111111    op63     rd, rb, ra          Unknown
 
 Where:
   All bit shifts counts are modulo 32 (ie. masked with &31).
   bit(x) =  1 << x
   mask(x) = bit(x)-1
+  saturate16(x) = min(0x7fff, max(-0x8000, x))
+  saturate32(x) = min(0x7fffffff, max(-0x80000000, x))
+  count(x) = number of 1 bits in x.
 ```
 
 #### Load/Store Operation Width
@@ -338,6 +380,7 @@ The width of memory operations _<w>_ is encoded as follows:
 0000 0000 001d dddd    swi rd              Software Interrupt.  Raise interrupt 0x20+(rd&0x1f)
 
 0000 0000 010d dddd    b rd                Branch to address in rd, ie. pc = rd.
+0000 0000 0101 1010    rts                 Return from function (equivalent to 'b lr')
 0000 0000 011d dddd    bl rd               Save pc to lr and branch to target, ie. pc = rd.
 
 0000 0000 1000 dddd    switch.b rd         Table branch byte.  pc = pc + 2*(*(s8 *)(pc+rd))
@@ -405,10 +448,6 @@ Memory access:
 1010 0000 ww0 d:5 a:5 c:4 00 b:5           ld<w><cc> rd, (ra, rb)          if (<cc>) rd = *(ra+rb*width)
 1010 0000 ww1 d:5 a:5 c:4 00 b:5           st<w><cc> rd, (ra, rb)          if (<cc>) *(ra+rb*width) = d
 
-# Conditional with 5 bit displacement
-1010 0000 ww0 d:5 a:5 c:4 10 u:5           ld<w><cc> rd, u(ra)             if (<cc>) rd = *(ra+u)
-1010 0000 ww1 d:5 a:5 c:4 10 u:5           st<w><cc> rd, u(ra)             if (<cc>) *(ra+u) = d
-
 # Conditional with pre decrement
 1010 0100 ww0 d:5 a:5 c:4 00 0 0000        ld<w><cc> rd, --(ra)            if (<cc>) rd = *--ra
 1010 0100 ww1 d:5 a:5 c:4 00 0 0000        st<w><cc> rd, --(ra)            if (<cc>) *--ra = rd
@@ -434,69 +473,11 @@ Memory access:
 
 Conditional Arithmetic and Logical Operations:
 ```
-1100 00 op:5 d:5 a:5 c:4 00 b:5            <op><cc> rd, ra, rb             if (<cc>) rd = rd op ra
-1100 00 op:5 d:5 a:5 c:4 10 u:5            <op><cc> rd, ra, u              if (<cc>) rd = ra op u
-
-Where:
-  op is an operation is according to 5 bit operation table (see 16 bit instructions):
-    mov, cmn, add, bic, mul, eor, sub, and, not, ror, cmp, rsub, btest, or, bmask, max,
-    bitset, min, bitclear, addscale2, bitflip, addscale4, addscale8, addscale16, 
-    signext, neg, lsr, count, shl, brev, asr, abs
-
-  unary operations ignore ra, ie '<op><cc> rd, ra, rb' behaves as 'if (<cc>) rd = <op>(rb)'
-
-  cc is a condition code test (see condition code table):
-    eq,ne ,cs/lo, cc/hs, mi, pl, vs, vc, hi, ls, ge, lt, gt, le 
+1100 0 op:6 d:5 a:5 c:4 00 b:5            <op><cc> rd, ra, rb             if (<cc>) rd = rd op ra
+1100 0 op:6 d:5 a:5 c:4 1 i:6             <op><cc> rd, ra, i              if (<cc>) rd = ra op i
 ```
 
-Conditional Multiply Instructions:
-```
-1100 0100 000 d:5 a:5 c:4 00 b:5           mulhd<cc>.ss rd, ra, rb            if (<cc>) rd = (ra * rb) >> 32
-1100 0100 000 d:5 a:5 c:4 1 i:6            mulhd<cc>.ss rd, ra, i             if (<cc>) rd = (ra * i) >> 32
-1100 0100 001 d:5 a:5 c:4 00 b:5           mulhd<cc>.su rd, ra, rb            if (<cc>) rd = (ra * rb) >> 32
-1100 0100 001 d:5 a:5 c:4 1 i:6            mulhd<cc>.su rd, ra, i             if (<cc>) rd = (ra * i) >> 32
-1100 0100 010 d:5 a:5 c:4 00 b:5           mulhd<cc>.us rd, ra, rb            if (<cc>) rd = (ra * rb) >> 32
-1100 0100 010 d:5 a:5 c:4 1 i:6            mulhd<cc>.us rd, ra, i             if (<cc>) rd = (ra * i) >> 32
-1100 0100 011 d:5 a:5 c:4 00 b:5           mulhd<cc>.uu rd, ra, rb            if (<cc>) rd = (ra * rb) >> 32
-1100 0100 011 d:5 a:5 c:4 1 i:6            mulhd<cc>.uu rd, ra, i             if (<cc>) rd = (ra * i) >> 32
-```
-
-Conditional Division Instructions:
-```
-1100 0100 100 d:5 a:5 c:4 00 b:5           div<cc>.ss rd, ra, rb              if (<cc>) rd = ra / rb
-1100 0100 100 d:5 a:5 c:4 1 i:6            div<cc>.ss rd, ra, i               if (<cc>) rd = ra / i
-1100 0100 101 d:5 a:5 c:4 00 b:5           div<cc>.su rd, ra, rb              if (<cc>) rd = ra / rb
-1100 0100 101 d:5 a:5 c:4 1 i:6            div<cc>.su rd, ra, i               if (<cc>) rd = ra / i
-1100 0100 110 d:5 a:5 c:4 00 b:5           div<cc>.us rd, ra, rb              if (<cc>) rd = ra / rb
-1100 0100 110 d:5 a:5 c:4 1 i:6            div<cc>.us rd, ra, i               if (<cc>) rd = ra / i
-1100 0100 111 d:5 a:5 c:4 00 b:5           div<cc>.uu rd, ra, rb              if (<cc>) rd = ra / rb
-1100 0100 111 d:5 a:5 c:4 1 i:6            div<cc>.uu rd, ra, i               if (<cc>) rd = ra / i
-```
-
-Additional Conditional Arithmetic and Logical Operations
-```
-1100 0101 000 d:5 a:5 c:4 00 b:5           adds<cc> rd, ra, rb                if (<cc>) rd = saturate32(ra+rb)
-1100 0101 000 d:5 a:5 c:4 1 i:6            adds<cc> rd, ra, i                 if (<cc>) rd = saturate32(ra+i)
-1100 0101 001 d:5 a:5 c:4 00 b:5           subs<cc> rd, ra, rb                if (<cc>) rd = saturate32(ra-rb)
-1100 0101 001 d:5 a:5 c:4 1 i:6            subs<cc> rd, ra, i                 if (<cc>) rd = saturate32(ra-i)
-1100 0101 010 d:5 a:5 c:4 00 b:5           shls<cc> rd, ra, rb                if (<cc>) rd = saturate32(ra << rb)
-1100 0101 010 d:5 a:5 c:4 1 i:6            shls<cc> rd, ra, i                 if (<cc>) rd = saturate32(ra << i)
-1100 0101 011 d:5 a:5 c:4 00 b:5           clipsh<cc> rd, ra, rb              if (<cc>) rd = saturate16(rb)
-1100 0101 011 d:5 a:5 c:4 1 i:6            clipsh<cc> rd, ra, i               if (<cc>) rd = saturate16(i)
-1100 0101 1xx d:5 a:5 c:4 00 b:5           addscale<cc> rd, ra, rb << x+5     if (<cc>) rd = ra + (rb << (x+5))
-1100 0101 1xx d:5 a:5 c:4 1 i:6            addscale<cc> rd, ra, i << x+5      if (<cc>) rd = ra + (i << (x+5))
-1100 0110 000 d:5 a:5 c:4 00 b:5           count<cc> rd, ra, rb               if (<cc>) rd = count(rb)
-1100 0110 000 d:5 a:5 c:4 1 i:6            count<cc> rd, ra, i                if (<cc>) rd = count(i)
-1100 0110 xxx d:5 a:5 c:4 00 b:5           subscale<cc> rd, ra, rb << x       if (<cc>) rd = ra - (rb << x))
-1100 0110 xxx d:5 a:5 c:4 1 i:6            subscale<cc> rd, ra, i << x        if (<cc>) rd = ra - (i << x))
-1100 0111 000 d:5 a:5 c:4 00 b:5           subscale<cc> rd, ra, rb << 8       if (<cc>) rd = ra - (rb << 8)
-1100 0111 000 d:5 a:5 c:4 1 i:6            subscale<cc> rd, ra, i << 8        if (<cc>) rd = ra - (i << 8)
-
-Where:
-  saturate16(x) = min(0x7fff, max(-0x8000, x))
-  saturate32(x) = min(0x7fffffff, max(-0x80000000, x))
-  count(x) = number of 1 bits in x.
-```
+where 'op' is taken from the arithmetic operations table above and 'cc' from the condition code table. 'i' is treated as either signed or unsigned, depending on the operation.
 
 Floating Point Operations:
 ```
@@ -793,11 +774,12 @@ Encoded as:
 1111 01 X vop:6 rs:3 d:10 a:10 z1 P:3 F:1 i:6  v<op><X> Rd[+rs], Ra[+rs], #i [SETF] [IFZ|IFNZ|IFN|IFNN|IFC|IFNC]
 ```
 
-Where <X> is H (16) or L (32), and determines the sign extension behaviour of source operands.  ie.  H (16), will sign extend the 16th bit when widening source operands.
+where i is a 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
 
-i as a 6-bit immediate value; zero-extended and supplied to each of the 16 parallel operations
+The 1-bit field 'X' serves one of two purposes depending on the value of vop:
 
-The operations <op> are encoded as follows:
+If vop &lt; 48, then &lt;X&gt; is either 16 (aka. 'H', corresponding to X=0 in the instruction) or 32 (aka. 'L', corresponding to X=1), and determines the sign extension behaviour of source operands. ie. H (16), will sign extend the 16th bit when widening source operands. The operations &lt;op&gt; encoded with vop &lt; 48 are:
+
 ```
 000000    vmov     Move.
 000001    vbitplanes Make mask.  Rd[i] = (Rb[i]&(1<<i)) ? -1 : 0.
@@ -827,9 +809,9 @@ The operations <op> are encoded as follows:
 011001    vmax     Maximum       R_d[i] = MAX(R_a[i], R_b[i])
 011010    vdist    Distance      R_d[i] = ABS(R_a[i] - R_b[i])
 011011    vdists   Distance      R_d[i] = MIN(MAX_INT<WIDTH>, ABS(R_a[i] - R_b[i]))
-011100    vclip    Bounds Clamp  R_d[i] = MAX(0, MIN(R_a[i], R_b[i])) ; eg R_d[i] = clamp(R_a[i], 0, R_b[i])
+011100    vclip    Unsigned Clamp  R_d[i] = MAX(0, MIN(R_a[i], R_b[i])) ; eg R_d[i] = clamp(R_a[i], 0, R_b[i])
 011101    vsign    Sign.         Rd[i] = sgn(Ra[i]) + Rb[i].
-011110    vop30    Unused.       R_d[i] = 0
+011110    vclips   Signed Clamp  R_d[i] = MAX(-R_b[i], MIN(R_a[i], R_b[i])) ; eg R_d[i] = clamp(R_a[i], -R_b[i], R_b[i])
 011111    vtestmag Compare GE    R_d[i] = (R_a[i] >= R_b[i]); 
 100000    vadd     Add           R_d[i] = R_a[i] + R_b[i]
 100001    vadds    Add with saturation  R_d[i] = saturate(R_a[i] + R_b[i]) ; saturate to max/min int.
@@ -847,6 +829,13 @@ The operations <op> are encoded as follows:
 101101    vop45    Unused.       R_d[i] = 0
 101110    vop46    Unused.       R_d[i] = 0
 101111    vop47    Unused.       R_d[i] = 0
+```
+
+For vop &gt;= 48, &lt;X&gt; is not part of the instruction name; X instead seems to choose between two separate instruction tables, both based around different usages of a 16x16 -&gt; 32 bit multiplier:
+
+For X=0, the operations are:
+
+```
 110000    vmull.ss    Multiply      R_d[i] = R_a[i] * R_b[i]
 110001    vmulls.ss   Saturated Multiply (signed - saturated to max/min int)
 110010    vmulmd.ss   Multiply middle word result (bytes 2:1) (only byte 2 signed)
@@ -861,9 +850,32 @@ The operations <op> are encoded as follows:
 111011    vmulhdr.uu  Multiply high word result with round-to-nearest/round (Ra and Rb unsigned)
 111100    vmulhdt.ss  Multiply high word result with round-to-zero/truncation (Ra and Rb signed)  
 111101    vmulhdt.su  Multiply high word result with round-to-zero/truncation (Ra signed, Rb unsigned)
-111110    vop62       Unused. R_d[i] = 0
-111111    vop63       Unused. R_d[i] = 0
+111110    vop62.0     Unused. R_d[i] = 0
+111111    vop63.0     Unused. R_d[i] = 0
 ```
+
+For X=1, the operations multiply two 16-bit values (32-bit operands are truncated) and gives a full-width 32-bit result:
+
+```
+111110    vop48.1     Unused. R_d[i] = 0
+111111    vop49.1     Unused. R_d[i] = 0
+111110    vop50.1     Unused. R_d[i] = 0
+111111    vop51.1     Unused. R_d[i] = 0
+111110    vmul32.ss   Full-width multiply (Ra and Rb are 16-bit signed)
+111111    vmul32.su   Full-width multiply (Ra is 16-bit signed, Rb is 16-bit unsigned)
+111110    vmul32.us   Full-width multiply (Ra is 16-bit unsigned, Rb is 16-bit signed)
+111111    vmul32.uu   Full-width multiply (Ra and Rb are 16-bit unsigned)
+111110    vop56.1     Unused. R_d[i] = 0
+111111    vop57.1     Unused. R_d[i] = 0
+111110    vop58.1     Unused. R_d[i] = 0
+111111    vop59.1     Unused. R_d[i] = 0
+111110    vop60.1     Unused. R_d[i] = 0
+111111    vop61.1     Unused. R_d[i] = 0
+111110    vop62.1     Unused. R_d[i] = 0
+111111    vop63.1     Unused. R_d[i] = 0
+```
+
+Note: When running code under the standard R-Pi firmware, the instructions with X=1 and vop &gt;= 56 seem to cause the VPU to hang. What happens when running these instructions under custom firmware is unconfirmed.
 
 ### Vector 80 Bit Instruction Word
 Format of the first 48 bits is very similar to 48-bit (above). The main difference is that there are flags for repeating an instruction a specified number of times, and additional vector addressing modes.
