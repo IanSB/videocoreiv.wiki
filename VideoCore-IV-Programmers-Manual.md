@@ -401,18 +401,18 @@ Memory Operations:
                                            but pc/lr is stored/loaded ("stm lr/ldm pc"). The same
                                            applies at least to "stm r24-r7, lr, (--sp)".
 
-0000 010o oooo dddd    ld   rd, o*4(sp)    Load from memory relative to stack pointer.
-0000 011o oooo dddd    st   rd, o*4(sp)    Store to memory relative to stack pointer.
+0000 010o oooo dddd    ld   rd, (sp+o*4)   Load from memory relative to stack pointer.
+0000 011o oooo dddd    st   rd, (sp+o*4)   Store to memory relative to stack pointer.
 
 0000 1ww0 ssss dddd    ld<w>   rd, (rs)    Load from memory.
 0000 1ww1 ssss dddd    st<w>   rd, (rs)    Store to memory.
 
-0001 0ooo oood dddd    lea  rd, o*4(sp)    rd = sp + o*4
+0001 0ooo oood dddd    add  rd, sp, o*4    rd = sp + o*4
 
 0001 1ccc cooo oooo    b<cc>  $+o*2        Branch on condition to target.
 
-0010 uuuu ssss dddd    ld  rd, u*4(rs)     rd = *(rs + u*4)
-0011 uuuu ssss dddd    st  rd, u*4(rs)     *(rs + u*4) = rd
+0010 uuuu ssss dddd    ld  rd, (rs+u*4)    rd = *(rs + u*4)
+0011 uuuu ssss dddd    st  rd, (rs+u*4)    *(rs + u*4) = rd
 ```
 Arithmetic and Logical Operations:
 ```
@@ -439,44 +439,51 @@ Long conditional branch and branch and link:
 Memory access:
 ```
 # Conditional with indexed
-1010 0000 ww0 d:5 a:5 c:4 00 b:5           ld<w><cc> rd, (ra, rb)          if (<cc>) rd = *(ra+rb*width)
-1010 0000 ww1 d:5 a:5 c:4 00 b:5           st<w><cc> rd, (ra, rb)          if (<cc>) *(ra+rb*width) = d
-
-# Conditional with pre decrement
-1010 0100 ww0 d:5 a:5 c:4 00 0 0000        ld<w><cc> rd, --(ra)            if (<cc>) rd = *--ra
-1010 0100 ww1 d:5 a:5 c:4 00 0 0000        st<w><cc> rd, --(ra)            if (<cc>) *--ra = rd
-
-# Conditional with post increment
-1010 0101 ww0 d:5 a:5 c:4 00 0 0000        ld<w><cc> rd, (ra)++            if (<cc>) rd = *ra++
-1010 0101 ww1 d:5 a:5 c:4 00 0 0000        st<w><cc> rd, (ra)++            if (<cc>) *ra++ = rd
+1010 0000 ww0 d:5 a:5 c:4 00 b:5           ld<w>.<cc> rd, (ra + rb << w)   if (<cc>) rd = *(ra+rb*width)
+1010 0000 ww1 d:5 a:5 c:4 00 b:5           st<w>.<cc> rd, (ra + rb << w)   if (<cc>) *(ra+rb*width) = d
 
 # 12 bit displacement
-1010 001o ww0 d:5 a:5 o:11                 ld<w> rd, o(ra)                 rd = *(ra+o)
-1010 001o ww1 d:5 a:5 o:11                 st<w> rd, o(ra)                 *(ra+o) = rd
+1010 001o ww0 d:5 a:5 o:11                 ld<w> rd, (ra+o)                rd = *(ra+o)
+1010 001o ww1 d:5 a:5 o:11                 st<w> rd, (ra+o)                *(ra+o) = rd
+
+# Conditional with pre decrement
+1010 0100 ww0 d:5 a:5 c:4 00 0 0000        ld<w>.<cc> rd, (--ra)           if (<cc>) rd = *--ra
+1010 0100 ww1 d:5 a:5 c:4 00 0 0000        st<w>.<cc> rd, (--ra)           if (<cc>) *--ra = rd
+
+# Conditional with post increment
+1010 0101 ww0 d:5 a:5 c:4 00 0 0000        ld<w>.<cc> rd, (ra++)           if (<cc>) rd = *ra++
+1010 0101 ww1 d:5 a:5 c:4 00 0 0000        st<w>.<cc> rd, (ra++)           if (<cc>) *ra++ = rd
 
 # 16 bit displacement
-1010 1000 ww 0 d:5 o:16                    ld<w> rd, o(r24)                rd = *(r24+o)
-1010 1000 ww 1 d:5 o:16                    st<w> rd, o(r24)                *(r24+o) = rd
-1010 1001 ww 0 d:5 o:16                    ld<w> rd, o(sp)                 rd = *(sp+o)
-1010 1001 ww 1 d:5 o:16                    st<w> rd, o(sp)                 *(sp+o) = rd
-1010 1010 ww 0 d:5 o:16                    ld<w> rd, o(pc)                 rd = *(pc+o)
-1010 1010 ww 1 d:5 o:16                    st<w> rd, o(pc)                 *(pc+o) = rd
-1010 1011 ww 0 d:5 o:16                    ld<w> rd, o(r0)                 rd = *(r0+o)
-1010 1011 ww 1 d:5 o:16                    st<w> rd, o(r0)                 *(r0+o) = rd
+1010 1000 ww 0 d:5 o:16                    ld<w> rd, (r24+o)              rd = *(r24+o)
+1010 1000 ww 1 d:5 o:16                    st<w> rd, (r24+o)              *(r24+o) = rd
+1010 1001 ww 0 d:5 o:16                    ld<w> rd, (sp+o)               rd = *(sp+o)
+1010 1001 ww 1 d:5 o:16                    st<w> rd, (sp+o)               *(sp+o) = rd
+1010 1010 ww 0 d:5 o:16                    ld<w> rd, (pc+o)               rd = *(pc+o)
+1010 1010 ww 1 d:5 o:16                    st<w> rd, (pc+o)               *(pc+o) = rd
+1010 1011 ww 0 d:5 o:16                    ld<w> rd, (r0+o)               rd = *(r0+o)
+1010 1011 ww 1 d:5 o:16                    st<w> rd, (r0+o)               *(r0+o) = rd
+```
+
+Arithmetic and Logical Operations
+```
+1011 00 op:5 d:5 i:16                      <op> rd, i                     rd = rd op i
+1011 01 s:5 d:5 i:16                       add rd, rs, i                  rd = rs + i
+1011 1111 111 d:5 o:16                     add rd, pc, o                  rd = pc + o
 ```
 
 Conditional Arithmetic and Logical Operations:
 ```
-1100 0 op:6 d:5 a:5 c:4 00 b:5            <op><cc> rd, ra, rb             if (<cc>) rd = rd op ra
-1100 0 op:6 d:5 a:5 c:4 1 i:6             <op><cc> rd, ra, i              if (<cc>) rd = ra op i
+1100 0 op:6 d:5 a:5 c:4 00 b:5             <op>.<cc> rd, ra, rb           if (<cc>) rd = rd op ra
+1100 0 op:6 d:5 a:5 c:4 1 i:6              <op>.<cc> rd, ra, i            if (<cc>) rd = ra op i
 ```
 
 where 'op' is taken from the arithmetic operations table above and 'cc' from the condition code table. 'i' is treated as either signed or unsigned, depending on the operation.
 
 Floating Point Operations:
 ```
-1100 100 fop:4 d:5 a:5 c:4 00 b:5          <fop><cc> rd, ra, rb                if (<cc>) rd = ra fop rb
-1100 100 fop:4 d:5 a:5 c:4 1 i:6           <fop><cc> rd, ra, i                 if (<cc>) rd = ra fop float6(i)
+1100 100 fop:4 d:5 a:5 c:4 00 b:5          <fop>.<cc> rd, ra, rb          if (<cc>) rd = ra fop rb
+1100 100 fop:4 d:5 a:5 c:4 1 i:6           <fop>.<cc> rd, ra, i           if (<cc>) rd = ra fop float6(i)
 Where:
   fop is an operation according to the 4 bit floating point operation table:
     fadd, fsub, fmul, fdiv, fcmp, fabs, frsub, fmax, 
@@ -503,18 +510,25 @@ Where:
 
 Floating Point Integer Conversion:
 ```
-1100 101 0 000 d:5 a:5 c:4 00 b:5          ftrunc<cc> rd, ra, sasl rb         if (<cc>) rd = (int)(ra*pow(2,rb))
-1100 101 0 000 d:5 a:5 c:4 1 i:6           ftrunc<cc> rd, ra, sasl i          if (<cc>) rd = (int)(ra*pow(2,i))
-1100 101 0 001 d:5 a:5 c:4 00 b:5          floor<cc> rd, ra, sasl rb          if (<cc>) rd = (int)floor(ra*pow(2,rb))
-1100 101 0 001 d:5 a:5 c:4 1 i:6           floor<cc> rd, ra, sasl i           if (<cc>) rd = (int)floor(ra*pow(2,i))
-1100 101 0 010 d:5 a:5 c:4 00 b:5          flts<cc> rd, ra, sasr rb           if (<cc>) rd = ((float)(int)ra)/pow(2,rb)
-1100 101 0 010 d:5 a:5 c:4 1 i:6           flts<cc> rd, ra, sasr i            if (<cc>) rd = ((float)(int)ra)/pow(2,i)
-1100 101 0 011 d:5 a:5 c:4 00 b:5          fltu<cc> rd, ra, sasr rb           if (<cc>) rd = ((float)(uint)ra)/pow(2,rb)
-1100 101 0 011 d:5 a:5 c:4 1 i:6           fltu<cc> rd, ra, sasr i            if (<cc>) rd = ((float)(uint)ra)/pow(2,i)
+1100 101 0 000 d:5 a:5 c:4 00 b:5          ftrunc.<cc> rd, ra, sasl rb    if (<cc>) rd = (int)(ra*pow(2,rb))
+1100 101 0 000 d:5 a:5 c:4 1 i:6           ftrunc.<cc> rd, ra, sasl i     if (<cc>) rd = (int)(ra*pow(2,i))
+1100 101 0 001 d:5 a:5 c:4 00 b:5          floor.<cc> rd, ra, sasl rb     if (<cc>) rd = (int)floor(ra*pow(2,rb))
+1100 101 0 001 d:5 a:5 c:4 1 i:6           floor.<cc> rd, ra, sasl i      if (<cc>) rd = (int)floor(ra*pow(2,i))
+1100 101 0 010 d:5 a:5 c:4 00 b:5          flts.<cc> rd, ra, sasr rb      if (<cc>) rd = ((float)(int)ra)/pow(2,rb)
+1100 101 0 010 d:5 a:5 c:4 1 i:6           flts.<cc> rd, ra, sasr i       if (<cc>) rd = ((float)(int)ra)/pow(2,i)
+1100 101 0 011 d:5 a:5 c:4 00 b:5          fltu.<cc> rd, ra, sasr rb      if (<cc>) rd = ((float)(uint)ra)/pow(2,rb)
+1100 101 0 011 d:5 a:5 c:4 1 i:6           fltu<cc> rd, ra, sasr i        if (<cc>) rd = ((float)(uint)ra)/pow(2,i)
 
 Where:
   sasl is an arithmetic shift left by a signed amount (ie negative shifts, shift to the right).
   sasr is an arithmetic shift right by a signed amount (ie negative shifts, shift to the left).
+```
+
+Processor Control Register Access:
+```
+1100 1100 000 d:5 0000 0000 000 a:5        mov pd, ra                     pd = ra
+1100 1100 001 d:5 0000 0000 000 a:5        mov rd, pd                     rd = pa
+
 ```
 
 ### Scalar 48 Bit Instruction Word
@@ -525,13 +539,13 @@ Memory access:
 1110 0010 0000 0000 u:32                   jl u                               Save pc to lr and jump to target.
 1110 0011 0000 0000 o:32                   bl $+o                             Save pc to lr and branch to target.
 
-1110 0101 000 d:5 o:32                     lea rd, o(pc)                      rd = pc + o
+1110 0101 000 d:5 o:32                     add rd, pc, o                      rd = pc + o
 
-1110 0110 ww 0 d:5 s:5 o:27                ld<w>  rd, o(rs)                   Load from address rs+o to rd+o
-1110 0110 ww 1 d:5 s:5 o:27                st<w>  rd, o(rs)                   Store from rd to address rs+o
+1110 0110 ww 0 d:5 s:5 o:27                ld<w>  rd, (rs+o)                  Load from address rs+o to rd+o
+1110 0110 ww 1 d:5 s:5 o:27                st<w>  rd, (rs+o)                  Store from rd to address rs+o
 
-1110 0111 ww 0 d:5 11111 o:27              ld<w>  rd, o(pc)                   Load pc relative.
-1110 0111 ww 1 d:5 11111 o:27              st<w>  rd, o(pc)                   Store pc relative.
+1110 0111 ww 0 d:5 11111 o:27              ld<w>  rd, (pc+o)                  Load pc relative.
+1110 0111 ww 1 d:5 11111 o:27              st<w>  rd, (pc+o)                  Store pc relative.
 
 ```
 Arithmetic and Logical operations with 32 bit immediate:
