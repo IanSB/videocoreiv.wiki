@@ -865,20 +865,20 @@ For X=0, the operations are:
 For X=1, the operations multiply two 16-bit values (32-bit operands are truncated) and gives a full-width 32-bit result:
 
 ```
-111110    vop48.1     Unused. R_d[i] = 0
-111111    vop49.1     Unused. R_d[i] = 0
-111110    vop50.1     Unused. R_d[i] = 0
-111111    vop51.1     Unused. R_d[i] = 0
-111110    vmul32.ss   Full-width multiply (Ra and Rb are 16-bit signed)
-111111    vmul32.su   Full-width multiply (Ra is 16-bit signed, Rb is 16-bit unsigned)
-111110    vmul32.us   Full-width multiply (Ra is 16-bit unsigned, Rb is 16-bit signed)
-111111    vmul32.uu   Full-width multiply (Ra and Rb are 16-bit unsigned)
-111110    vop56.1     Unused. R_d[i] = 0
-111111    vop57.1     Unused. R_d[i] = 0
-111110    vop58.1     Unused. R_d[i] = 0
-111111    vop59.1     Unused. R_d[i] = 0
-111110    vop60.1     Unused. R_d[i] = 0
-111111    vop61.1     Unused. R_d[i] = 0
+110000    vop48.1     Unused. R_d[i] = 0
+110001    vop49.1     Unused. R_d[i] = 0
+110010    vop50.1     Unused. R_d[i] = 0
+110011    vop51.1     Unused. R_d[i] = 0
+110100    vmul32.ss   Full-width multiply (Ra and Rb are 16-bit signed)
+110101    vmul32.su   Full-width multiply (Ra is 16-bit signed, Rb is 16-bit unsigned)
+110110    vmul32.us   Full-width multiply (Ra is 16-bit unsigned, Rb is 16-bit signed)
+110111    vmul32.uu   Full-width multiply (Ra and Rb are 16-bit unsigned)
+111000    vop56.1     Unused. R_d[i] = 0
+111001    vop57.1     Unused. R_d[i] = 0
+111010    vop58.1     Unused. R_d[i] = 0
+111011    vop59.1     Unused. R_d[i] = 0
+111100    vop60.1     Unused. R_d[i] = 0
+111101    vop61.1     Unused. R_d[i] = 0
 111110    vop62.1     Unused. R_d[i] = 0
 111111    vop63.1     Unused. R_d[i] = 0
 ```
