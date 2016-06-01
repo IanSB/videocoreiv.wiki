@@ -846,16 +846,16 @@ For X=0, the operations are:
 ```
 110000    vmull.ss    Multiply      R_d[i] = R_a[i] * R_b[i]
 110001    vmulls.ss   Saturated Multiply (signed - saturated to max/min int)
-110010    vmulmd.ss   Multiply middle word result (bytes 2:1) (only byte 2 signed)
-110011    vmulmds.ss  Saturated Multiply middle word result (signed - saturated to max/min int)
+110010    vmulm.ss    Multiply middle word result (bytes 2:1) (only byte 2 signed)
+110011    vmulms.ss   Saturated Multiply middle word result (signed - saturated to max/min int)
 110100    vmulhd.ss   Multiply high word result (round-to-minus-inf/floor) (Ra and Rb signed)
 110101    vmulhd.su   Multiply high word result (round-to-minus-inf/floor) (Ra signed, Rb unsigned)
 110110    vmulhd.us   Multiply high word result (round-to-minus-inf/floor) (Ra unsigned, Rb signed)
 110111    vmulhd.uu   Multiply high word result (round-to-minus-inf/floor) (Ra and Rb unsigned)
-111000    vmulhdr.ss  Multiply high word result with round-to-nearest/round (Ra and Rb signed)
-111001    vmulhdr.su  Multiply high word result with round-to-nearest/round (Ra signed, Rb unsigned)
-111010    vmulhdr.us  Multiply high word result with round-to-nearest/round (Ra unsigned, Rb signed)
-111011    vmulhdr.uu  Multiply high word result with round-to-nearest/round (Ra and Rb unsigned)
+111000    vmulhn.ss   Multiply high word result with round-to-nearest/round (Ra and Rb signed)
+111001    vmulhn.su   Multiply high word result with round-to-nearest/round (Ra signed, Rb unsigned)
+111010    vmulhn.us   Multiply high word result with round-to-nearest/round (Ra unsigned, Rb signed)
+111011    vmulhn.uu   Multiply high word result with round-to-nearest/round (Ra and Rb unsigned)
 111100    vmulhdt.ss  Multiply high word result with round-to-zero/truncation (Ra and Rb signed)  
 111101    vmulhdt.su  Multiply high word result with round-to-zero/truncation (Ra signed, Rb unsigned)
 111110    vop62.0     Unused. R_d[i] = 0
