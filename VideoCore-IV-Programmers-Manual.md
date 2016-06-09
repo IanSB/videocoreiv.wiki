@@ -75,9 +75,9 @@ Responders are:
   0x7e000000 - 0x7effffff  ; IO
 ```
 #### L1 Instruction Cache
-Looks like a 16Kb direct mapped icache.
+16Kb Icache, 32bytes per cache line. Involved in the branch prediction logic on the VPU.
 #### L1 Data Cache
-tbd.
+As far as I understand, the VPU does not cache a data cache. Register definitions seem to support this theory.
 #### L2 Cache
 128Kb 4 way set associative cache.
 ### Scalar Register Configuration
