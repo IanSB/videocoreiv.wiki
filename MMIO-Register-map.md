@@ -16,7 +16,6 @@
     <tr><td>7E102000</td><td></td><td>a2w</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E103000</td><td>Audio Video Standard</td><td>avs</td><td>Dump unregistered MMIO.</td><td>http://en.wikipedia.org/wiki/Audio_Video_Standard</td></tr>
     <tr><td>7E104000</td><td>Random Number Generator</td><td>rng</td><td>Dump unregistered MMIO.</td><td></td></tr>
-
     <tr><td>7E200000</td><td>GPIOs</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E201000</td><td>UART0</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E202000</td><td><a href="#wiki-altmmc">Legacy MMC host controller.</a></td><td></td><td>bootcode.bin</td><td>Used during boot by the bootrom and bootcode.bin</td></tr>
@@ -26,8 +25,6 @@
     <tr><td>7E206000<br/>7E207000</td><td></td><td>pixv</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E208000</td><td></td><td>dpi</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E209000</td><td>Display Serial Interface</td><td>dsi</td><td>Dump unregistered MMIO.</td><td></td></tr>
-
-
     <tr><td>7E20C000</td><td>Pulse Width Modulator</td><td>pwm0</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E20D000</td><td></td><td>perm</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E20E000</td><td></td><td>tec</td><td>Dump unregistered MMIO.</td><td></td></tr>
@@ -38,7 +35,6 @@
     <tr><td>7E213000</td><td></td><td>AVSP</td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E214000</td><td></td><td>0</td><td>bootrom</td><td></td></tr>
     <tr><td>7E215000</td><td>Auxiliaries</td><td>aux0</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
-
     <tr><td>7E300000</td><td>EMMC</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E400000</td><td>ddrv</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
     <tr><td>7E600000</td><td>SMI</td><td>smi_</td><td>???</td><td></td></tr>
@@ -51,12 +47,9 @@
     <tr><td>7E808000</td><td></td><td>hdmi</td><td>mailbox</td><td></td></tr>
     <tr><td>7E809000</td><td></td><td>hdcp</td><td>mailbox</td><td></td></tr>
     <tr><td>7E80a000</td><td></td><td>arbr</td><td>mailbox</td><td></td></tr>
-
     <tr><td>7E900000</td><td>dbus</td><td></td><td>mailbox</td><td>Size 0x8000 (related to hdmi?)</td></tr>
     <tr><td>7E910000</td><td>ave0</td><td></td><td>mailbox</td><td>Size 0x8000</td></tr>
-
     <tr><td>7E980000</td><td>USB</td><td></td><td>Documentation</td><td></td></tr>
-
     <tr><td>7EE00000</td><td>SDRAM Controller</td><td>sdco</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE01000</td><td>L2 Cache Controller</td><td>l2cc</td><td>bootcode.bin</td><td></td></tr>
     <tr><td>7EE02000</td><td>L1 Cache Controller</td><td>l1cc</td><td>bootcode.bin</td><td></td></tr>
