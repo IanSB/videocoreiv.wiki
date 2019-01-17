@@ -286,7 +286,7 @@ The operations are encoded as follows:
 001001    ror      rd, ra              rd = rotate_right(rd, ra)             Rotate right.
 001010    cmp      rd, ra              ZNCV = cc(rd - ra)                    Compare values.
 001011    rsub     rd, ra              rd = ra - rd                          Reverse subtract.
-001100    btest    rd, ra              Z = rd & bit(ra) == 0                 Bit test.
+001100    btest    rd, ra              Z = (rd & bit(ra)) == 0               Bit test.
 001101    or       rd, ra              rd = rd or ra                         Logical or.
 001110    bmask    rd, ra              rd = rd & mask(ra)                    Mask left most bits.
 001111    max      rd, ra              rd = max(ra, rd)                      Maximum.
