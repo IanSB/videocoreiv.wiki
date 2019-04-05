@@ -37,7 +37,7 @@
     <tr><td>7E215000</td><td>Auxiliaries</td><td>aux0</td><td>Documentation</td><td>UART1, SPI1 and SPI2</td></tr>
     <tr><td>7E300000</td><td>EMMC</td><td></td><td>Documentation</td><td></td></tr>
     <tr><td>7E400000</td><td>ddrv</td><td></td><td>Dump unregistered MMIO.</td><td></td></tr>
-    <tr><td>7E600000</td><td>SMI</td><td>smi_</td><td>???</td><td></td></tr>
+    <tr><td>7E600000</td><td>SMI</td><td>smi_</td><td>bootrom</td><td>Secondary Memory Interface</td></tr>
     <tr><td>7E800000</td><td></td><td>ucam</td><td>mailbox</td><td>Size 0x2000</td></tr>
     <tr><td>7E802000</td><td></td><td>cmi</td><td>mailbox</td><td></td></tr>
     <tr><td>7E804000</td><td>BSC1</td><td>i2c</td><td>Documentation</td><td></td></tr>
