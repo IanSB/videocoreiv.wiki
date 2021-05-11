@@ -1,4 +1,7 @@
 # VideoCore IV Programmers Manual
+
+[Official VideoCore IV 3D Architecture Reference Guide](https://docs.broadcom.com/docs/12358545)
+
 ```
 Disclaimer:
 
