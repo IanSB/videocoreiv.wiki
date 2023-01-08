@@ -36,7 +36,7 @@ Contributors:
 * thubble
 * mgottschlag
 * eizo-san
-* psi-squared
+* Sarah Ocean
 
 ## Notes
 1. NOTE: This is in a very early state and is of limited accuracy.  This is an early release by request.
